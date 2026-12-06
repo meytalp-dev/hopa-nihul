@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>הופה · ערכת מלגאים</title>
+<meta name="description" content="ערכת העבודה של מלגאי הופה: מה התפקיד, תסריט שיחה לבוגר/ת שלא ענה/תה על שאלון המיפוי, בתי הספר שלך, תיעוד בהופה סקיור ודיווח שעות.">
+<meta property="og:title" content="הופה · ערכת מלגאים">
+<meta property="og:description" content="כל מה שצריך כדי להתחיל לעבוד, בעמוד אחד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* הופה · מערכת עיצוב: ורוד #E8348A · צהוב #FFF200 · Rubik · RTL · אין רקע שחור */
+:root{
+  --pink:#E8348A; --pink-deep:#C2185B; --pink-soft:#FCE7F2;
+  --yellow:#FFF200; --yellow-deep:#FFD500; --yellow-soft:#FFFCE6;
+  --ink:#111111; --ink-2:#3A3A3A; --muted:#6B6B6B;
+  --line:#E9E7E4; --bg:#FFFFFF; --tint:#FAF8F5;
+  --green:#3BA55C; --green-soft:#E8F5EC;
+  --blue:#3D7DD8; --blue-soft:#E7F0FB;
+  --red:#D64545; --red-soft:#FCEBEB;
+  --r-lg:24px; --r-md:16px;
+  --shadow:0 1px 2px rgba(17,17,17,.04), 0 8px 28px rgba(17,17,17,.06);
+  --maxw:900px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Rubik,"Heebo","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--pink-deep)}
+h1,h2,h3,h4{line-height:1.25;margin:0;letter-spacing:-.02em;font-weight:800}
+.topbar{position:fixed;top:0;left:0;right:0;height:6px;z-index:60;
+  background:linear-gradient(90deg,var(--pink) 0%,#F0679E 35%,var(--yellow-deep) 72%,var(--yellow) 100%)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+.hero{position:relative;padding:52px 0 34px;overflow:hidden;
+  background:radial-gradient(1100px 420px at 88% -8%, rgba(255,242,0,.42), transparent 62%),
+             radial-gradient(900px 460px at 4% 4%, rgba(232,52,138,.14), transparent 60%),#FFF;
+  border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.logo-chip{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.logo-chip img{height:48px;width:auto}
+.logo-chip .org{border-inline-start:1px solid var(--line);padding-inline-start:14px;line-height:1.25}
+.logo-chip .org b{display:block;font-size:16px;font-weight:800;color:var(--ink)}
+.logo-chip .org span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.datechip{background:var(--yellow-soft);border:1px solid var(--yellow-deep);border-radius:999px;
+  padding:6px 16px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.hero h1{font-size:clamp(27px,5vw,40px)}
+.hero .sub{margin:12px 0 0;font-size:18px;color:var(--ink-2);max-width:720px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.who .lbl{font-size:14px;font-weight:700;color:var(--muted);margin-inline-end:4px}
+.who button{font:inherit;font-size:15px;font-weight:800;cursor:pointer;border:2px solid var(--pink);background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 18px;min-height:44px}
+.who button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toc a{text-decoration:none;font-size:14px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px}
+.toc a:hover{border-color:var(--pink);color:var(--pink-deep)}
+main{padding:34px 0 20px}
+section{margin-bottom:46px;scroll-margin-top:30px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--pink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.sec-head h2{font-size:clamp(21px,3.4vw,27px)}
+.sec-lead{color:var(--muted);font-size:15.5px;margin:6px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+.mission{border:2px solid var(--pink);background:linear-gradient(180deg,#fff,var(--pink-soft) 200%);
+  border-radius:var(--r-lg);padding:22px 26px;font-size:19px;font-weight:600;box-shadow:var(--shadow)}
+.mission small{display:block;font-size:15.5px;font-weight:400;color:var(--ink-2);margin-top:8px}
+.hl{background:linear-gradient(0deg,rgba(255,242,0,.55),rgba(255,242,0,.55)) no-repeat 0 78%/100% 34%;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;text-decoration:none;
+  font-weight:800;font-size:16px;background:var(--yellow);color:var(--ink);border:2px solid var(--yellow-deep)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn svg{width:20px;height:20px;flex:none}
+ul.clean{margin:6px 0;padding-inline-start:20px}
+ul.clean li{margin-bottom:6px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps>li{position:relative;padding:10px 46px 10px 0;border-top:1px dashed var(--line)}
+ol.steps>li:first-child{border-top:0}
+ol.steps>li::before{counter-increment:s;content:counter(s);position:absolute;right:0;top:10px;width:32px;height:32px;border-radius:10px;
+  background:var(--pink-soft);color:var(--pink-deep);font-weight:900;display:flex;align-items:center;justify-content:center}
+.ui{display:inline-block;font-weight:700;background:var(--blue-soft);color:#2A5FA8;border:1px solid #CFE0F7;border-radius:8px;padding:0 7px;white-space:nowrap}
+.note{margin-top:12px;font-size:15px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.note.red{background:var(--red-soft);border-color:#F3CACA}
+.note b{color:var(--ink)}
+
+/* בתי ספר */
+.person{display:none}
+.person.on{display:block}
+.person-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.person-top h3{font-size:21px}
+.person-top .tot{font-size:14px;font-weight:700;color:var(--muted)}
+table.sch{width:100%;border-collapse:collapse;font-size:15.5px}
+table.sch th{text-align:right;font-size:13px;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:2px solid var(--line)}
+table.sch td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.sch td.n{font-weight:800;text-align:center;white-space:nowrap}
+table.sch td.c{width:1%;white-space:nowrap}
+.copy{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--pink);color:var(--pink-deep);background:#fff;border-radius:999px;padding:4px 12px;min-height:36px}
+.copy.done{background:var(--green-soft);border-color:var(--green);color:#2B7A45}
+.qlink{font-size:13px;color:var(--muted)}
+@media(max-width:560px){
+  table.sch thead{display:none}
+  table.sch tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.sch td{border:0;padding:0}
+  table.sch td.s{grid-column:1/-1;font-weight:700}
+  table.sch td.n{text-align:right;font-weight:600;font-size:14px;color:var(--ink-2)}
+  table.sch td.n::before{content:attr(data-l) " ";color:var(--muted);font-weight:600}
+  table.sch td.c{grid-column:2;grid-row:2 / span 2;align-self:center}
+}
+
+/* תסריט */
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;font-weight:800;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:6px 16px;min-height:44px}
+.tabs button[aria-selected="true"]{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-deep)}
+.script{display:none}
+.script.on{display:block}
+.script h4{font-size:16px;color:var(--pink-deep);margin:16px 0 4px}
+.script h4:first-child{margin-top:0}
+.say{background:var(--yellow-soft);border-inline-start:4px solid var(--yellow-deep);border-radius:10px;padding:10px 14px;margin:6px 0}
+.script[lang="ar"]{font-family:"Noto Sans Arabic",Rubik,Tahoma,sans-serif}
+.tip{font-size:14.5px;color:var(--ink-2)}
+.tpl{font-family:inherit;background:var(--tint);border:1px dashed var(--muted);border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:15px;margin:8px 0}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer a{font-weight:700}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="logo-chip" href="https://hopa.org.il" target="_blank" rel="noopener">
+        <img src="hopa-logo.png" alt="הופה">
+        <span class="org"><b>הופה</b><span>ליווי צעירים 14–26</span></span>
+      </a>
+      <span class="datechip">ערכת מלגאים · דצמבר 2026</span>
+    </div>
+    <h1 id="hello">ברוכים הבאים לצוות הבוגרים של הופה</h1>
+    <p class="sub">כל מה שצריך כדי להתחיל: מה התפקיד, איך מדברים עם בוגר/ת שלא ענה/תה על שאלון המיפוי, אילו בתי ספר שלך, איך מתעדים בהופה סקיור ואיך מדווחים שעות.</p>
+    <div class="who" role="group" aria-label="מי את/ה">
+      <span class="lbl">מי את/ה?</span>
+      <button type="button" data-p="rotem" aria-pressed="false">רותם</button>
+      <button type="button" data-p="noam" aria-pressed="false">נועם</button>
+      <button type="button" data-p="gian" aria-pressed="false">גיאן</button>
+    </div>
+    <nav class="toc" aria-label="תוכן העמוד">
+      <a href="#hopa">הופה בקצרה</a>
+      <a href="#tafkid">התפקיד</a>
+      <a href="#schools">בתי הספר שלך</a>
+      <a href="#script">תסריט שיחה</a>
+      <a href="#secure">תיעוד בהופה סקיור</a>
+      <a href="#shaot">דיווח שעות</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="hopa">
+    <div class="sec-head"><span class="sec-num">1</span><h2>הופה בקצרה</h2></div>
+    <p class="sec-lead">כדי להבין למה השיחה שלך חשובה.</p>
+    <div class="card">
+      <p style="margin-top:0">הופה מלווה צעירים בני 14 עד 26 מבתי ספר שעובדים איתה: מניעת נשירה בזמן הלימודים, וליווי של הבוגרים אחרי י"ב. היום זה יותר מ-30 בתי ספר וכ-5,000 בוגרים, ועוד בתי ספר מצטרפים.</p>
+      <p>בכל בית ספר יש <span class="hl">רכז/ת בוגרים</span> שמכיר/ה את הבוגרים. הופה נותנת לרכזים מאגר של מענים (מלגות, הכשרות, עבודה, זכויות), מערכת מעקב, וליווי מקצועי.</p>
+      <p style="margin-bottom:0"><b>שאלון המיפוי</b> הוא נקודת הפתיחה: ממנו יודעים מה כל בוגר/ת עושה היום ובמה אפשר לעזור. מי שלא ענה, עדיין לא "נראה" במערכת. כאן נכנסת השיחה שלך.</p>
+      <div class="btns">
+        <a class="btn pink" href="https://meytalp-dev.github.io/ort-training/presentations/bogrim-program/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>מודל ההפעלה לבוגרים</a>
+        <a class="btn ghost" href="https://hopa.org.il" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>אתר הופה</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tafkid">
+    <div class="sec-head"><span class="sec-num">2</span><h2>התפקיד שלך</h2></div>
+    <div class="mission">
+      לחזור לבוגרים שלא ענו על שאלון המיפוי, ולמלא איתם את השאלון בטלפון.
+      <small>מציגים את עצמנו מתוכנית הבוגרים של בית הספר, לא מהופה. הבוגר/ת מכיר/ה את בית הספר.</small>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <ul class="clean">
+        <li><b>שיחה אחת, שאלון אחד.</b> בשיחה ממלאים יחד את השאלון. בערך 10 דקות.</li>
+        <li><b>הבוגר/ת לא ענה/תה?</b> מנסים שוב ביום אחר ובשעה אחרת. אחרי 3 ניסיונות בלי מענה רושמים הערה ועוברים לבוגר/ת הבא/ה.</li>
+        <li><b>עלה צורך בשיחה?</b> מסמנים אותו בשאלון. השאלון פותח לבד פנייה שמגיעה לרכז/ת של בית הספר. בנוסף כותבים הערה קצרה בכרטיס.</li>
+        <li><b>אנחנו לא מטפלים בעצמנו.</b> לא מבטיחים מלגה, עבודה או תוצאה. התפקיד הוא להקשיב, למלא ולהעביר.</li>
+      </ul>
+      <div class="note red"><b>מצוקה, סכנה או משבר:</b> לא מחכים. עוצרים את השאלון, כותבים הערה ומעדכנים את מיטל מיד באותו יום.</div>
+    </div>
+  </section>
+
+  <section id="schools">
+    <div class="sec-head"><span class="sec-num">3</span><h2>בתי הספר שלך</h2></div>
+    <p class="sec-lead">המספרים מהופה סקיור, נכון ל-6.12.2026. "חסר שאלון" = כל מי שלא מילא. "עם טלפון" = מי שאפשר להתקשר אליו. כפתור ההעתקה מעתיק את השם המדויק לחיפוש בסקיור.</p>
+    <p class="note" id="pickNote" style="margin-top:0">בחרו את השם שלכם למעלה כדי לראות רק את בתי הספר שלכם.</p>
+
+    <div class="person card" data-p="rotem">
+      <div class="person-top"><h3>רותם · צפון וחיפה</h3><span class="tot">881 עם טלפון · 1,217 חסרי שאלון</span></div>
+      <table class="sch"><thead><tr><th>בית ספר</th><th>חסר שאלון</th><th>עם טלפון</th><th></th></tr></thead><tbody>
+        <tr><td class="s">אורט מרום עכו</td><td class="n" data-l="חסר:">353</td><td class="n" data-l="עם טלפון:">198</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון חברתי חיפה</td><td class="n" data-l="חסר:">215</td><td class="n" data-l="עם טלפון:">173</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">עתיד קריית מוצקין</td><td class="n" data-l="חסר:">120</td><td class="n" data-l="עם טלפון:">120</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">דרור גליל</td><td class="n" data-l="חסר:">101</td><td class="n" data-l="עם טלפון:">101</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">אורט מגשימים בית שאן</td><td class="n" data-l="חסר:">91</td><td class="n" data-l="עם טלפון:">90</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">עתיד מגשימים כרמיאל</td><td class="n" data-l="חסר:">221</td><td class="n" data-l="עם טלפון:">86</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">עמל רמת דוד</td><td class="n" data-l="חסר:">60</td><td class="n" data-l="עם טלפון:">60</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון שיח</td><td class="n" data-l="חסר:">56</td><td class="n" data-l="עם טלפון:">53</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+      </tbody></table>
+      <p class="qlink">דרור גליל: לשאלון יש כתובת משלו, <span dir="ltr">drorgalil.hopa.org.il</span>. הכפתור בכרטיס הבוגר פותח אותה לבד.</p>
+    </div>
+
+    <div class="person card" data-p="noam">
+      <div class="person-top"><h3>נועם · מרכז, ירושלים ודרום</h3><span class="tot">1,136 עם טלפון · 1,490 חסרי שאלון</span></div>
+      <table class="sch"><thead><tr><th>בית ספר</th><th>חסר שאלון</th><th>עם טלפון</th><th></th></tr></thead><tbody>
+        <tr><td class="s">אורט אדיבי אשקלון</td><td class="n" data-l="חסר:">321</td><td class="n" data-l="עם טלפון:">200</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון אורט בית הערבה ירושלים</td><td class="n" data-l="חסר:">406</td><td class="n" data-l="עם טלפון:">191</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון נחלים</td><td class="n" data-l="חסר:">153</td><td class="n" data-l="עם טלפון:">153</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון חברתי מצפה רמון</td><td class="n" data-l="חסר:">149</td><td class="n" data-l="עם טלפון:">145</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון חברתי תל אביב דרור</td><td class="n" data-l="חסר:">107</td><td class="n" data-l="עם טלפון:">103</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">חושן</td><td class="n" data-l="חסר:">91</td><td class="n" data-l="עם טלפון:">87</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון יוצר עתיד פלמחים</td><td class="n" data-l="חסר:">83</td><td class="n" data-l="עם טלפון:">82</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">אורט צור ברק</td><td class="n" data-l="חסר:">78</td><td class="n" data-l="עם טלפון:">77</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">עמל אשדוד</td><td class="n" data-l="חסר:">66</td><td class="n" data-l="עם טלפון:">62</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">קרן רונסון</td><td class="n" data-l="חסר:">36</td><td class="n" data-l="עם טלפון:">36</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+      </tbody></table>
+      <p class="qlink">חושן: החיפוש מחזיר גם בוגר/ת אחד/ת מבית ספר אחר. בודקים בכרטיס שבית הספר הוא חושן.</p>
+    </div>
+
+    <div class="person card" data-p="gian">
+      <div class="person-top"><h3>גיאן · חברה ערבית</h3><span class="tot">359 עם טלפון · 514 חסרי שאלון</span></div>
+      <table class="sch"><thead><tr><th>בית ספר</th><th>חסר שאלון</th><th>עם טלפון</th><th></th></tr></thead><tbody>
+        <tr><td class="s">עמל טכנולוגי רהט</td><td class="n" data-l="חסר:">266</td><td class="n" data-l="עם טלפון:">124</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">סחנין אלאמאני</td><td class="n" data-l="חסר:">91</td><td class="n" data-l="עם טלפון:">87</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">אורט כרמל חיפה</td><td class="n" data-l="חסר:">51</td><td class="n" data-l="עם טלפון:">51</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">מנאראת טורעאן</td><td class="n" data-l="חסר:">37</td><td class="n" data-l="עם טלפון:">36</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">טכנולוגי לקייה</td><td class="n" data-l="חסר:">23</td><td class="n" data-l="עם טלפון:">21</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">דרור נווה מדבר</td><td class="n" data-l="חסר:">18</td><td class="n" data-l="עם טלפון:">15</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">עתיד אבדאע ביר אלמכסור</td><td class="n" data-l="חסר:">17</td><td class="n" data-l="עם טלפון:">17</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+        <tr><td class="s">תיכון יוצר עתיד בנות ג׳וליס</td><td class="n" data-l="חסר:">11</td><td class="n" data-l="עם טלפון:">8</td><td class="c"><button class="copy" type="button">העתקה</button></td></tr>
+      </tbody></table>
+      <p class="qlink">בבתי הספר האלה השאלון נפתח בערבית (<span dir="ltr">bogrim.hopa.org.il/ar</span>). הכפתור בכרטיס הבוגר פותח את הכתובת הנכונה לבד.</p>
+    </div>
+  </section>
+
+  <section id="script">
+    <div class="sec-head"><span class="sec-num">4</span><h2>תסריט שיחה</h2></div>
+    <p class="sec-lead">לבוגר/ת שלא ענה/תה על שאלון המיפוי. זה כיוון, לא טקסט לשינון. מדברים בגובה העיניים.</p>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-s="he">עברית</button>
+        <button type="button" role="tab" aria-selected="false" data-s="ar">العربية</button>
+      </div>
+
+      <div class="script on" data-s="he">
+        <h4>פתיחה</h4>
+        <div class="say">היי [שם הבוגר/ת], מה שלומך? אני [השם שלך] מתוכנית הבוגרים של בית הספר [שם בית הספר]. אני עובד/ת יחד עם [שם רכז/ת הבוגרים]. יש לך כמה דקות לדבר?</div>
+        <h4>למה אני מתקשר/ת</h4>
+        <div class="say">אנחנו שומרים על קשר עם הבוגרות והבוגרים של בית הספר גם אחרי הלימודים. שלחנו לך שאלון קצר ועוד לא קיבלנו תשובה, אז חשבתי להתקשר ולמלא אותו איתך בטלפון. זה לוקח בערך עשר דקות.</div>
+        <div class="say">דרך התוכנית אפשר לקבל עזרה בחיפוש עבודה, למצוא מלגות והכשרות מקצועיות, חלקן בלי תשלום, או לקבוע שיחה אישית אם יש התלבטות לגבי ההמשך.</div>
+        <h4>מילוי השאלון</h4>
+        <div class="say">אני אקריא לך את השאלות ואמלא את מה שתגיד/י. אם יש שאלה שלא מתאים לך לענות עליה, זה בסדר גמור, עוברים הלאה.</div>
+        <p class="tip">בשאלה על הסכמה לשמירת הפרטים: מקריאים אותה במלואה ומסמנים רק אם הבוגר/ת אמר/ה במפורש שמסכים/ה.</p>
+        <h4>סיום</h4>
+        <div class="say">תודה על השיחה. יש קבוצת וואטסאפ של בוגרי בית הספר, ועולים בה עדכונים על משרות, מלגות והכשרות. לשלוח לך קישור? אפשר לשלוח לך גם את המספר של [שם רכז/ת הבוגרים], שתהיה לך כתובת לפנות אליה בהמשך.</div>
+        <h4>אם אין זמן עכשיו</h4>
+        <div class="say">אין בעיה. מתי נוח לך שאחזור אליך?</div>
+        <h4>אם לא מעוניין/ת</h4>
+        <div class="say">בסדר גמור. אם תצטרך/י משהו בהמשך, אפשר תמיד לפנות לרכז/ת הבוגרים בבית הספר. בהצלחה בכל מה שאת/ה עושה.</div>
+      </div>
+
+      <div class="script" data-s="ar" lang="ar" dir="rtl">
+        <h4>الافتتاح</h4>
+        <div class="say">مرحبا [اسم الخريج/ة]، كيف حالك؟ أنا [اسمك] من برنامج الخريجين في مدرسة [اسم المدرسة]. أعمل مع [اسم مركّز/ة الخريجين] في المدرسة. هل عندك بضع دقائق للحديث؟</div>
+        <h4>لماذا أتصل</h4>
+        <div class="say">نحن نبقى على تواصل مع خريجات وخريجي المدرسة بعد إنهاء الدراسة. أرسلنا لك استمارة قصيرة ولم تصلنا إجابتك بعد، فقلت أتصل وأعبّئها معك عبر الهاتف. الأمر يستغرق حوالي عشر دقائق.</div>
+        <div class="say">من خلال البرنامج يمكن الحصول على مساعدة في البحث عن عمل، وإيجاد منح دراسية ودورات تأهيل مهني، بعضها مجاني، أو تحديد محادثة شخصية إذا كنت مترددًا بشأن الخطوة القادمة.</div>
+        <h4>تعبئة الاستمارة</h4>
+        <div class="say">سأقرأ لك الأسئلة وأسجّل إجاباتك. إذا كان هناك سؤال لا تريد الإجابة عنه، لا مشكلة، ننتقل إلى السؤال التالي.</div>
+        <p class="tip">سؤال الموافقة على حفظ التفاصيل: نقرأه كاملًا، ونؤشّر عليه فقط إذا قال الخريج/ة صراحةً إنه موافق/ة.</p>
+        <h4>الختام</h4>
+        <div class="say">شكرًا على المحادثة. توجد مجموعة واتساب لخريجي المدرسة تُنشر فيها فرص عمل ومنح ودورات. هل أرسل لك رابط الانضمام؟ ويمكنني أن أرسل لك أيضًا رقم [اسم المركّز/ة] ليكون لديك عنوان تتوجه إليه لاحقًا.</div>
+        <h4>إذا لم يكن لديه وقت الآن</h4>
+        <div class="say">لا مشكلة. متى يناسبك أن أعود إليك؟</div>
+        <h4>إذا لم يكن مهتمًا</h4>
+        <div class="say">لا مشكلة إطلاقًا. إذا احتجت شيئًا لاحقًا، يمكنك دائمًا التوجه إلى مركّز/ة الخريجين في المدرسة. أتمنى لك كل التوفيق.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="secure">
+    <div class="sec-head"><span class="sec-num">5</span><h2>תיעוד בהופה סקיור</h2></div>
+    <p class="sec-lead">כל שיחה, גם כזו שלא נענתה, נרשמת. ככה הרכז/ת יודע/ת מה קרה, ואף אחד לא מתקשר פעמיים לאותו בוגר/ת.</p>
+    <div class="card">
+      <ol class="steps">
+        <li><b>נכנסים</b> ל-<a href="https://hopa.org.il/admin" target="_blank" rel="noopener" dir="ltr">hopa.org.il/admin</a> ולוחצים <span class="ui">כניסה באמצעות Google</span>. בוחרים את המייל שנרשם עבורכם בסקיור. מייל אחר לא ייכנס.</li>
+        <li>בתפריט: <span class="ui">ניהול בוגרים</span>, ואז הלשונית <span class="ui">רשימה</span>.</li>
+        <li>בשורת החיפוש מדביקים את שם בית הספר (כפתור <b>העתקה</b> בטבלה למעלה). במסנן <span class="ui">שאלון מיפוי</span> בוחרים <span class="ui">חסר</span>. עכשיו ברשימה רק מי שצריך להתקשר אליו.</li>
+        <li>פותחים את כרטיס הבוגר/ת. בלשונית <span class="ui">פניות וטיפול</span> מסתכלים ב<b>היסטוריה</b>: אם מישהו כבר התקשר, ממשיכים ממנו.</li>
+        <li>בזמן השיחה, בלשונית <span class="ui">שאלונים</span>, לוחצים <span class="ui">פתיחת שאלון המיפוי</span>. השאלון נפתח בכתובת הנכונה לבית הספר, וממלאים אותו עם הבוגר/ת.</li>
+        <li>אחרי השיחה, בלשונית <span class="ui">פניות וטיפול</span>, כותבים <span class="ui">הערה חדשה</span> ושומרים. אם עלה טלפון חדש או פרט שגוי, מתקנים בלשונית <span class="ui">פרטים</span>.</li>
+      </ol>
+      <p style="margin:14px 0 4px"><b>נוסח ההערה</b>, שורה אחת:</p>
+      <div class="tpl">📞 ענה/תה · מולא שאלון · עלה צורך: [במה] · הועבר לרכז/ת
+📞 לא ענה/תה (ניסיון 1 מתוך 3)
+📞 ביקש/ה לחזור ב-[יום ושעה]
+📞 לא מעוניין/ת</div>
+      <div class="note"><b>מה אי אפשר לעשות במשתמש מלגאי:</b> למחוק בוגר/ת, להעביר בית ספר, לייבא רשימות או לשלוח שאלונים בוואטסאפ. אם צריך את אחד מאלה, כותבים למיטל.</div>
+      <div class="note"><b>פרטיות:</b> לא מצלמים מסכים, לא מעתיקים רשימות החוצה ולא שולחים פרטי בוגרים בוואטסאפ. הכל נשאר בסקיור.</div>
+    </div>
+  </section>
+
+  <section id="shaot">
+    <div class="sec-head"><span class="sec-num">6</span><h2>דיווח שעות</h2></div>
+    <p class="sec-lead">כל יום עבודה: "התחלתי יום" כשמתחילים, "סיימתי יום" כשמסיימים, ומה עשיתי. השעות נשמרות לבד.</p>
+    <div class="card">
+      <p style="margin-top:0" id="shaotWho">נכנסים עם השם והקוד האישי שקיבלתם ממיטל.</p>
+      <div class="btns">
+        <a class="btn" href="https://meytalp-dev.github.io/hopa-nihul/shaot.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>דיווח שעות</a>
+      </div>
+      <p class="tip" style="margin-bottom:0">שכחתם ללחוץ "סיימתי יום"? בערב מגיעה תזכורת. תיקון שעה אפשרי, עם סיבה.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a> · שאלות? כותבים למיטל
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NAMES = {rotem:'רותם', noam:'נועם', gian:'גיאן'};
+  var whoBtns = document.querySelectorAll('.who button');
+  var people = document.querySelectorAll('.person');
+  function pick(p, push){
+    if(!NAMES[p]) p = '';
+    whoBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.p === p ? 'true' : 'false'); });
+    people.forEach(function(el){ el.classList.toggle('on', !p || el.dataset.p === p); });
+    document.getElementById('pickNote').style.display = p ? 'none' : '';
+    document.getElementById('hello').textContent = p ? ('ברוכים הבאים, ' + NAMES[p]) : 'ברוכים הבאים לצוות הבוגרים של הופה';
+    document.getElementById('shaotWho').textContent = p ? ('נכנסים עם השם "' + NAMES[p] + '" והקוד האישי שקיבלת ממיטל.') : 'נכנסים עם השם והקוד האישי שקיבלתם ממיטל.';
+    if (p === 'gian') showScript('ar');
+    if (push) { try { history.replaceState(null, '', '?m=' + p + location.hash); } catch(e){} }
+  }
+  whoBtns.forEach(function(b){ b.addEventListener('click', function(){ pick(b.dataset.p, true); }); });
+
+  var tabBtns = document.querySelectorAll('.tabs button');
+  function showScript(s){
+    tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.s === s ? 'true' : 'false'); });
+    document.querySelectorAll('.script').forEach(function(el){ el.classList.toggle('on', el.dataset.s === s); });
+  }
+  tabBtns.forEach(function(b){ b.addEventListener('click', function(){ showScript(b.dataset.s); }); });
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.closest('tr').querySelector('td.s').textContent.trim();
+      function done(){ btn.textContent = 'הועתק ✓'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 1800); }
+      function fallback(){ var t=document.createElement('textarea'); t.value=name; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(t); }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(name).then(done, fallback); } else { fallback(); }
+    });
+  });
+
+  var q = new URLSearchParams(location.search).get('m') || '';
+  pick(q.toLowerCase(), false);
+})();
+</script>
+</body>
+</html>
