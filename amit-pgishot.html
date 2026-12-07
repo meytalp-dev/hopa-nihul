@@ -38,6 +38,8 @@
   .slots{margin:10px 0 0;padding-inline-start:20px;font-size:14.5px}
   .pref{font-size:13px;background:var(--pinks);border-radius:10px;padding:6px 10px;margin-top:8px;display:inline-block}
   .sentlbl{font-size:13px;color:var(--ok);font-weight:700;margin-inline-start:auto}
+  .ans{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .qa{margin:0}.qa dt{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:10px}.qa dd{margin:2px 0 0;white-space:pre-wrap;font-size:14.5px}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2b33;color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:50}
   .toast.show{opacity:1}
   #copyBuf{position:fixed;left:-9999px;top:0;opacity:0}
@@ -77,6 +79,7 @@ const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAge
 const LS = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3800); }
 const first = n => String(n||'').trim().split(/\s+/)[0] || '';
+const escT = s => esc(s).replace(/(d{1,2}:d{2}–d{1,2}:d{2})/g, '<span class="ltr">$1</span>');
 const fmtDate = iso => { try{ return new Date(iso).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}); }catch(e){ return ''; } };
 
 /* ---------- נוסח המייל ---------- */
@@ -120,6 +123,13 @@ function copyText(t){
   const ta = document.createElement('textarea'); ta.value = t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
   ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove();
   if(!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
+}
+
+
+const QA = [['ממלא/ת','fullname'],['תפקיד','role'],['סמל מוסד','symbol'],['שפה','lang'],['רכז/ת נבחר/ה','coord_chosen'],['שם הרכז/ת','coord_name'],['שעות לרכז/ת מאושרות','hours'],['התחייבות הרכז/ת (מפגשים + עדכון ב-Secure)','commit'],['תלמידי י"ב במחזור','yb_count'],['בוגרים בסך הכול','alumni_total'],['שנים אחורה','years_back'],['רשימת בוגרים','list_has'],['מה יש ברשימה','list_fields'],['איפה הרשימה שמורה','list_where'],['העברת רשימה + הסכם סודיות','share'],['שומרים קשר עם הבוגרים','keepcontact'],['איך שומרים קשר','how'],['מידע על הבוגרים אחרי בית הספר','info'],['האתגר המרכזי','challenge'],['קבוצות וואטסאפ של מחזורים','wa_groups'],['מי מנהל/ת אותן','wa_admin'],['תוכניות בוגרים אחרות','other_programs'],['הכי חשוב שהתוכנית תיתן','prio'],['מי יהיה מעורב/ת בבית הספר','who'],['קשר עם מכינות','mechinot'],['יעד להצלחה בסוף השנה','goal'],['למה הצטרפו דווקא עכשיו','why'],['החשש או השאלה הגדולים','concern'],['פגישה','meeting']];
+function answersHtml(x){
+  return '<dl class="qa">' + QA.filter(q => String(x[q[1]] || '').trim()).map(q => '<dt>' + esc(q[0]) + '</dt><dd>' + escT(x[q[1]]) + '</dd>').join('') + '</dl>' +
+    '<div class="meta">התקבל ' + esc(fmtDate(x.submittedAt)) + '</div>';
 }
 
 /* ---------- סיכום ללירון ---------- */
@@ -166,13 +176,14 @@ function render(list){
     return '<div class="sch'+(sent?' sent':'')+'" id="c'+i+'">'+
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+(sent?'<span class="sentlbl">✓ נשלח '+esc(sent)+'</span>':'')+'</div>'+
       '<div class="meta">אל: '+esc(x.fullname)+' · <span class="ltr">'+esc(x.email)+'</span> · עותק: <span class="ltr">'+CC+'</span></div>'+
-      '<div class="pref">סימנו בשאלון: '+esc(x.meeting||'—')+'</div>'+
+      '<div class="pref">סימנו בשאלון: '+escT(x.meeting||'—')+'</div>'+
       '<ol class="slots">'+(SLOTS[x.school]||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
       '<div class="btns">'+
         '<a class="btn" data-mail="'+i+'" href="'+esc(mailtoHref(m))+'">✉️ פתיחת המייל</a>'+
         '<button class="btn grey" data-copy="'+i+'">📋 העתקת הנוסח</button>'+
+        '<button class="btn grey" data-ans="'+i+'">📄 כל התשובות בשאלון</button>'+
         '<button class="btn grey" data-sent="'+i+'">'+(sent?'בטל סימון':'✓ סימון נשלח')+'</button>'+
-      '</div></div>';
+      '</div><div class="ans" id="ans'+i+'" hidden>'+answersHtml(x)+'</div></div>';
   }).join('');
 
   $('#app').innerHTML =
@@ -186,6 +197,7 @@ function render(list){
       '<p class="hint">בטלפון: "פתיחת המייל" פותח מייל מוכן. בדקי בשורת "מאת" שזה <span class="ltr">'+FROM+'</span>. במחשב: נפתחת טיוטה בג\'ימייל של הופה, והנוסח מועתק. לחצי בגוף המייל ו-Ctrl+V.</p>'+
       cards+'</section>';
 
+  document.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const el = document.getElementById('ans' + b.dataset.ans); el.hidden = !el.hidden; b.textContent = el.hidden ? '📄 כל התשובות בשאלון' : 'סגירת התשובות'; });
   $('#copySum').onclick = () => { copyText(sum); toast('הסיכום הועתק'); };
   document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const m = mailParts(list[+b.dataset.copy]); copyHtml(m.html, m.text); toast('הנוסח הועתק'); });
   document.querySelectorAll('[data-mail]').forEach(a => a.addEventListener('click', ev => {
@@ -210,13 +222,32 @@ const DATA = [
   "fullname": "רחלי מלכה",
   "role": "סגנית ביה''ס",
   "email": "rachelush100@gmail.com",
+  "symbol": "630095",
+  "lang": "עברית",
+  "coord_chosen": "כן",
   "coord_name": "שקד אלמליח",
+  "hours": "כן",
+  "commit": "כן",
   "yb_count": "",
   "alumni_total": "300",
+  "years_back": "4",
   "list_has": "כן, מלאה",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, מגמה, שנת סיום",
+  "list_where": "מערכת בית ספרית",
   "share": "כן",
-  "commit": "כן",
+  "keepcontact": "באופן מסודר",
+  "how": "קבוצת וואטסאפ",
+  "info": "קצת",
+  "challenge": "השתלבות בתעסוקה\nזוגיות\nאקדמיה",
+  "wa_groups": "כן, לרוב המחזורים",
+  "wa_admin": "רחלי סגנית",
+  "other_programs": "",
+  "prio": "שילוב בתעסוקה, הכוונה ללימודים ומלגות, ליווי במעבר לצבא/שירות, מיצוי זכויות, מניעת נשירה מהמסלול, קשר וליווי אישי מתמשך",
+  "who": "רכז/ת",
   "mechinot": "אולי, נשמח לשמוע",
+  "goal": "קשר פעיל \nמעבר מוצלח לשירות (וסיום שירות) ומעבר מוצלח לחיים לאחר השירות\nעליה במספר הבוגרים הפונים לאקדמיה",
+  "why": "מכיוון שישנו קשר מכל הסוגים עם הבוגרים וגם קבוצת וואטסאפ\nחלק מהבוגרים מגיעים לטקסים וכו\nאבל - מרגישים את הקושי שלהם בהמשך החיים להשתלב בתעסוקה\nוחשוב לנו להיות לשם בצומת החשובה הזו",
+  "concern": "איך זה קורה בפועל\nהאם יש דרך לעזור לתלמידים בלי בגרות להיכנס לאקדמיה\nאחוזי הצלחה של התוכנית",
   "meeting": "ראשון, שני, שלישי · בוקר (8:00–11:00) · פרונטלי, אצלנו בבית הספר",
   "submittedAt": "2026-11-29T10:51:46.303Z"
  },
@@ -225,13 +256,32 @@ const DATA = [
   "fullname": "הראל רז",
   "role": "מנהל",
   "email": "harelr@amit.org.il",
+  "symbol": "630160",
+  "lang": "עברית",
+  "coord_chosen": "כן",
   "coord_name": "אלישבע שאול",
+  "hours": "בתהליך",
+  "commit": "כן",
   "yb_count": "34",
   "alumni_total": "1000",
+  "years_back": "3",
   "list_has": "כן, מלאה",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, מגמה, שנת סיום",
+  "list_where": "מערכת בית ספרית",
   "share": "צריך לבדוק",
-  "commit": "כן",
+  "keepcontact": "חלקי / לא רשמי",
+  "how": "קבוצת וואטסאפ, קשר אישי של מורים",
+  "info": "קצת",
+  "challenge": "לקבל בחירות והחלטות נכונות",
+  "wa_groups": "רק לחלק",
+  "wa_admin": "מחנכות",
+  "other_programs": "",
+  "prio": "הכוונה ללימודים ומלגות, ליווי במעבר לצבא/שירות, מניעת נשירה מהמסלול, קשר וליווי אישי מתמשך",
+  "who": "יועצת, רכז/ת",
   "mechinot": "אולי, נשמח לשמוע",
+  "goal": "קשר עם 60% מבוגרים תשפו",
+  "why": "להיעזר בגוף שמתמחה בזה",
+  "concern": "האם הדרישות יגרמו לעייפות החומר",
   "meeting": "ראשון, שני, שלישי, רביעי · בוקר (8:00–11:00) · פרונטלי, אצלנו בבית הספר",
   "submittedAt": "2026-11-30T15:08:19.461Z"
  },
@@ -240,13 +290,32 @@ const DATA = [
   "fullname": "אריאל כהן",
   "role": "חבר הנהלה",
   "email": "arielc42@gmail.com",
+  "symbol": "431254",
+  "lang": "עברית",
+  "coord_chosen": "כן",
   "coord_name": "אריאל כהן",
+  "hours": "עדיין לא",
+  "commit": "צריך לברר",
   "yb_count": "15",
   "alumni_total": "80",
+  "years_back": "3",
   "list_has": "חלקית",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, שנת סיום",
+  "list_where": "אקסל",
   "share": "צריך לבדוק",
-  "commit": "צריך לברר",
+  "keepcontact": "חלקי / לא רשמי",
+  "how": "רשומות / מערכת",
+  "info": "קצת",
+  "challenge": "תעסוקה ולימודים",
+  "wa_groups": "רק לחלק",
+  "wa_admin": "מורים",
+  "other_programs": "לא",
+  "prio": "שילוב בתעסוקה, הכוונה ללימודים ומלגות, מיצוי זכויות, קשר וליווי אישי מתמשך",
+  "who": "עדיין לא ברור",
   "mechinot": "לא כרגע",
+  "goal": "הכוון+תעסוקה 70",
+  "why": "רצון להגביר את הקשר עם הבוגרים של בית הספר,ורצון לקדם אותם",
+  "concern": "שלא יהיה שיתוף פעולה רציני",
   "meeting": "ראשון, רביעי · צהריים (11:00–14:00) · פרונטלי, אצלנו בבית הספר",
   "submittedAt": "2026-12-01T09:39:47.765Z"
  },
@@ -255,13 +324,32 @@ const DATA = [
   "fullname": "עינת רובין",
   "role": "מנהלת",
   "email": "einatrubin@gmail.com",
+  "symbol": "370262",
+  "lang": "עברית",
+  "coord_chosen": "כן",
   "coord_name": "ספיר שמילוביץ",
+  "hours": "כן",
+  "commit": "כן",
   "yb_count": "40",
   "alumni_total": "",
+  "years_back": "3",
   "list_has": "כן, מלאה",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, מגמה, שנת סיום",
+  "list_where": "מערכת בית ספרית",
   "share": "כן",
-  "commit": "כן",
+  "keepcontact": "חלקי / לא רשמי",
+  "how": "קבוצת וואטסאפ, קשר אישי של מורים",
+  "info": "קצת",
+  "challenge": "נשר צבאי, חוסר בהכוונה תעסוקתית",
+  "wa_groups": "כן, לרוב המחזורים",
+  "wa_admin": "",
+  "other_programs": "",
+  "prio": "שילוב בתעסוקה, הכוונה ללימודים ומלגות, ליווי במעבר לצבא/שירות, מיצוי זכויות, מניעת נשירה מהמסלול, קשר וליווי אישי מתמשך",
+  "who": "יועצת, רכז/ת",
   "mechinot": "כן",
+  "goal": "80% במסלול לימודים, גיוס משמעותי ללא נשר בצבא",
+  "why": "חזון בית הספר הוא בוגר מוסרי אוהב העם והארץ. הבוגרים מאוד חשובים לנו, אנחנו מאמינים שזה הדבר החזק ביותר! ומשקיעים בזה המון מאמץ כשהם תלמידים שלנו, ברגע שהם עוזבים הקשרים מתרופפים ואין לנו את כל המידע הרצוי על מנת לעזור להם",
+  "concern": "רצון אמיתי לעזור לתלמדיים",
   "meeting": "שני, רביעי, חמישי · בוקר (8:00–11:00), צהריים (11:00–14:00) · לא משנה",
   "submittedAt": "2026-12-02T07:49:30.164Z"
  },
@@ -270,13 +358,32 @@ const DATA = [
   "fullname": "נדביה נאה",
   "role": "מנהל",
   "email": "nedavyan@gmail.com",
+  "symbol": "659334",
+  "lang": "עברית",
+  "coord_chosen": "כן",
   "coord_name": "הדס סבן",
+  "hours": "כן",
+  "commit": "כן",
   "yb_count": "30",
   "alumni_total": "100",
+  "years_back": "3",
   "list_has": "כן, מלאה",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, מגמה, שנת סיום",
+  "list_where": "אקסל",
   "share": "כן",
-  "commit": "כן",
+  "keepcontact": "חלקי / לא רשמי",
+  "how": "קבוצת וואטסאפ, מפגשי מחזור, קשר אישי של מורים",
+  "info": "תמונה טובה",
+  "challenge": "לסיים שירות כמו שצריך ולבחור את הצעד הבא",
+  "wa_groups": "כן, לרוב המחזורים",
+  "wa_admin": "מנהל, סגנית ומחנכים",
+  "other_programs": "בית הספר קם לפני חמש שנים, כך שיש שלושה מחזורים של בוגרים, אנו בשלבי בניה של תהליכי הליוי",
+  "prio": "שילוב בתעסוקה, הכוונה ללימודים ומלגות, ליווי במעבר לצבא/שירות, מיצוי זכויות, מניעת נשירה מהמסלול, קשר וליווי אישי מתמשך",
+  "who": "יועצת, רכז/ת, מורה מלווה",
   "mechinot": "כן",
+  "goal": "מעבר לשלב של אחרי יב בצורה איכותית.\nליוי משמעותי בתקופת השירות",
+  "why": "אנו חולמים על קשר מקצועי, חויים קשר מאוד עמוק עם החברה עד הסיום והקשר הופך למשהו פחות סדור.",
+  "concern": "תהליכים, שגרות וסדר יציב",
   "meeting": "ראשון, שני, שלישי, רביעי · אחה״צ (14:00–17:00) · לא משנה",
   "submittedAt": "2026-12-02T11:52:10.507Z"
  }
