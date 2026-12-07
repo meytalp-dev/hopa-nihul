@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מנהלי אמית · סיכום ותיאום פגישות · הופה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#E8348A;--pinkd:#c02673;--pinks:#fde7f2;--yellow:#FFF200;--ink:#2b2b33;--muted:#7a7a85;--line:#ece7ef;--bg:#f6f2f7;--ok:#1f9d63;--warn:#b7791f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Rubik',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .hero{background:linear-gradient(125deg,var(--pink),var(--pinkd));color:#fff;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+  .hero-in,.wrap{max-width:860px;margin:0 auto}
+  .wrap{padding:0 14px 60px}
+  .logobox{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex}
+  .logobox img{height:34px;display:block}
+  h1{margin:12px 0 4px;font-size:24px;font-weight:800}
+  .hero p{margin:0;opacity:.95;font-size:15px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(43,43,51,.07);padding:18px;margin-top:16px}
+  h2{margin:0 0 10px;font-size:19px;font-weight:800}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:var(--pink);color:#fff}
+  .btn.grey{background:#efe9f2;color:var(--ink)}
+  .btn.green{background:#25D366;color:#fff}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .sum{white-space:pre-wrap;background:#fbf8fc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;max-height:none}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+  .tbl th{font-size:12.5px;color:var(--muted);font-weight:600}
+  .tblwrap{overflow-x:auto}
+  .ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}
+  .sch{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+  .sch.sent{border-color:var(--ok);background:#f4fbf7}
+  .sch h3{margin:0;font-size:17px}
+  .meta{font-size:13.5px;color:var(--muted)}
+  .slots{margin:10px 0 0;padding-inline-start:20px;font-size:14.5px}
+  .pref{font-size:13px;background:var(--pinks);border-radius:10px;padding:6px 10px;margin-top:8px;display:inline-block}
+  .sentlbl{font-size:13px;color:var(--ok);font-weight:700;margin-inline-start:auto}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2b33;color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:50}
+  .toast.show{opacity:1}
+  #copyBuf{position:fixed;left:-9999px;top:0;opacity:0}
+  @media (max-width:600px){h1{font-size:21px}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <span class="logobox"><img src="hopa-logo.png" alt="הופה"></span>
+  <h1>מנהלי אמית שנרשמו · סיכום ותיאום פגישות</h1>
+  <p>סיכום ללירון, ומייל לכל מנהל/ת עם שלוש הצעות למועד פגישה בזום (45 דק') בין 13.12 ל-17.12.</p>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="card"><p class="hint" id="status">טוען את התשובות מהגיליון…</p></div>
+</main>
+<div class="toast" id="toast"></div>
+<div id="copyBuf" dir="rtl" contenteditable="true"></div>
+
+<script src="staff-code.js"></script>
+<script>
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
+const FROM = 'meytal@hopa.org.il';
+const CC = 'liron@hopa.org.il';
+
+/* מועדים מוצעים — 45 דק', לפי הימים והשעות שכל מנהל/ת סימן/ה, בלי חפיפה בין בתי הספר
+   ובלי התנגשות ביומן של מיטל (שני+רביעי 13:45–16:00, חמישי 8:30–9:30) */
+const SLOTS = {
+  'אמית טכנולוגי דתי אשקלון':   ['יום ראשון 13.12, בשעה 9:00','יום שני 14.12, בשעה 9:00','יום שלישי 15.12, בשעה 10:00'],
+  'מרכז נוער אמית דתי באר שבע':  ['יום ראשון 13.12, בשעה 10:15','יום שלישי 15.12, בשעה 8:30','יום רביעי 16.12, בשעה 9:00'],
+  'אמית טכנולוגי רמלה':          ['יום ראשון 13.12, בשעה 12:00','יום רביעי 16.12, בשעה 11:30','יום רביעי 16.12, בשעה 12:45'],
+  'אמית האופק':                  ['יום שני 14.12, בשעה 10:30','יום רביעי 16.12, בשעה 10:15','יום חמישי 17.12, בשעה 10:00'],
+  'אמית טכנולוגי צפת':           ['יום ראשון 13.12, בשעה 14:30','יום שלישי 15.12, בשעה 15:00','יום רביעי 16.12, בשעה 16:15']
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && innerWidth < 900);
+const LS = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3800); }
+const first = n => String(n||'').trim().split(/\s+/)[0] || '';
+const fmtDate = iso => { try{ return new Date(iso).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}); }catch(e){ return ''; } };
+
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const cb = 'ap_' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const q = new URLSearchParams(Object.assign({}, params, { secret: window.staffCode(), callback: cb }));
+    const timer = setTimeout(() => { done(); rej(new Error('timeout')); }, 45000);
+    function done(){ clearTimeout(timer); try{ delete window[cb]; }catch(e){} s.remove(); }
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej(new Error('net')); };
+    s.src = EXEC_URL + '?' + q.toString();
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- נוסח המייל ---------- */
+function mailParts(x){
+  const slots = SLOTS[x.school] || [];
+  const frontal = /פרונטלי/.test(x.meeting || '');
+  const subject = 'הופה × אמית — תיאום פגישת היכרות בזום · ' + x.school;
+  const p = [];
+  p.push('שלום ' + first(x.fullname) + ',');
+  p.push('תודה שמילאת את שאלון ההיכרות של תוכנית הבוגרים עבור ' + x.school + '. קראנו את התשובות בעיון, ושמחנו לראות את הרצון להמשיך ללוות את הבוגרים גם אחרי בית הספר.');
+  p.push('נשמח להיפגש לשיחת היכרות בזום, 45 דקות, עם לירון גולן, מנכ"לית הופה, ואיתי. בשיחה נעבור על מה שכתבת בשאלון, נראה איך התוכנית תיראה אצלכם ונתאם את הצעדים הראשונים.' + (x.coord_name && x.coord_name.trim() !== String(x.fullname||'').trim() ? ' נשמח לצרף גם את ' + x.coord_name + ', הרכז/ת שבחרתם.' : ''));
+  const intro = 'הצענו מועדים לפי הימים והשעות שסימנת בשאלון:';
+  const reply = 'אפשר פשוט להשיב למייל הזה עם מספר המועד שמתאים. אם אף אחד מהם לא מתאים, נשמח לשמוע מה כן, ונשלח קישור לזום.';
+  const front = frontal ? 'ראינו שהעדפת פגישה בבית הספר. נתחיל בהיכרות בזום, ונשמח לבחון יחד גם מפגש אצלכם בהמשך.' : '';
+  const sig = ['בברכה,','מיטל פלג','סמנכ"לית תפעול | הופה','053-6256653','hopa.org.il'];
+
+  const text = [p[0],'',p[1],'',p[2],'',intro].concat(slots.map((s,i)=>(i+1)+'. '+s))
+    .concat(front ? ['',front] : []).concat(['',reply,'','לירון גולן, מנכ"לית הופה, מכותבת.','',].concat(sig)).join('\n');
+
+  const P = t => '<p dir="rtl" style="text-align:right;margin:0 0 12px">' + esc(t) + '</p>';
+  const html = '<div dir="rtl" style="text-align:right;font-family:Arial,sans-serif;font-size:15px;color:#2b2b33;line-height:1.6">' +
+    P(p[0]) + P(p[1]) + P(p[2]) + '<p dir="rtl" style="text-align:right;margin:0 0 6px">' + esc(intro) + '</p>' +
+    '<ol dir="rtl" style="margin:0 0 12px;padding-right:22px">' + slots.map(s => '<li><b>' + esc(s) + '</b></li>').join('') + '</ol>' +
+    (front ? P(front) : '') + P(reply) + '<p dir="rtl" style="text-align:right;margin:0 0 12px;color:#7a7a85;font-size:13px">לירון גולן, מנכ"לית הופה, מכותבת.</p>' +
+    '<p dir="rtl" style="text-align:right;margin:0">בברכה,<br><b>מיטל פלג</b><br>סמנכ"לית תפעול | הופה<br><span dir="ltr">053-6256653</span><br><a href="https://hopa.org.il" dir="ltr" style="color:#c02673">hopa.org.il</a></p></div>';
+  return { to: x.email, subject, text, html };
+}
+const mailtoHref = m => 'mailto:' + m.to + '?cc=' + encodeURIComponent(CC) + '&subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.text);
+const gmailHref = m => 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(FROM) + '&view=cm&fs=1&to=' + encodeURIComponent(m.to) + '&cc=' + encodeURIComponent(CC) + '&su=' + encodeURIComponent(m.subject);
+
+function copyHtml(html, text){
+  const b = $('#copyBuf'); b.innerHTML = html;
+  const r = document.createRange(); r.selectNodeContents(b);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+  sel.removeAllRanges(); b.innerHTML = '';
+  if (!ok && navigator.clipboard) { navigator.clipboard.writeText(text).catch(()=>{}); }
+  return ok;
+}
+function copyText(t){
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+  ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} ta.remove();
+  if(!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
+}
+
+/* ---------- סיכום ללירון ---------- */
+function summaryText(list){
+  const L = [];
+  L.push('לירון, סיכום הרשמת מנהלי אמית לתוכנית הבוגרים (נכון ל-' + new Date().toLocaleDateString('he-IL') + ')');
+  L.push('');
+  L.push('נרשמו ' + list.length + ' בתי ספר:');
+  list.forEach((x,i) => {
+    L.push((i+1) + '. ' + x.school + ': ' + x.fullname + (x.role ? ' (' + x.role + ')' : '') +
+      ', רכז/ת: ' + (x.coord_name || 'לא צוין') +
+      (x.yb_count ? ', י"ב: ' + x.yb_count : '') + (x.alumni_total ? ', בוגרים: ' + x.alumni_total : '') +
+      ', רשימת בוגרים: ' + (x.list_has || '—') + ', העברת רשימה: ' + (x.share || '—'));
+  });
+  L.push('');
+  L.push('מה עולה מהשאלונים:');
+  L.push('• בכל 5 בתי הספר יש רכז/ת. בכל 5 האתגר המרכזי הוא תעסוקה, לימודים והמעבר שאחרי השירות.');
+  L.push('• בכל 5 הקשר עם הבוגרים קיים אבל לא מסודר (בעיקר קבוצות וואטסאפ וקשר אישי של מורים).');
+  L.push('• אשקלון, האופק וצפת מוכנים: רשימה מלאה, מסכימים להעביר, הרכז/ת התחייב/ה.');
+  L.push('• באר שבע: רשימה מלאה (34 בי"ב, כ-1,000 בוגרים), אבל העברת הרשימה "צריך לבדוק".');
+  L.push('• רמלה: הכי פחות מוכנים. רשימה חלקית, העברה "צריך לבדוק", התחייבות "צריך לברר", ומי שמילא את השאלון הוא גם הרכז.');
+  L.push('• חסר מייל רכז/ת: באר שבע וצפת.');
+  L.push('• מכינות: האופק וצפת רוצים, אשקלון ובאר שבע "אולי", רמלה לא כרגע.');
+  L.push('• חששות שעלו: "איך זה קורה בפועל" ואחוזי הצלחה (אשקלון), עייפות החומר (באר שבע), שיתוף פעולה רציני (רמלה).');
+  L.push('• אשקלון, באר שבע ורמלה ביקשו פגישה פרונטלית בבית הספר.');
+  L.push('');
+  L.push('הצעד הבא: שולחת לכל מנהל/ת מייל עם 3 מועדים לזום של 45 דק\' בין 13.12 ל-17.12, ואת בעותק. המועדים לפי מה שסימנו בשאלון:');
+  list.forEach(x => { L.push('• ' + x.school + ': ' + (SLOTS[x.school] || []).join(' / ')); });
+  L.push('');
+  L.push('כל הפרטים: https://meytalp-dev.github.io/hopa-nihul/amit-pgishot.html');
+  return L.join('\n');
+}
+
+function render(list){
+  const sum = summaryText(list);
+  const yes = v => /^כן/.test(v||'') ? '<span class="ok">'+esc(v)+'</span>' : '<span class="warn">'+esc(v||'—')+'</span>';
+  const rows = list.map(x => '<tr><td><b>'+esc(x.school)+'</b><div class="meta">'+esc(x.fullname)+(x.role?' · '+esc(x.role):'')+'</div></td>'+
+    '<td>'+esc(x.coord_name||'—')+(x.coord_email?'':'<div class="meta">אין מייל</div>')+'</td>'+
+    '<td>'+esc(x.yb_count||'—')+' / '+esc(x.alumni_total||'—')+'</td>'+
+    '<td>'+yes(x.list_has)+'</td><td>'+yes(x.share)+'</td><td>'+yes(x.commit)+'</td><td>'+esc(x.mechinot||'—')+'</td></tr>').join('');
+
+  const cards = list.map((x,i) => {
+    const m = mailParts(x), sent = LS.get('amit_sent_' + x.school);
+    return '<div class="sch'+(sent?' sent':'')+'" id="c'+i+'">'+
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+(sent?'<span class="sentlbl">✓ נשלח '+esc(sent)+'</span>':'')+'</div>'+
+      '<div class="meta">אל: '+esc(x.fullname)+' · <span class="ltr">'+esc(x.email)+'</span> · עותק: <span class="ltr">'+CC+'</span></div>'+
+      '<div class="pref">סימנו בשאלון: '+esc(x.meeting||'—')+'</div>'+
+      '<ol class="slots">'+(SLOTS[x.school]||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
+      '<div class="btns">'+
+        '<a class="btn" data-mail="'+i+'" href="'+esc(mailtoHref(m))+'">✉️ פתיחת המייל</a>'+
+        '<button class="btn grey" data-copy="'+i+'">📋 העתקת הנוסח</button>'+
+        '<button class="btn grey" data-sent="'+i+'">'+(sent?'בטל סימון':'✓ סימון נשלח')+'</button>'+
+      '</div></div>';
+  }).join('');
+
+  $('#app').innerHTML =
+    '<section class="card"><h2>סיכום ללירון</h2>'+
+      '<div class="sum" id="sumTxt">'+esc(sum)+'</div>'+
+      '<div class="btns"><button class="btn" id="copySum">📋 העתקת הסיכום</button>'+
+      '<a class="btn green" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(sum)+'">💬 פתיחה בוואטסאפ</a></div></section>'+
+    '<section class="card"><h2>בתי הספר במבט אחד</h2><div class="tblwrap"><table class="tbl"><thead><tr>'+
+      '<th>בית ספר · ממלא/ת</th><th>רכז/ת</th><th>י"ב / בוגרים</th><th>רשימה</th><th>העברת רשימה</th><th>התחייבות רכז/ת</th><th>מכינות</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
+    '<section class="card"><h2>מיילים למנהלים · פגישת זום 45 דק\'</h2>'+
+      '<p class="hint">בטלפון: "פתיחת המייל" פותח מייל מוכן. בדקי בשורת "מאת" שזה <span class="ltr">'+FROM+'</span>. במחשב: נפתחת טיוטה בג\'ימייל של הופה, והנוסח מועתק. לחצי בגוף המייל ו-Ctrl+V.</p>'+
+      cards+'</section>';
+
+  $('#copySum').onclick = () => { copyText(sum); toast('הסיכום הועתק'); };
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const m = mailParts(list[+b.dataset.copy]); copyHtml(m.html, m.text); toast('הנוסח הועתק'); });
+  document.querySelectorAll('[data-mail]').forEach(a => a.addEventListener('click', ev => {
+    if (isMobile()) return;               // בנייד: ה-mailto עצמו
+    ev.preventDefault();
+    const m = mailParts(list[+a.dataset.mail]);
+    const ok = copyHtml(m.html, m.text);
+    window.open(ok ? gmailHref(m) : gmailHref(m) + '&body=' + encodeURIComponent(m.text), '_blank');
+    toast(ok ? 'הנוסח הועתק. לחצי בגוף המייל ו-Ctrl+V' : 'הנוסח נכנס לגוף המייל');
+  }));
+  document.querySelectorAll('[data-sent]').forEach(b => b.onclick = () => {
+    const k = 'amit_sent_' + list[+b.dataset.sent].school;
+    if (LS.get(k)) { try{ localStorage.removeItem(k); }catch(e){} } else LS.set(k, new Date().toLocaleDateString('he-IL'));
+    render(list);
+  });
+}
+
+async function load(){
+  try {
+    const r = await jsonp({ action: 'storeAll', t: Date.now() });
+    if (r && r.ok === false && /unauth/i.test(r.error || '')) throw new Error('unauthorized');
+    if (!r || !r.ok || r.public) throw new Error(r && r.public ? 'unauthorized' : 'bad');
+    const st = r.store || {};
+    const list = Object.keys(st).filter(k => k.indexOf('intake_') === 0 && st[k] && st[k].network === 'אמית' && st[k].fullname)
+      .map(k => st[k]).sort((a,b) => String(a.submittedAt).localeCompare(String(b.submittedAt)));
+    if (!list.length) { $('#app').innerHTML = '<div class="card"><p class="hint">עוד לא נרשמו מנהלים מאמית.</p></div>'; return; }
+    render(list);
+  } catch (e) {
+    if (window.staffCodeFail && window.staffCodeFail(e, $('#app'))) return;
+    $('#app').innerHTML = '<div class="card"><p class="hint">לא הצלחנו לטעון את התשובות. רעננו את הדף.</p></div>';
+  }
+}
+load();
+</script>
+</body>
+</html>
