@@ -52,14 +52,12 @@
 </div></header>
 
 <main class="wrap" id="app">
-  <div class="card"><p class="hint" id="status">טוען את התשובות מהגיליון…</p></div>
+  
 </main>
 <div class="toast" id="toast"></div>
 <div id="copyBuf" dir="rtl" contenteditable="true"></div>
 
-<script src="staff-code.js"></script>
 <script>
-const EXEC_URL = 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
 const FROM = 'meytal@hopa.org.il';
 const CC = 'liron@hopa.org.il';
 
@@ -80,20 +78,6 @@ const LS = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3800); }
 const first = n => String(n||'').trim().split(/\s+/)[0] || '';
 const fmtDate = iso => { try{ return new Date(iso).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}); }catch(e){ return ''; } };
-
-function jsonp(params){
-  return new Promise((res, rej) => {
-    const cb = 'ap_' + Math.random().toString(36).slice(2);
-    const s = document.createElement('script');
-    const q = new URLSearchParams(Object.assign({}, params, { secret: window.staffCode(), callback: cb }));
-    const timer = setTimeout(() => { done(); rej(new Error('timeout')); }, 45000);
-    function done(){ clearTimeout(timer); try{ delete window[cb]; }catch(e){} s.remove(); }
-    window[cb] = d => { done(); res(d); };
-    s.onerror = () => { done(); rej(new Error('net')); };
-    s.src = EXEC_URL + '?' + q.toString();
-    document.head.appendChild(s);
-  });
-}
 
 /* ---------- נוסח המייל ---------- */
 function mailParts(x){
@@ -173,7 +157,7 @@ function render(list){
   const sum = summaryText(list);
   const yes = v => /^כן/.test(v||'') ? '<span class="ok">'+esc(v)+'</span>' : '<span class="warn">'+esc(v||'—')+'</span>';
   const rows = list.map(x => '<tr><td><b>'+esc(x.school)+'</b><div class="meta">'+esc(x.fullname)+(x.role?' · '+esc(x.role):'')+'</div></td>'+
-    '<td>'+esc(x.coord_name||'—')+(x.coord_email?'':'<div class="meta">אין מייל</div>')+'</td>'+
+    '<td>'+esc(x.coord_name||'—')+'</td>'+
     '<td>'+esc(x.yb_count||'—')+' / '+esc(x.alumni_total||'—')+'</td>'+
     '<td>'+yes(x.list_has)+'</td><td>'+yes(x.share)+'</td><td>'+yes(x.commit)+'</td><td>'+esc(x.mechinot||'—')+'</td></tr>').join('');
 
@@ -219,22 +203,85 @@ function render(list){
   });
 }
 
-async function load(){
-  try {
-    const r = await jsonp({ action: 'storeAll', t: Date.now() });
-    if (r && r.ok === false && /unauth/i.test(r.error || '')) throw new Error('unauthorized');
-    if (!r || !r.ok || r.public) throw new Error(r && r.public ? 'unauthorized' : 'bad');
-    const st = r.store || {};
-    const list = Object.keys(st).filter(k => k.indexOf('intake_') === 0 && st[k] && st[k].network === 'אמית' && st[k].fullname)
-      .map(k => st[k]).sort((a,b) => String(a.submittedAt).localeCompare(String(b.submittedAt)));
-    if (!list.length) { $('#app').innerHTML = '<div class="card"><p class="hint">עוד לא נרשמו מנהלים מאמית.</p></div>'; return; }
-    render(list);
-  } catch (e) {
-    if (window.staffCodeFail && window.staffCodeFail(e, $('#app'))) return;
-    $('#app').innerHTML = '<div class="card"><p class="hint">לא הצלחנו לטעון את התשובות. רעננו את הדף.</p></div>';
-  }
-}
-load();
+/* נתוני השאלונים (7.12.2026) — בלי טלפונים ובלי מיילים של רכזים. הדף פתוח בלי קוד, לבקשת מיטל */
+const DATA = [
+ {
+  "school": "אמית טכנולוגי דתי אשקלון",
+  "fullname": "רחלי מלכה",
+  "role": "סגנית ביה''ס",
+  "email": "rachelush100@gmail.com",
+  "coord_name": "שקד אלמליח",
+  "yb_count": "",
+  "alumni_total": "300",
+  "list_has": "כן, מלאה",
+  "share": "כן",
+  "commit": "כן",
+  "mechinot": "אולי, נשמח לשמוע",
+  "meeting": "ראשון, שני, שלישי · בוקר (8:00–11:00) · פרונטלי, אצלנו בבית הספר",
+  "submittedAt": "2026-11-29T10:51:46.303Z"
+ },
+ {
+  "school": "מרכז נוער אמית דתי באר שבע",
+  "fullname": "הראל רז",
+  "role": "מנהל",
+  "email": "harelr@amit.org.il",
+  "coord_name": "אלישבע שאול",
+  "yb_count": "34",
+  "alumni_total": "1000",
+  "list_has": "כן, מלאה",
+  "share": "צריך לבדוק",
+  "commit": "כן",
+  "mechinot": "אולי, נשמח לשמוע",
+  "meeting": "ראשון, שני, שלישי, רביעי · בוקר (8:00–11:00) · פרונטלי, אצלנו בבית הספר",
+  "submittedAt": "2026-11-30T15:08:19.461Z"
+ },
+ {
+  "school": "אמית טכנולוגי רמלה",
+  "fullname": "אריאל כהן",
+  "role": "חבר הנהלה",
+  "email": "arielc42@gmail.com",
+  "coord_name": "אריאל כהן",
+  "yb_count": "15",
+  "alumni_total": "80",
+  "list_has": "חלקית",
+  "share": "צריך לבדוק",
+  "commit": "צריך לברר",
+  "mechinot": "לא כרגע",
+  "meeting": "ראשון, רביעי · צהריים (11:00–14:00) · פרונטלי, אצלנו בבית הספר",
+  "submittedAt": "2026-12-01T09:39:47.765Z"
+ },
+ {
+  "school": "אמית האופק",
+  "fullname": "עינת רובין",
+  "role": "מנהלת",
+  "email": "einatrubin@gmail.com",
+  "coord_name": "ספיר שמילוביץ",
+  "yb_count": "40",
+  "alumni_total": "",
+  "list_has": "כן, מלאה",
+  "share": "כן",
+  "commit": "כן",
+  "mechinot": "כן",
+  "meeting": "שני, רביעי, חמישי · בוקר (8:00–11:00), צהריים (11:00–14:00) · לא משנה",
+  "submittedAt": "2026-12-02T07:49:30.164Z"
+ },
+ {
+  "school": "אמית טכנולוגי צפת",
+  "fullname": "נדביה נאה",
+  "role": "מנהל",
+  "email": "nedavyan@gmail.com",
+  "coord_name": "הדס סבן",
+  "yb_count": "30",
+  "alumni_total": "100",
+  "list_has": "כן, מלאה",
+  "share": "כן",
+  "commit": "כן",
+  "mechinot": "כן",
+  "meeting": "ראשון, שני, שלישי, רביעי · אחה״צ (14:00–17:00) · לא משנה",
+  "submittedAt": "2026-12-02T11:52:10.507Z"
+ }
+];
+render(DATA);
 </script>
 </body>
 </html>
