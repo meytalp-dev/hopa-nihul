@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>הדגמה: רמזור החוסן בכיתה אחת · הופה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#E8348A;--pinkd:#c02673;--pinks:#fde7f2;--yellow:#FFF200;--ink:#2b2b33;--muted:#6f6f7a;--line:#ece7ef;--bg:#f6f2f7;
+        --g:#1f9d63;--gs:#e6f6ee;--o:#e08a00;--os:#fff3dc;--r:#d93636;--rs:#fde8e8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Rubik',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .hero{background:linear-gradient(125deg,var(--pink),var(--pinkd));color:#fff;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+  .hero-in,.wrap{max-width:920px;margin:0 auto}
+  .wrap{padding:0 14px 60px}
+  .logobox{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex}
+  .logobox img{height:34px;display:block}
+  h1{margin:12px 0 4px;font-size:25px;font-weight:800}
+  .hero p{margin:0;opacity:.95;font-size:15px}
+  .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 10px;margin-top:10px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(43,43,51,.07);padding:18px;margin-top:16px}
+  h2{margin:0 0 8px;font-size:20px;font-weight:800}
+  h3{margin:14px 0 6px;font-size:16px;font-weight:700}
+  .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-inline-start:20px}
+  li{margin:3px 0}
+  a{color:var(--pinkd)}
+  .dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;flex:none}
+  .dot.g{background:var(--g)}.dot.o{background:var(--o)}.dot.r{background:var(--r)}
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .pill.g{background:var(--gs);color:var(--g)}.pill.o{background:var(--os);color:#a96400}.pill.r{background:var(--rs);color:var(--r)}
+  .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .leg{border-radius:14px;padding:12px;font-size:14px}
+  .leg.g{background:var(--gs)}.leg.o{background:var(--os)}.leg.r{background:var(--rs)}
+  .leg b{display:block;margin-bottom:4px}
+  .switch{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .switch button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .switch button.on{border-color:var(--pink);background:var(--pinks);font-weight:700}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center;vertical-align:middle}
+  th{font-size:12px;color:var(--muted);font-weight:600;line-height:1.3}
+  td.nm,th.nm{text-align:right;position:sticky;right:0;background:#fff;z-index:1;font-weight:700;white-space:nowrap}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:#fbf8fc}
+  .fl{font-size:12px;color:var(--muted);text-align:right;min-width:150px}
+  .bars{display:grid;gap:10px;margin-top:8px}
+  .bar{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:14px}
+  .track{height:14px;border-radius:7px;background:#f0ebf2;overflow:hidden;display:flex}
+  .track span{height:100%}
+  .trig{font-size:13px;font-weight:700}
+  .trig.yes{color:var(--pinkd)}.trig.no{color:var(--muted);font-weight:500}
+  details.st{border:1.5px solid var(--line);border-radius:16px;margin-top:12px;background:#fff;overflow:hidden}
+  details.st[open]{border-color:#d9cfe0}
+  details.st summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  details.st summary::-webkit-details-marker{display:none}
+  .sname{font-weight:800;font-size:17px}
+  .sdots{display:flex;gap:4px}
+  .chev{margin-inline-start:auto;color:var(--muted);font-size:13px}
+  .sbody{padding:0 14px 16px;border-top:1px solid var(--line)}
+  .comp{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+  .comp-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+  .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .voice{background:#fbf8fc;border-radius:10px;padding:8px 10px;font-size:13.5px}
+  .voice h4{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .voice div{margin:2px 0}
+  .low{color:var(--r);font-weight:700}
+  .why{font-size:13.5px;margin-top:8px;background:#fff8e6;border-radius:10px;padding:6px 10px}
+  .flagbox{background:var(--rs);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+  .gapbox{background:#eef2ff;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+  .plan{background:var(--pinks);border-radius:14px;padding:12px 14px;margin-top:12px}
+  .plan h4{margin:0 0 6px;font-size:16px}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14.5px;margin-bottom:6px}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0}
+  .greens li{margin:8px 0}
+  .note{font-size:13.5px;color:var(--muted)}
+  .insight{border-inline-start:4px solid var(--pink);padding:4px 12px;margin:10px 0}
+  footer{text-align:center;margin-top:28px;color:var(--muted);font-size:14px}
+  footer img{height:40px;display:block;margin:0 auto 6px}
+  @media (max-width:640px){
+    h1{font-size:21px}
+    .legend,.voices{grid-template-columns:1fr}
+    .bar{grid-template-columns:1fr;gap:4px}
+    .kv{grid-template-columns:1fr}
+    .kv dt{margin-top:6px}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+  <span class="logobox"><img src="hopa-logo.png" alt="הופה"></span>
+  <h1>הדגמה: רמזור החוסן בכיתה אחת</h1>
+  <p>עשרה תלמידים, שלושה קולות (תלמיד/ה, מחנך/ת, הורה), רמזור לכל מרכיב, ותוכנית ליווי לכתומים ולאדומים. לפי טיוטת <a href="https://docs.google.com/document/d/1B5eoIK-bN7bKbQcgwV27-ZfVq-haZBzBwz0RIRJobMk/edit" target="_blank" rel="noopener" style="color:#fff;font-weight:700">המחוון של הופה למניעת נשירה</a>.</p>
+  <span class="tag">בית הספר, הכיתה והתלמידים בדויים</span>
+</div></header>
+
+<main class="wrap">
+
+<section class="card">
+  <h2>הכיתה</h2>
+  <p><b>"תיכון הדגמה מקצועי"</b> · כיתה י'2 · מגמת מכונאות רכב · 10 תלמידים · מדידת בסיס, פברואר 2027 (כמו שהמחוון מתכנן לשנה הראשונה).</p>
+  <p class="hint">התשובות בדויות, אבל הצבעים לא הוזנו ידנית: הדף מחשב אותם מהתשובות לפי הכללים שבמחוון. לחיצה על תלמיד בטבלה פותחת את כל התשובות שלו, את ההסבר לכל צבע ואת התוכנית.</p>
+  <div class="legend">
+    <div class="leg g"><b>🟢 ירוק</b>במרכיב: כל המשפטים גבוהים.<br>כללי: אפס אדומים, לכל היותר כתום אחד.</div>
+    <div class="leg o"><b>🟠 כתום</b>במרכיב: חלק מהמשפטים נמוכים.<br>כללי: אדום אחד, או שניים עד שלושה כתומים.</div>
+    <div class="leg r"><b>🔴 אדום</b>במרכיב: כל המשפטים נמוכים.<br>כללי: שני אדומים ומעלה<span id="legRule6"> (ולפי סעיף 6 גם ארבעה כתומים ומעלה)</span>.</div>
+  </div>
+  <p class="note" style="margin-top:10px">"נמוך" = לא מסכים או בכלל לא מסכים. "לא בטוח" לא נחשב נמוך וגם לא גבוה. דגל סיכון מהמחנך מעלה את הרמזור הכללי בדרגה.</p>
+  <div class="switch" role="group" aria-label="כלל לרמזור הכללי">
+    <button type="button" data-rule="6" class="on">כלל סעיף 6: גם 4 כתומים = אדום</button>
+    <button type="button" data-rule="1">כלל סעיף 1: רק 2 אדומים = אדום</button>
+  </div>
+  <p class="note">במחוון יש שני ניסוחים לרמזור הכללי. אפשר להחליף ביניהם ולראות מה משתנה (רמז: לין).</p>
+</section>
+
+<section class="card">
+  <h2>רמזור הכיתה</h2>
+  <div class="tblwrap"><table>
+    <thead><tr>
+      <th class="nm">תלמיד/ה</th>
+      <th>1<br>מבוגר משמעותי</th><th>2<br>חוויה יומיומית</th><th>3<br>ערך עצמי</th><th>4<br>מחוברות</th><th>5<br>רלוונטיות</th><th>6<br>תמונת עתיד</th>
+      <th>רמזור<br>חוסן</th><th>רמזור<br>נוכחות</th><th class="fl">דגלים ופערים</th>
+    </tr></thead>
+    <tbody id="matrix"></tbody>
+  </table></div>
+  <p id="totals" style="margin-top:10px;font-weight:700"></p>
+</section>
+
+<section class="card">
+  <h2>מה ההדגמה מגלה</h2>
+  <div class="insight"><b>לין</b> אדומה בלי אף מרכיב אדום: ארבעה מרכיבים "קצת נמוכים", ולחץ גבוה מהלימודים. לפי סעיף 1 היא כתומה. זה בדיוק המקום שבו הסתירה בין שני הניסוחים משנה החלטה על ילדה.</div>
+  <div class="insight"><b>דניאל</b> ענה ירוק על הכול. רק המחנך ראה מעורבות באלימות וחשד לקבוצה מזיקה. שלושה קולות הם לא תוספת, הם מה שתופס את זה.</div>
+  <div class="insight"><b>איתי</b> ירוק בחוסן ואדום בנוכחות. לפי המחוון, זה סימן לחפש סיבה אחרת (כלכלית, בריאותית, משפחתית). תוכנית חוסן לא תעזור לו.</div>
+  <div class="insight"><b>מאיה</b> הצטרפה בנובמבר ואין לה מבוגר. פרק קליטה בשאלון היה מזהה את זה כבר בדצמבר, לא בפברואר.</div>
+  <div class="insight"><b>ריאן ועומר</b>: התלמיד לא נקב בשם של מבוגר או של חוזקה, אבל המחנך וההורה כן. הפער הזה הוא חומר הגלם של שיחת התיווך.</div>
+</section>
+
+<section class="card">
+  <h2>ברמת הכיתה: איזו תוכנית מאקרו מופעלת</h2>
+  <p class="hint">אחוז הכתומים והאדומים בכל מרכיב, והאם עובר את הסף שבמחוון. בבית ספר אמיתי מחשבים לפי שכבה, לא לפי כיתה של 10.</p>
+  <div class="bars" id="bars"></div>
+  <p style="margin-top:12px"><b>ההמלצה:</b> שתי תוכניות מאקרו ולא ארבע. <b>מבוגר משמעותי</b> ("מפת המבוגרים": עד סוף פברואר לכל תלמיד יש מבוגר בשם) ו<b>מחוברות</b> (קבוצות קטנות סביב תחום עניין). ערך עצמי נכנס דרך בנק התפקידים בתוך הקבוצות. למשל: מורה הרכב מלווה "צוות אופניים", וכל מי שבו מקבל תפקיד.</p>
+</section>
+
+<section class="card">
+  <h2>התלמידים, אחד אחד</h2>
+  <p class="hint">לכל תלמיד כתום או אדום: <b>מרכיב מוביל אחד, מתווך אחד, צעד אחד ותאריך מעקב</b>. שאר המרכיבים נכנסים לשיחה, לא לתוכנית נפרדת. ישיבת הצוות שקבעה את התוכניות: 15.2.2027.</p>
+  <div id="students"></div>
+</section>
+
+<section class="card">
+  <h2>מה עושים עם הירוקים?</h2>
+  <ul class="greens">
+    <li><b>הם לא "בלי טיפול".</b> המודל של הראל פיש מיועד לכל התלמידים. הסדירויות של בית הספר הן התוכנית שלהם: מילה אישית בשיעור, פתיחת בוקר, הודעה חיובית להורים, בנק תפקידים. "שומרים על מה שעובד" זו עבודה, לא הזנחה.</li>
+    <li><b>ירוק עם מרכיב כתום</b> (אדם, תמונת עתיד): בלי תוכנית אישית. הוא נכנס למפגשי "העצמי האפשרי" של כל הכיתה בשעת חינוך, ושם "יש כיוון" הופך ל"יש צעד".</li>
+    <li><b>ירוק עם דגל פער</b> (שירה): שיחה קצרה אחת עם המחנכת. מי צודק, היא או התצפית? אם התצפית, היא עוברת לכתום.</li>
+    <li><b>ירוק בחוסן, אדום בנוכחות</b> (איתי): לא תוכנית חוסן. בשיחה מתברר שהוא עובד בבקרים בעסק המשפחתי. מיצוי זכויות, מענה כלכלי ותיאום מערכת שעות.</li>
+    <li><b>הירוקים הם משאב.</b> הם החונכים, ראשי הקבוצות הקטנות והחברים המלווים של תלמידים חדשים. נועה יכולה ללוות את מאיה בשבועיים הראשונים.</li>
+    <li><b>ממשיכים לשים לב בין המדידות.</b> ירוק יכול לרדת לפני מאי. רמזור הנוכחות השבועי וכישלון ראשון בתעודה הם מה שיתפוס את זה.</li>
+    <li><b>הזמן האישי הולך לאדומים ולכתומים.</b> במחקר על Communities In Schools המשאב זלג מעצמו לתלמידים הקלים יותר. הירוקים מקבלים את מה שכל הכיתה מקבלת.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>העומס על הצוות</h2>
+  <p>בכיתה אחת: <b>6 תלמידים בליווי, 6 מתווכים</b> (מורה הרכב, המחנכת, מובילת הופה, המורה המקצועי, המורה לאמנות, היועצת), וישיבת צוות שבועית של 30 דקות. בשכבה של ארבע כיתות זה 20 עד 25 תלמידים.</p>
+  <p><b>השאלה למובילות:</b> כמה תלמידים כתומים ואדומים מתווך אחד יכול להחזיק בשבוע רגיל, ומי בצוות באמת פנוי לזה?</p>
+</section>
+
+<footer>
+  <img src="hopa-logo.png" alt="הופה">
+  הדגמה לדיון פנימי · דצמבר 2026 · <a href="https://hopa.org.il" target="_blank" rel="noopener"><span class="ltr">hopa.org.il</span></a>
+</footer>
+</main>
+
+<script>
+// ---------- סולמות ----------
+var AG={5:'מסכים בהחלט',4:'מסכים',3:'לא בטוח',2:'לא מסכים',1:'בכלל לא מסכים'};
+var EASE={4:'קל מאוד',3:'קל',2:'קשה',1:'קשה מאוד',0:'אין לי'};
+var EASE_WHO=['המחנך/ת','מורה אחר','היועצת','מדריך או חונך','אבא','אמא'];
+var LIKE={4:'אוהב/ת מאוד',3:'אוהב/ת קצת',2:'לא כל כך',1:'בכלל לא'};
+var STRESS={1:'כלל לא',2:'מעט',3:'די לחוץ/ה',4:'לחוץ/ה מאוד'};
+var FAILS={0:'לא נכשלתי',1:'1',2:'2',3:'3',4:'4 ומעלה'};
+var FRIENDS={0:'אף אחד',1:'אחד',2:'שניים',3:'שלושה ומעלה'};
+var FUT={2:'יש כיוון ויש צעד',1:'יש כיוון בלי צעד',0:'אין כיוון'};
+var COMP=['מבוגר משמעותי','חוויה יומיומית חיובית','ערך עצמי ומסוגלות','מחוברות חברתית','רלוונטיות','תמונת עתיד'];
+var CN={g:'ירוק',o:'כתום',r:'אדום'};
+function low(v){return v<=2} function high(v){return v>=4}
+
+// ---------- הנתונים (בדויים) ----------
+// s = תלמיד/ה: t[3] משפטי המורים, ease[6] קל לדבר עם, q5 הורים עוזרים, q6 שם מבוגר, q7 יחס לבי"ס, b[3] נעים/שייך/בטוח, q11 לחץ,
+//     c3[3] טוב בדבר/תפקיד/שמים לב, fails, q16, c4[3] כיתה, friends, c5[2], q23, q23t
+// t = מחנך/ת, p = הורה, att = היעדרויות בשבוע (ממוצע, מהמערכת)
+var S=[
+ {n:'נועה',g:'f',att:0,
+  s:{t:[5,4,5],ease:[4,3,3,0,3,4],q5:5,q6:'רונית, המחנכת',q7:4,b:[5,5,5],q11:2,c3:[5,4,4],fails:0,q16:'חזקה במתמטיקה, קשה לי בהיסטוריה',c4:[4,4,5],friends:3,c5:[5,5],q23:2,q23t:'קורס חשמלאות רכב בצבא'},
+  t:{adult:'יש: רונית, המחנכת',adultYes:true,parents:'מאוד',morning:'רגוע ומשתתף',bully:'לא',strength:'אחראית, מובילה את צוות האירועים',neg:'0',breaks:'עם קבוצה קבועה',harm:'לא',practical:'קבוע',future:'ברור',flags:[]},
+  p:{adult:'כן: רונית',talk:'קל',know:'כן',willing:'כן',good:'כן',strength:'כדורסל',friends:'כן, קבוע',learn:'כן',future:'כן'}},
+ {n:'אדם',g:'m',att:0,
+  s:{t:[4,4,4],ease:[3,3,2,0,3,3],q5:4,q6:'יוסי, המורה לרכב',q7:3,b:[4,4,5],q11:2,c3:[5,4,4],fails:0,q16:'תיקון מנועים. קשה לי באנגלית',c4:[4,4,4],friends:2,c5:[5,5],q23:1,q23t:'רוצה להיות מכונאי, לא יודע איך מתחילים'},
+  t:{adult:'יש: יוסי, המורה לרכב',adultYes:true,parents:'מאוד',morning:'רגוע ומשתתף',bully:'לא',strength:'מדויק בעבודה בסדנה',neg:'0',breaks:'עם קבוצה קבועה',harm:'לא',practical:'קבוע',future:'מעורפל',flags:[]},
+  p:{adult:'כן: יוסי',talk:'קל',know:'כן',willing:'כן',good:'כן',strength:'מכוניות',friends:'כן, קבוע',learn:'כן',future:'קצת'},
+  green:'ירוק עם מרכיב כתום אחד (תמונת עתיד). בלי תוכנית אישית: נכנס למפגשי "העצמי האפשרי" של הכיתה. נקודה לשיחת ההכוון: יוסי, המורה לרכב, יכול להראות לו מסלול אחד לחשמלאות או מכונאות רכב.'},
+ {n:'שירה',g:'f',att:0,
+  s:{t:[4,5,4],ease:[3,3,3,0,4,4],q5:5,q6:'דנה, היועצת',q7:4,b:[4,4,4],q11:3,c3:[4,4,4],fails:0,q16:'חזקה באנגלית',c4:[4,4,4],friends:2,c5:[4,4],q23:2,q23t:'שירות לאומי ואחר כך סיעוד'},
+  t:{adult:'יש: דנה, היועצת',adultYes:true,parents:'מאוד',morning:'רגוע ומשתתף',bully:'לא',strength:'כותבת יפה',neg:'0',breaks:'לבד',harm:'לא',practical:'קבוע',future:'ברור',flags:[]},
+  p:{adult:'כן: דנה',talk:'קל',know:'כן',willing:'כן',good:'כן',strength:'כותבת סיפורים',friends:'לפעמים',learn:'כן',future:'כן'},
+  green:'ירוקה, עם דגל פער: היא דיווחה על שני חברים קרובים, והמחנכת רואה אותה לבד בהפסקות. שיחה קצרה אחת עם המחנכת, בלי תוכנית. אם התצפית מדויקת, היא עוברת לכתום במרכיב 4.'},
+ {n:'איתי',g:'m',att:3,
+  s:{t:[4,4,4],ease:[3,3,2,0,3,3],q5:4,q6:'רונית, המחנכת',q7:3,b:[4,4,4],q11:3,c3:[4,4,3],fails:1,q16:'מהיר בחשבון',c4:[4,4,4],friends:2,c5:[4,5],q23:2,q23t:'לפתוח מוסך עם אבא'},
+  t:{adult:'יש: רונית, המחנכת',adultYes:true,parents:'חלקית',morning:'נמנע או מאחר',bully:'לא',strength:'אחראי מאוד, עוזר בעסק המשפחתי',neg:'1 עד 2',breaks:'עם קבוצה קבועה',harm:'לא',practical:'לפעמים',future:'ברור',flags:[]},
+  p:{adult:'כן: רונית',talk:'קל',know:'כן',willing:'לפעמים',good:'כן',strength:'עוזר לאבא בעסק',friends:'לפעמים',learn:'כן',future:'כן'},
+  green:'ירוק בחוסן, אדום בנוכחות (3 היעדרויות בשבוע). לפי המחוון: לחפש סיבה אחרת. בשיחה עם המחנכת מתברר שהוא עובד בבקרים בעסק המשפחתי. מה עושים: מיצוי זכויות ומענה כלכלי מהמאגר, שיחה עם ההורים, ותיאום מערכת שעות כך שהסדנה לא נופלת על ימי העבודה. לא תוכנית חוסן.'},
+ {n:'יוסף',g:'m',att:2,
+  s:{t:[4,4,4],ease:[3,3,2,0,3,3],q5:4,q6:'רונית, המחנכת',q7:3,b:[4,3,4],q11:2,c3:[4,4,3],fails:1,q16:'בישול. קשה לי במכניקה',c4:[4,4,4],friends:2,c5:[3,2],q23:1,q23t:'אולי בישול'},
+  t:{adult:'יש: רונית, המחנכת',adultYes:true,parents:'מאוד',morning:'נכנס אבל מנותק',bully:'לא',strength:'מבשל לכל הכיתה בטיולים',neg:'1 עד 2',breaks:'עם קבוצה קבועה',harm:'לא',practical:'לפעמים',future:'מעורפל',flags:[]},
+  p:{adult:'כן: רונית',talk:'קל',know:'כן',willing:'לפעמים',good:'לפעמים',strength:'מבשל בבית כל שישי',friends:'כן, קבוע',learn:'לא',future:'קצת'},
+  plan:{lead:'5 · רלוונטיות',med:'המורה המקצועי במגמה',steps:['שבוע 1: שיחה עם המתווך: מה כן מעניין, גם מחוץ לבית הספר. התשובה כבר בשאלונים: בישול.','שבוע 2: משימה בסדנה שהמורה בונה איתו ומחוברת לזה (למשל תחזוקת ציוד המטבח של בית הספר).','שבוע 3: ביקור במקום עבודה אחד מהמאגר בתחום הבישול. אם הכיוון מחזיק, נבדקת בכנות התאמת המגמה.','תמונת עתיד (כתום) נכנסת דרך מפגשי "העצמי האפשרי" של הכיתה.'],follow:'29.3.2027: שאלה 22 ונוכחות'}},
+ {n:'מאיה',g:'f',att:0,joined:'נובמבר 2026',
+  s:{t:[2,2,1],ease:[2,2,0,0,3,4],q5:4,q6:'',q7:3,b:[4,3,4],q11:2,c3:[4,3,4],fails:0,q16:'ציור. קשה לי במתמטיקה',c4:[3,4,3],friends:1,c5:[4,4],q23:2,q23t:'עיצוב פנים'},
+  t:{adult:'לא בטוח',adultYes:false,parents:'חלקית',morning:'רגוע ומשתתף',bully:'לא',strength:'מציירת מעולה',neg:'0',breaks:'עם אחד או שניים',harm:'לא',practical:'קבוע',future:'ברור',flags:[]},
+  p:{adult:'לא יודע',talk:'קל',know:'לא',willing:'כן',good:'לפעמים',strength:'ציור',friends:'לפעמים',learn:'כן',future:'כן'},
+  plan:{lead:'1 · מבוגר משמעותי',med:'המורה לאמנות (תחום עניין משותף)',steps:['שבוע 1: הצוות קובע מבוגרת בשם לפי תחום עניין, ונרשם במערכת לשנה לפחות.','שבוע 1: שיחת היכרות של עשר דקות, לא על בעיה. במקביל: נועה מלווה אותה בהפסקות בשבועיים הראשונים.','שבוע 2: הודעה להורים: "אני המבוגרת של הבת שלכם בבית הספר, ככה פונים אליי". ההורים ענו שהם לא יודעים למי לפנות.','כל שבועיים: שיחה קבועה ביום ובשעה ידועים.'],follow:'8.3.2027: בדיקה חוזרת של שאלות 1, 4 ו־6'}},
+ {n:'דניאל',g:'m',att:2,
+  s:{t:[4,4,3],ease:[3,3,2,3,2,3],q5:4,q6:'אבי, המאמן',q7:3,b:[4,4,4],q11:1,c3:[5,4,4],fails:1,q16:'כדורגל',c4:[5,4,4],friends:3,c5:[4,4],q23:2,q23t:'קרבי ואז אבטחה'},
+  t:{adult:'יש: אבי, המדריך',adultYes:true,parents:'חלקית',morning:'נכנס אבל מנותק',bully:'לא',strength:'מנהיג בקבוצה',neg:'1 עד 2',breaks:'עם קבוצה קבועה',harm:'חושד',practical:'קבוע',future:'ברור',flags:['מעורבות באירוע אלימות השנה']},
+  p:{adult:'כן: המאמן',talk:'קשה',know:'כן',willing:'כן',good:'לפעמים',strength:'ספורט',friends:'כן, קבוע',learn:'לפעמים',future:'כן'},
+  plan:{lead:'דגל סיכון (לא מרכיב)',med:'היועצת, עם אבי המדריך',steps:['שבוע 1: היועצת מעורבת לפי הכלל: דגל סיכון מחייב אותה בכל צבע.','לא מנתקים אותו מהקבוצה בכוח. מציעים קבוצה חלופית עם תפקיד ומבוגר: אבי, שהוא כבר המבוגר שלו, נותן לו תפקיד בקבוצת הספורט.','שבוע 2: שיחה עם ההורים. האב ענה שקשה לילד לדבר איתם.'],follow:'עדכון שבועי בצוות המוביל'}},
+ {n:'עומר',g:'m',att:3,
+  s:{t:[2,3,3],ease:[3,2,2,0,2,3],q5:3,q6:'',q7:1,b:[2,2,3],q11:3,c3:[2,2,2],fails:4,q16:'לא יודע. קשה לי הכול',c4:[4,4,3],friends:2,c5:[4,2],q23:2,q23t:'חשמלאי'},
+  t:{adult:'לא בטוח',adultYes:false,parents:'כמעט לא',morning:'נמנע או מאחר',bully:'לא',strength:'טוב בחשמל, תיקן את המקרן בכיתה',neg:'3 עד 4',breaks:'עם קבוצה קבועה',harm:'לא',practical:'לפעמים',future:'ברור',flags:[]},
+  p:{adult:'לא יודע',talk:'קשה',know:'כן',willing:'לא',good:'לא',strength:'מתקן דברים חשמליים בבית',friends:'כן, קבוע',learn:'לא',future:'כן'},
+  plan:{lead:'2 · חוויה יומיומית',med:'מובילת הופה (עומר בוחר מבוגר להמשך)',steps:['שבוע 1: מחפשים את "השעה הטובה": שיעור או פעילות אחת ביום שבה הוא מצליח, ובונים ממנה את ההתחלה.','שבוע 1: שיחת חוזקות עם מה שכתבו המחנך וההורה: "ההורים שלך אומרים שאתה מתקן כל דבר חשמלי בבית". הוא עצמו כתב "לא יודע".','שבוע 2: לא מנסים לסגור ארבעה כישלונות. יעד קרוב אחד (שני שיעורים ומשימה אחת) ותגבור מהמאגר. רגשי ולימודי יחד.','שבוע 2: הוא רוצה להיות חשמלאי ולומד רכב. בודקים בכנות התאמת מגמה.'],follow:'29.3.2027. בלי שינוי: היועצת בודקת לקות למידה, ושיחה עם ההורים על מעבר מגמה'}},
+ {n:'לין',g:'f',att:0,
+  s:{t:[4,3,4],ease:[3,2,2,0,2,3],q5:4,q6:'המחנכת',q7:3,b:[4,4,4],q11:4,c3:[3,2,3],fails:2,q16:'ציור. קשה לי בפיזיקה',c4:[4,4,4],friends:2,c5:[4,4],q23:1,q23t:'משהו בעיצוב'},
+  t:{adult:'יש: המחנכת',adultYes:true,parents:'מאוד',morning:'רגוע ומשתתף',bully:'לא',strength:'מצטיינת בעיצוב',neg:'1 עד 2',breaks:'עם אחד או שניים',harm:'לא',practical:'קבוע',future:'מעורפל',flags:[]},
+  p:{adult:'כן: המחנכת',talk:'קל',know:'כן',willing:'כן',good:'לפעמים',strength:'ציור, אנימה',friends:'לפעמים',learn:'כן',future:'קצת'},
+  plan:{lead:'1 · מבוגר משמעותי',med:'המחנכת',steps:['אין מרכיב אחד בוער, הכול קצת נמוך, והיא "לחוצה מאוד". תלמידה ש"נעלמת" בשקט.','שבוע 1: שיחה עם המחנכת על עומס. תיאום עם המורים על יעד אחד לשליש, לא הכול.','שבוע 2: תפקיד מבנק התפקידים לפי החוזקה: היא מעצבת את הפוסטר לאירוע ההצלחות.','תמונת עתיד: מפגשי "העצמי האפשרי" של הכיתה.'],follow:'8.3.2027'}},
+ {n:'ריאן',g:'m',att:2,
+  s:{t:[2,2,2],ease:[2,2,0,1,2,3],q5:4,q6:'',q7:2,b:[3,2,4],q11:2,c3:[4,2,3],fails:1,q16:'משחקי מחשב. קשה לי באנגלית',c4:[2,3,2],friends:0,c5:[4,4],q23:1,q23t:'משהו עם הידיים'},
+  t:{adult:'יש: יוסי, המורה לרכב',adultYes:true,parents:'חלקית',morning:'נכנס אבל מנותק',bully:'חושד',strength:'טוב עם הידיים בסדנה',neg:'1 עד 2',breaks:'לבד',harm:'לא',practical:'קבוע',future:'מעורפל',flags:['סימני מצוקה (עייפות)']},
+  p:{adult:'לא יודע',talk:'קשה',know:'לא',willing:'לפעמים',good:'לא',strength:'מתקן אופניים לכל השכונה',friends:'לא',learn:'כן, על הסדנה',future:'קצת'},
+  plan:{lead:'1 · מבוגר משמעותי',med:'יוסי, המורה לרכב (אם ריאן בוחר בו)',steps:['יום 1: קודם בטיחות. היועצת בודקת את החשד להצקות ואת סימני המצוקה.','שבוע 1: מובילת הופה שואלת את ריאן מי המבוגר שהוא היה רוצה. שלושת הקולות מצביעים על אותו כיוון: מורה הרכב, הסדנה, אופניים. התאמה לפי תחום עניין הכפילה את האפקט במחקר על חונכות.','שבוע 1: שיחת "טיפוח באהבה" על אופניים. בלי היעדרויות ובלי ציונים.','הצעד: ריאן מקים עם יוסי "פינת תיקון אופניים" בסדנה, פעם בשבוע בהפסקה הגדולה. זה תפקיד (מרכיב 3) וזה מביא אליו תלמידים (מרכיב 4).','שבוע 2: פגישה של ריאן, ההורים ויוסי. ההורים לא יודעים למי לפנות. אחרי הפגישה כן.','כל שבוע: שיחה קבועה, ופנייה באותו יום על כל היעדרות.'],follow:'29.3.2027. בלי שינוי: היועצת לבירור עומק'}}
+];
+
+// ---------- חישוב לפי כללי המחוון ----------
+function c1(st){var s=st.s,lows=s.t.filter(low).length,easy=s.ease.slice(0,4).filter(function(v){return v>=3}).length,
+  parentsHard=s.ease.slice(4).every(function(v){return v<3}),w=[];
+  if(lows===3&&easy===0){w.push('שלושת משפטי המורים נמוכים, ואין אף מבוגר בבית הספר שקל לדבר איתו');return{c:'r',w:w}}
+  if(lows)w.push(lows+' ממשפטי המורים נמוכים');
+  if(easy<=1)w.push(easy===0?'אין מבוגר בבית הספר שקל לדבר איתו':'רק מבוגר אחד בבית הספר שקל לדבר איתו');
+  if(parentsHard)w.push('קשה לדבר עם שני ההורים');
+  return{c:w.length?'o':'g',w:w}}
+function c2(st){var s=st.s,lows=s.b.filter(low).length,w=[];
+  if(s.q7===1)w.push('"בכלל לא" אוהב את בית הספר');
+  if(lows===3)w.push('שלושת משפטי השייכות נמוכים');
+  if(w.length)return{c:'r',w:w};
+  if(s.q7===2)w.push('"לא כל כך" אוהב את בית הספר');
+  if(lows)w.push(lows+' ממשפטי השייכות נמוכים');
+  if(s.q11===4)w.push('לחוץ/ה מאוד מהלימודים');
+  return{c:w.length?'o':'g',w:w}}
+function c3(st){var s=st.s,lows=s.c3.filter(low).length,w=[];
+  if(lows===3){w.push('שלושת המשפטים נמוכים');return{c:'r',w:w}}
+  if(low(s.c3[0])&&s.fails>=3){w.push('"אין דבר שאני טוב בו" יחד עם '+FAILS[s.fails]+' כישלונות');return{c:'r',w:w}}
+  if(lows)w.push(lows+' מהמשפטים נמוכים');
+  if(s.fails>=3)w.push(FAILS[s.fails]+' כישלונות');
+  return{c:w.length?'o':'g',w:w}}
+function c4(st){var s=st.s,lows=s.c4.filter(low).length,w=[];
+  if(lows===3)w.push('שלושת משפטי הכיתה נמוכים');
+  if(s.friends===0)w.push('אף חבר קרוב');
+  if(w.length)return{c:'r',w:w};
+  if(lows)w.push(lows+' ממשפטי הכיתה נמוכים');
+  if(s.friends===1)w.push('חבר/ה קרוב/ה אחד/ת בלבד');
+  if(st.t.breaks==='לבד')w.push('המחנך/ת רואה אותו/ה לבד בהפסקות');
+  return{c:w.length?'o':'g',w:w}}
+function c5(st){var s=st.s,lows=s.c5.filter(low).length,w=[];
+  if(lows===2){w.push('שני המשפטים נמוכים');return{c:'r',w:w}}
+  if(lows)w.push('משפט אחד נמוך');
+  else if(!s.c5.every(high))w.push('לא שני המשפטים גבוהים ("לא בטוח")');
+  if(st.t.practical==='לא')w.push('המחנך/ת: לא משתתף/ת בהתנסות');
+  return{c:w.length?'o':'g',w:w}}
+function c6(st){var s=st.s,w=[],grade=10;
+  if(s.q23===0){w.push('אין כיוון');return{c:'r',w:w}}
+  if(s.q23===1&&grade>=11){w.push('יש כיוון בלי צעד (י"א–י"ב)');return{c:'r',w:w}}
+  if(s.q23===1)w.push('יש כיוון בלי צעד');
+  if(st.t.future==='מעורפל')w.push('המחנך/ת: הכיוון מעורפל');
+  return{c:w.length?'o':'g',w:w}}
+var FNS=[c1,c2,c3,c4,c5,c6];
+var RULE=6;
+function overall(cols,flags){var r=cols.filter(function(c){return c==='r'}).length,o=cols.filter(function(c){return c==='o'}).length,c;
+  if(r>=2||(RULE===6&&o>=4))c='r';else if(r===1||o>=2)c='o';else c='g';
+  var base=c;if(flags&&c!=='r')c=(c==='g'?'o':'r');
+  return{c:c,base:base,r:r,o:o}}
+function attColor(a){return a>=3?'r':a===2?'o':'g'}
+function gaps(st,res){var g=[];
+  if(res[0].c==='r'&&st.t.adultYes)g.push('מבוגר משמעותי: התלמיד/ה אדום/ה, והמחנך/ת ענה "'+st.t.adult+'"');
+  if(st.t.breaks==='לבד'&&st.s.friends>=2&&!st.s.c4.some(low))g.push('מחוברות: התלמיד/ה דיווח/ה על '+FRIENDS[st.s.friends]+' חברים קרובים, והמחנך/ת רואה אותו/ה לבד בהפסקות');
+  if(low(st.s.c3[0])&&st.t.strength)g.push('ערך עצמי: התלמיד/ה לא מזהה חוזקה, אבל המחנך/ת ("'+st.t.strength+'") וההורה ("'+st.p.strength+'") כן. חומר לשיחת התיווך');
+  return g}
+function evalStudent(st){var res=FNS.map(function(f){return f(st)}),cols=res.map(function(x){return x.c}),
+  flags=st.t.flags.length>0,ov=overall(cols,flags);return{res:res,cols:cols,ov:ov,gaps:gaps(st,res)}}
+
+// ---------- תצוגה ----------
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dot(c,label){return '<span class="dot '+c+'" role="img" aria-label="'+(label?label+': ':'')+CN[c]+'" title="'+(label?label+': ':'')+CN[c]+'">'+({g:'✓',o:'!',r:'!!'}[c])+'</span>'}
+function pill(c,txt){return '<span class="pill '+c+'">'+({g:'🟢',o:'🟠',r:'🔴'}[c])+' '+esc(txt||CN[c])+'</span>'}
+function A(v){return '<span class="'+(low(v)?'low':'')+'">'+AG[v]+'</span>'}
+
+function voices(st,i){var s=st.s,t=st.t,p=st.p,S1,T1,P1;
+  if(i===0){S1='<div>המורים מתעניינים בי כאדם: '+A(s.t[0])+'</div><div>אפשר לקבל עזרה נוספת: '+A(s.t[1])+'</div><div>המורים הוגנים: '+A(s.t[2])+'</div><div>קל לדבר עם: '+s.ease.map(function(v,k){return EASE_WHO[k]+' <span class="'+(v<3?'low':'')+'">'+EASE[v]+'</span>'}).join(' · ')+'</div><div>ההורים מוכנים לעזור: '+A(s.q5)+'</div><div>המבוגר שאני הכי סומך/ת עליו: '+(s.q6?esc(s.q6):'<span class="low">(ריק)</span>')+'</div>';
+    T1='<div>מבוגר שפונה אליו מיוזמתו: '+esc(t.adult)+'</div><div>ההורים שותפים: '+esc(t.parents)+'</div>';
+    P1='<div>מבוגר שהילד/ה סומך/ת עליו: '+esc(p.adult)+'</div><div>קל לילד/ה לדבר איתנו: '+esc(p.talk)+'</div><div>יודעים למי לפנות: '+esc(p.know)+'</div>';}
+  if(i===1){S1='<div>מה אני מרגיש/ה כלפי בית הספר: <span class="'+(s.q7<=2?'low':'')+'">'+LIKE[s.q7]+'</span></div><div>מקום שנעים להיות בו: '+A(s.b[0])+'</div><div>מרגיש/ה שייך/ת: '+A(s.b[1])+'</div><div>מרגיש/ה בטוח/ה: '+A(s.b[2])+'</div><div>לחץ מהלימודים: <span class="'+(s.q11===4?'low':'')+'">'+STRESS[s.q11]+'</span></div>';
+    T1='<div>כניסה לבוקר: '+esc(t.morning)+'</div><div>חווה הצקות: '+esc(t.bully)+'</div>';
+    P1='<div>הולך/ת ברצון: '+esc(p.willing)+'</div><div>מספר/ת על דברים טובים: '+esc(p.good)+'</div>';}
+  if(i===2){S1='<div>יש דבר אחד שאני באמת טוב/ה בו: '+A(s.c3[0])+'</div><div>יש לי תפקיד שחשוב למישהו: '+A(s.c3[1])+'</div><div>כשאני מצליח/ה, מישהו שם לב: '+A(s.c3[2])+'</div><div>כישלונות בתעודה: <span class="'+(s.fails>=3?'low':'')+'">'+FAILS[s.fails]+'</span></div><div>הכי חזק/ה, הכי קשה: '+esc(s.q16)+'</div>';
+    T1='<div>חוזקה ותפקיד: '+esc(t.strength)+'</div><div>ציונים שליליים: '+esc(t.neg)+'</div>';
+    P1='<div>במה הילד/ה טוב/ה: '+esc(p.strength)+'</div>';}
+  if(i===3){S1='<div>התלמידים בכיתה נהנים יחד: '+A(s.c4[0])+'</div><div>רוב התלמידים אדיבים: '+A(s.c4[1])+'</div><div>מקבלים אותי כפי שאני: '+A(s.c4[2])+'</div><div>חברים קרובים: <span class="'+(s.friends<=1?'low':'')+'">'+FRIENDS[s.friends]+'</span></div>';
+    T1='<div>בהפסקות: <span class="'+(t.breaks==='לבד'?'low':'')+'">'+esc(t.breaks)+'</span></div><div>קבוצה מזיקה: <span class="'+(t.harm!=='לא'?'low':'')+'">'+esc(t.harm)+'</span></div>';
+    P1='<div>חברים מחוץ לבית הספר: '+esc(p.friends)+'</div>';}
+  if(i===4){S1='<div>בית הספר מלמד דברים שיועילו בעבודה: '+A(s.c5[0])+'</div><div>המגמה קשורה למה שמעניין אותי: '+A(s.c5[1])+'</div>';
+    T1='<div>משתתף/ת בהתנסות המעשית: '+esc(t.practical)+'</div>';
+    P1='<div>מספר/ת על משהו מעניין שלמד/ה: '+esc(p.learn)+'</div>';}
+  if(i===5){S1='<div>כיוון אחרי התיכון: <span class="'+(s.q23<2?'low':'')+'">'+FUT[s.q23]+'</span></div><div>מה: '+esc(s.q23t)+'</div>';
+    T1='<div>כיוון לאחרי התיכון: '+esc(t.future)+'</div>';
+    P1='<div>דיברנו על אחרי התיכון: '+esc(p.future)+'</div>';}
+  return '<div class="voices"><div class="voice"><h4>התלמיד/ה</h4>'+S1+'</div><div class="voice"><h4>המחנך/ת</h4>'+T1+'</div><div class="voice"><h4>ההורה</h4>'+P1+'</div></div>'}
+
+function render(){
+  var rows='',cards='',cnt={g:0,o:0,r:0},compNon=[0,0,0,0,0,0];
+  S.forEach(function(st,idx){var e=evalStudent(st);cnt[e.ov.c]++;
+    e.cols.forEach(function(c,k){if(c!=='g')compNon[k]++});
+    var notes=[];if(st.t.flags.length)notes.push('דגל: '+st.t.flags.join(', '));
+    if(st.t.bully!=='לא')notes.push('הצקות: '+st.t.bully);
+    if(st.t.harm!=='לא')notes.push('קבוצה מזיקה: '+st.t.harm);
+    if(e.gaps.length)notes.push('פער');if(st.joined)notes.push('הצטרפ/ה ב'+st.joined);
+    rows+='<tr data-i="'+idx+'"><td class="nm">'+esc(st.n)+'</td>'+e.cols.map(function(c,k){return '<td>'+dot(c,COMP[k])+'</td>'}).join('')+
+      '<td>'+pill(e.ov.c)+'</td><td>'+dot(attColor(st.att),'נוכחות')+'</td><td class="fl">'+esc(notes.join(' · '))+'</td></tr>';
+    var why='';e.res.forEach(function(x,k){
+      why+='<div class="comp"><div class="comp-h">'+dot(x.c,COMP[k])+' '+(k+1)+' · '+COMP[k]+'</div>'+voices(st,k)+
+      (x.w.length?'<div class="why"><b>למה '+CN[x.c]+':</b> '+esc(x.w.join(' · '))+'</div>':'<div class="why"><b>ירוק:</b> כל המשפטים גבוהים</div>')+'</div>'});
+    var ovtxt='אדומים: '+e.ov.r+' · כתומים: '+e.ov.o+(st.t.flags.length?(e.ov.base!==e.ov.c?' · דגל סיכון העלה מ'+CN[e.ov.base]+' ל'+CN[e.ov.c]:' · יש דגל סיכון (כבר אדום)'):'');
+    var flagbox=(st.t.flags.length||st.t.bully!=='לא'||st.t.harm!=='לא')?'<div class="flagbox"><b>דגלים מהמחנך/ת:</b> '+esc([].concat(st.t.flags,st.t.bully!=='לא'?['הצקות: '+st.t.bully+' (היועצת, בכל צבע)']:[],st.t.harm!=='לא'?['קבוצה מזיקה: '+st.t.harm+' (דגל לצוות)']:[]).join(' · '))+'</div>':'';
+    var gapbox=e.gaps.length?'<div class="gapbox"><b>לבדיקה, פער בין הקולות:</b><ul>'+e.gaps.map(function(g){return '<li>'+esc(g)+'</li>'}).join('')+'</ul></div>':'';
+    var att='<p class="note">נוכחות (מהמערכת): '+st.att+' היעדרויות בשבוע בממוצע · '+CN[attColor(st.att)]+(st.joined?' · הצטרפ/ה לבית הספר ב'+st.joined:'')+'</p>';
+    var plan='';
+    if(st.plan){plan='<div class="plan"><h4>תוכנית הליווי</h4><dl class="kv"><dt>מרכיב מוביל</dt><dd>'+esc(st.plan.lead)+'</dd><dt>מתווך/ת</dt><dd>'+esc(st.plan.med)+'</dd><dt>מעקב</dt><dd>'+esc(st.plan.follow)+'</dd></dl><ul>'+st.plan.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}
+    else if(st.green){plan='<div class="plan" style="background:var(--gs)"><h4>מה עושים</h4><p>'+esc(st.green)+'</p></div>'}
+    else{plan='<div class="plan" style="background:var(--gs)"><h4>מה עושים</h4><p>שומרים על מה שעובד: הסדירויות של בית הספר. נועה יכולה ללוות את מאיה בשבועיים הראשונים שלה.</p></div>'}
+    cards+='<details class="st" id="st'+idx+'"><summary><span class="sname">'+esc(st.n)+'</span>'+pill(e.ov.c)+'<span class="sdots">'+e.cols.map(function(c,k){return dot(c,COMP[k])}).join('')+'</span><span class="chev">לפרטים ▾</span></summary><div class="sbody"><p class="note" style="margin-top:10px">'+esc(ovtxt)+'</p>'+att+flagbox+gapbox+plan+why+'</div></details>';
+  });
+  document.getElementById('matrix').innerHTML=rows;
+  document.getElementById('students').innerHTML=cards;
+  document.getElementById('totals').innerHTML=pill('g',cnt.g+' ירוקים')+' '+pill('o',cnt.o+' כתומים')+' '+pill('r',cnt.r+' אדומים');
+  // מאקרו
+  var n=S.length,love=S.filter(function(x){return x.s.q7>=3}).length,alone=S.filter(function(x){return x.t.breaks==='לבד'}).length;
+  var trig=[
+    {y:compNon[0]/n>0.25,t:'הסף: יותר מ־25%'},
+    {y:love/n<0.67,t:'הסף: מתחת לארצי. אוהבים את בית הספר: '+Math.round(love/n*100)+'% (ארצי 67%)'},
+    {y:compNon[2]/n>0.25,t:'הסף: יותר מ־25%'},
+    {y:alone/n>0.10,t:'הסף: יותר מ־10% לבד. לבד בהפסקות: '+Math.round(alone/n*100)+'%'},
+    {y:compNon[4]/n>0.25,t:'הסף: יותר מ־25%'},
+    {y:false,t:'הסף חל רק על י"א–י"ב (יותר מ־30% בלי כיוון)'}];
+  document.getElementById('bars').innerHTML=COMP.map(function(c,k){var pr=Math.round(compNon[k]/n*100);
+    var rr=S.filter(function(st){return evalStudent(st).cols[k]==='r'}).length,oo=compNon[k]-rr;
+    return '<div class="bar"><div><b>'+(k+1)+' · '+c+'</b><br><span class="note">'+pr+'% כתומים ואדומים</span></div><div class="track"><span style="width:'+(rr/n*100)+'%;background:var(--r)"></span><span style="width:'+(oo/n*100)+'%;background:var(--o)"></span></div><div class="trig '+(trig[k].y?'yes':'no')+'">'+(trig[k].y?'מופעלת':'לא מופעלת')+'<br><span class="note" style="font-weight:400">'+esc(trig[k].t)+'</span></div></div>'}).join('');
+  document.getElementById('legRule6').style.display=RULE===6?'':'none';
+  Array.prototype.forEach.call(document.querySelectorAll('#matrix tr'),function(tr){tr.addEventListener('click',function(){var d=document.getElementById('st'+tr.getAttribute('data-i'));d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})})});
+}
+Array.prototype.forEach.call(document.querySelectorAll('.switch button'),function(b){b.addEventListener('click',function(){
+  RULE=+b.getAttribute('data-rule');Array.prototype.forEach.call(document.querySelectorAll('.switch button'),function(x){x.classList.toggle('on',x===b)});render()})});
+render();
+</script>
+</body>
+</html>
