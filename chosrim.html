@@ -3,160 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מה חסר בבתי הספר — מיטב ואסמאא · הופה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>מה חסר בבתי הספר · הופה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#E8348A;--yellow:#FFF200;--ink:#1d1d26;--mut:#5f6170;--line:#e6e6ee;--bg:#f7f7fa;--red:#d92d4b;--amber:#d98a00;--green:#1a9a5c}
-*{box-sizing:border-box}
-body{margin:0;font-family:Rubik,"Heebo","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-.top{background:#fff;border-bottom:4px solid var(--pink);padding:18px 16px 14px}
-.top .in{max-width:860px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.top img{height:44px}
-.top h1{font-size:1.35rem;margin:0;font-weight:800}
-.top p{margin:2px 0 0;color:var(--mut);font-size:.92rem}
-.top a.site{margin-inline-start:auto;color:var(--pink);font-weight:500;text-decoration:none;font-size:.92rem}
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 8px}
-.tabs .in{max-width:860px;margin:0 auto;display:flex;gap:8px}
-.tabs button{flex:1;font:inherit;font-weight:700;font-size:1.02rem;padding:11px 8px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-main{max-width:860px;margin:0 auto;padding:4px 16px 40px}
-.howto{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.93rem;margin:6px 0 16px}
-.howto b{color:var(--pink)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mut);margin-top:6px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
-.legend .r::before{background:var(--red)} .legend .a::before{background:var(--amber)}
-.person{display:none}.person.on{display:block}
-.phead{background:var(--yellow);border-radius:14px;padding:12px 16px;margin-bottom:14px}
-.phead h2{margin:0;font-size:1.3rem}
-.phead p{margin:2px 0 0;font-size:.93rem}
-.school{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;break-inside:avoid}
-.school header{display:flex;gap:10px;align-items:flex-start}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
-.school h3{margin:0;font-size:1.12rem}
-.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:.88rem}
-.cnote{margin-top:8px;background:#fff4f6;border:1px solid #f6c9d3;color:#8a1730;border-radius:10px;padding:7px 10px;font-size:.92rem}
-.school h4{margin:12px 0 6px;font-size:.92rem;color:var(--mut);font-weight:500}
-.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.tasks li{padding:7px 10px;border-radius:9px;border-inline-start:5px solid;background:#fafafc;font-size:.96rem}
-.tasks li.red{border-color:var(--red)} .tasks li.amber{border-color:var(--amber)} .tasks li.ok{border-color:var(--green)}
-.tasks a{color:var(--pink);font-weight:500}
-.mapping{margin-top:10px;font-size:.92rem;padding:7px 10px;border-radius:9px;background:#f1f6ff}
-.mapping.wait{background:#f3f3f6;color:var(--mut)}
-.mapping .lbl{font-weight:700}
-.extra{margin-top:8px;font-size:.88rem;color:var(--mut)}
-footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 16px 30px}
-footer a{color:var(--pink)}
+body{margin:0;font-family:Rubik,"Heebo","Segoe UI",system-ui,sans-serif;background:#f7f7fa;color:#1d1d26;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.box{background:#fff;border-top:5px solid #E8348A;border-radius:16px;padding:26px 22px;max-width:460px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+img{height:48px}h1{font-size:1.35rem;margin:14px 0 8px}p{color:#5f6170;line-height:1.6;margin:0 0 18px}
+a.btn{display:inline-block;background:#1d1d26;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px}
+small{display:block;margin-top:14px;color:#8a8c99}
 </style>
 </head>
 <body>
-<div class="top"><div class="in">
+<div class="box">
 <img src="hopa-logo.png" alt="הופה">
-<div><h1>מה חסר בבתי הספר</h1><p>רשימת עבודה מול רכזי הבוגרים · נכון ל-8.12.2026, מתוך הופה סקיור</p></div>
-<a class="site" href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a>
-</div></div>
-<div class="tabs"><div class="in" role="tablist">
-<button role="tab" data-k="meitav" aria-selected="true">מיטב</button>
-<button role="tab" data-k="asmaa" aria-selected="false">אסמאא</button>
-</div></div>
-<main>
-<div class="howto">
-בכל בית ספר מופיע <b>מה לסגור עם הרכז/ת</b>, מהדחוף לפחות דחוף. בתי הספר שיש בהם הכי הרבה לטפל מופיעים ראשונים.
-את שמות הבוגרים שחסר להם טלפון, ת"ז או שנת סיום מוצאים בהופה סקיור: <b>ניהול בוגרים ← חיפוש בשם בית הספר ← סינון לפי מה שחסר</b>. את הרשימה הזו לא שולחים לרכז/ת כמו שהיא, היא לעבודה שלנו.
-<div class="legend"><span class="r">דחוף (חוסר גדול או אין רשימה)</span><span class="a">לסגור בהמשך</span></div>
+<h1>הרשימה עברה להופה סקיור</h1>
+<p>"מה חסר בבתי הספר" נמצא עכשיו בתוך הופה סקיור, עם הנתונים העדכניים, שמות הבוגרים שחסר להם משהו והערות.</p>
+<a class="btn" href="https://hopa.org.il/admin/school-gaps">לפתיחה בהופה סקיור</a>
+<small>בתפריט: ניהול כללי ← "מה חסר בבתי הספר" · <a href="https://hopa.org.il" style="color:#E8348A">hopa.org.il</a></small>
 </div>
-<section id="meitav" class="person"><div class="phead"><h2>הרשימה של מיטב</h2><p>חברה כללית · 17 בתי ספר · ב-17 יש מה לסגור</p></div><article class="school"><header><span class="num">1</span><div><h3>אורט מגשימים בית שאן</h3><div class="meta"><span>92 בוגרים במערכת</span></div></div></header><div class="cnote">⚠️ במערכת רשום רק "צוות בית הספר" — לברר את שם הרכז/ת ולעדכן את מיטל</div>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="red"><b>16 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-8.12 · <b>ענו 2 מתוך 92</b> (2%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">2</span><div><h3>תיכון חברתי חיפה</h3><div class="meta"><span>215 בוגרים במערכת</span></div></div></header><div class="cnote">⚠️ אין שם רכז/ת רשום במערכת — לברר מי הרכז/ת ולעדכן את מיטל · חסר טלפון של הרכז/ת</div>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>31 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">3</span><div><h3>תיכון חברתי מצפה רמון</h3><div class="meta"><span class="coord">רכז/ת: ענבל לוי</span><span>150 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="red"><b>24 בוגרים בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-8.12 · <b>ענו 8 מתוך 150</b> (5%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">4</span><div><h3>תיכון נחלים</h3><div class="meta"><span class="coord">רכז/ת: טל מילוא</span><span>153 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>10 בוגרים בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>3 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">5</span><div><h3>תיכון אורט בית הערבה ירושלים</h3><div class="meta"><span class="coord">רכז/ת: יעקב גרונספלד</span><span>441 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>11 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>3 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-13.10 · <b>ענו 35 מתוך 441</b> (8%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">6</span><div><h3>עתיד מגשימים כרמיאל</h3><div class="meta"><span class="coord">רכז/ת: לבנה בן חמו</span><span>238 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>129 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-15.11 · <b>ענו 17 מתוך 238</b> (7%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">7</span><div><h3>עמל אשדוד</h3><div class="meta"><span class="coord">רכז/ת: ריקי מסס</span><span>66 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>7 בוגרים בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">8</span><div><h3>תיכון יוצר עתיד פלמחים</h3><div class="meta"><span class="coord">רכז/ת: שירן עוגן</span><span>83 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>2 בוגרים בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">9</span><div><h3>אורט אדיבי אשקלון</h3><div class="meta"><span class="coord">רכז/ת: סיגל דדון</span><span>321 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div><div class="extra">ℹ️ שנת הסיום חסרה כאן לרוב הבוגרים בגלל תקלה אצלנו — לא לבקש מבית הספר, מיטל מטפלת.</div></article>
-<article class="school"><header><span class="num">10</span><div><h3>אורט מרום עכו</h3><div class="meta"><span class="coord">רכז/ת: טוהר</span><span>354 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח · <b>ענו 1 מתוך 354</b> (0%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">11</span><div><h3>חושן</h3><div class="meta"><span class="coord">רכז/ת: ברכי בר לב</span><span>113 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>3 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-13.10 · <b>ענו 22 מתוך 113</b> (19%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">12</span><div><h3>עתיד קריית מוצקין</h3><div class="meta"><span class="coord">רכז/ת: אביחי</span><span>141 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>2 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-13.10 · <b>ענו 21 מתוך 141</b> (15%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">13</span><div><h3>תיכון שיח</h3><div class="meta"><span class="coord">רכז/ת: טליה ברנע</span><span>82 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>3 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-13.10 · <b>ענו 26 מתוך 82</b> (32%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">14</span><div><h3>אורט צור ברק</h3><div class="meta"><span class="coord">רכז/ת: טלי יונה</span><span>78 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">15</span><div><h3>דרור גליל</h3><div class="meta"><span>113 בוגרים במערכת</span></div></div></header><div class="cnote">⚠️ אין שם רכז/ת רשום במערכת — לברר מי הרכז/ת ולעדכן את מיטל</div>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-12.11 · <b>ענו 12 מתוך 113</b> (11%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div><div class="extra">ℹ️ בבית הספר הזה אושר מראש שאין ת"ז ותאריך לידה — לא לבקש אותם.</div></article>
-<article class="school"><header><span class="num">16</span><div><h3>עמל רמת דוד</h3><div class="meta"><span class="coord">רכז/ת: מור פינטו מוגנשטיין</span><span>70 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-2.11 · <b>ענו 10 מתוך 70</b> (14%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">17</span><div><h3>תיכון חברתי תל אביב דרור</h3><div class="meta"><span class="coord">רכז/ת: לי ארנן</span><span>126 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-20.10 · <b>ענו 19 מתוך 126</b> (15%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article></section>
-<section id="asmaa" class="person"><div class="phead"><h2>הרשימה של אסמאא</h2><p>חברה ערבית, בדואית ודרוזית · 9 בתי ספר · ב-9 יש מה לסגור</p></div><article class="school"><header><span class="num">1</span><div><h3>עמל טכנולוגי רהט</h3><div class="meta"><span class="coord">רכז/ת: זהור אלעוברה</span><span>266 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>100 בוגרים בלי טלפון</b> — כמעט כולם ממחזור תשפ"ו. לבקש מהרכז/ת את האלפון הכיתתי (דוח 207) של מחזור 2026, עם טלפונים.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">2</span><div><h3>תיכון חטוואת ירכא אבו סנאן</h3><div class="meta"><span class="coord">רכז/ת: רשא סייד אחמד</span><span>0 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="red"><b>אין רשימת בוגרים במערכת.</b> לבקש מהרכז/ת אלפון בוגרים (אקסל: שם, ת"ז, טלפון, שנת סיום) ולהעביר למיטל.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">3</span><div><h3>דרור נווה מדבר</h3><div class="meta"><span class="coord">רכז/ת: היאם אזברגה</span><span>18 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>3 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>3 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">4</span><div><h3>טכנולוגי לקייה</h3><div class="meta"><span class="coord">רכז/ת: ראניה חגו</span><span>23 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>2 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי ת"ז</b> — לבקש מהרכז/ת להשלים (הכי פשוט: אלפון מבית הספר).</li><li class="amber"><b>2 בוגרים בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">5</span><div><h3>מנאראת טורעאן</h3><div class="meta"><span class="coord">רכז/ת: מוניר זרעיני</span><span>37 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">6</span><div><h3>סחנין אלאמאני</h3><div class="meta"><span class="coord">רכז/ת: סוזאן קסום</span><span>91 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>4 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>תוכנית העבודה השנתית לא הוגשה</b> — לבדוק עם הרכז/ת איפה זה עומד.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">7</span><div><h3>תיכון יוצר עתיד בנות ג׳וליס</h3><div class="meta"><span class="coord">רכז/ת: בהייה מולא</span><span>11 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>3 בוגרים בלי טלפון</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li><li class="amber"><b>התוכנית התקציבית (10,000 ₪) לא הוגשה</b> — להזכיר לרכז/ת למלא את <a href="https://meytalp-dev.github.io/hopa-nihul/taktziv.html" target="_blank" rel="noopener">טופס התקציב</a>.</li></ul>
-<div class="mapping wait"><span class="lbl">שאלון מיפוי:</span> עוד לא נשלח. מיטל ולירון שולחות — אין צורך לפעול.</div></article>
-<article class="school"><header><span class="num">8</span><div><h3>עתיד אבדאע ביר אלמכסור</h3><div class="meta"><span class="coord">רכז/ת: עלי עותמאן</span><span>21 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li><li class="amber"><b>אין קבוצת וואטסאפ של בוגרים</b> (לפי המעקב) — לבדוק עם הרכז/ת: אם יש, לעדכן את מיטל; אם אין, לעזור לפתוח.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח · <b>ענו 4 מתוך 21</b> (19%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article>
-<article class="school"><header><span class="num">9</span><div><h3>אורט כרמל חיפה</h3><div class="meta"><span class="coord">רכז/ת: חנין מלשה</span><span>58 בוגרים במערכת</span></div></div></header>
-<h4>מה לסגור עם הרכז/ת</h4><ul class="tasks"><li class="amber"><b>בוגר/ת אחד/ת בלי שנת סיום</b> — לבקש מהרכז/ת להשלים.</li></ul>
-<div class="mapping go"><span class="lbl">שאלון מיפוי:</span> נשלח ב-5.11 · <b>ענו 7 מתוך 58</b> (12%) — לבקש מהרכז/ת להזכיר לבוגרים למלא.</div></article></section>
-</main>
-<footer>הופה · <a href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a></footer>
-<script>
-(function(){
-  var bs=document.querySelectorAll('.tabs button');
-  function show(k){
-    for(var i=0;i<bs.length;i++){bs[i].setAttribute('aria-selected',bs[i].getAttribute('data-k')===k?'true':'false');}
-    var ss=document.querySelectorAll('.person');
-    for(var j=0;j<ss.length;j++){ss[j].classList.toggle('on',ss[j].id===k);}
-  }
-  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){var k=this.getAttribute('data-k');show(k);try{history.replaceState(null,'','?m='+k);}catch(e){}window.scrollTo(0,0);});}
-  var m=(location.search.match(/[?&]m=(\w+)/)||[])[1];
-  show(m==='asmaa'?'asmaa':'meitav');
-})();
-</script>
 </body>
 </html>
