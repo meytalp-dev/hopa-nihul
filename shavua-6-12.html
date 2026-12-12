@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>השבוע שלנו · 6.12–12.12 · הופה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E8348A;--pink-d:#C2185B;--pink-s:#FCE7F2;--yellow:#FFF200;--yellow-d:#FFD500;--yellow-s:#FFFCE6;--ink:#141414;--mute:#6b6b6b;--green:#3BA55C;--blue:#3D7DD8;--line:#ececec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.bar{height:6px;background:linear-gradient(90deg,var(--yellow),var(--pink))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+header.top img{height:46px}
+header.top .kick{font-size:14px;color:var(--mute);font-weight:500}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;border-radius:28px;padding:34px 26px 30px;margin:14px 0 26px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(34px,7vw,58px);font-weight:900;line-height:1.08;margin:16px 0 10px}
+.hero h1 .n{color:var(--yellow)}
+.hero p{font-size:17px;color:#d8d8d8;max-width:560px}
+.hero .glow{position:absolute;inset:auto -80px -120px auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,52,138,.55),transparent 65%);pointer-events:none}
+
+/* dots */
+h2{font-size:clamp(22px,4.4vw,30px);font-weight:900;margin:34px 0 6px}
+.sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:520px}
+.dot{aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;font:inherit}
+.dots.on .dot{transform:scale(1)}
+.dot:focus-visible,.dot.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink);outline:none}
+.c-help{background:var(--green)}
+.c-ref{background:var(--blue)}
+.c-follow{background:var(--yellow-d)}
+.c-call{background:#fff;border:3px solid var(--pink)!important}
+.c-nr{background:#d9d9d9}
+.c-na{background:#fff;border:3px dashed #bdbdbd!important}
+.who{min-height:28px;margin-top:12px;font-weight:700;font-size:16px;color:var(--pink-d)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.story{border-radius:20px;padding:20px 18px;background:var(--yellow-s);border-top:6px solid var(--green)}
+.story.ref{border-top-color:var(--blue);background:#eef4fd}
+.story .lbl{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--mute)}
+.story h3{font-size:20px;font-weight:900;margin:4px 0 6px}
+.story h3 small{font-weight:500;font-size:14px;color:var(--mute)}
+.story p{font-size:15.5px}
+
+/* candles */
+.candles{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:230px;padding:0 4px;border-bottom:4px solid var(--ink);margin-top:10px}
+.cnd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.flame{width:16px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 18%,var(--yellow) 30%,#FFB300 70%);animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;}
+.cnd:nth-child(2n) .flame{animation-delay:.5s}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fl{0%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.12,1.2) rotate(3deg)}}
+.wax{width:72%;max-width:46px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--pink),var(--pink-d));transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:900;font-size:15px;padding-top:6px}
+.names{display:flex;justify-content:space-between;gap:6px;padding:8px 4px 0}
+.names div{flex:1;text-align:center;font-size:12px;line-height:1.25;font-weight:500;min-width:0}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mem{border:2px solid var(--line);border-radius:20px;padding:20px 18px}
+.mem .top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.mem h3{font-size:22px;font-weight:900}
+.mem .big{margin-inline-start:auto;font-size:30px;font-weight:900;color:var(--pink)}
+.mem .big small{font-size:13px;color:var(--mute);font-weight:500;display:block;text-align:left;line-height:1}
+.mem ul{list-style:none;font-size:15px}
+.mem li{padding:5px 0;border-top:1px dashed var(--line)}
+.mem li:first-child{border-top:0}
+
+/* next */
+.next{background:var(--pink-s);border-radius:24px;padding:22px 20px;margin:34px 0 10px}
+.next h2{margin-top:0}
+.next ol{padding-inline-start:22px;font-size:16px}
+.next li{margin:7px 0}
+.next b{color:var(--pink-d)}
+
+footer{padding:26px 0 36px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+footer a{color:var(--pink-d);font-weight:700}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+@media (max-width:520px){
+  .dots{gap:7px}
+  .candles{height:190px;gap:3px}
+  .wax{font-size:13px}
+  .names div{font-size:10.5px}
+  .hero{padding:28px 20px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.dot{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap">
+  <header class="top">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה"></a>
+    <span class="kick">צוות הבוגרים · <span class="ltr">6.12–12.12.2026</span></span>
+  </header>
+
+  <section class="hero">
+    <span class="tag">השבוע שלנו · שבוע חנוכה</span>
+    <h1><span class="n" data-count="40">40</span> בוגרים<br>קיבלו מאיתנו טלפון</h1>
+    <p>8 בתי ספר, 128 פעולות מתועדות ב‑Secure, ו‑20 פניות שנסגרו עם תשובה. מאחורי כל מספר יש שם.</p>
+    <div class="glow"></div>
+  </section>
+
+  <h2>כל נקודה היא בוגר/ת</h2>
+  <p class="sub">לחצו על נקודה כדי לראות מי זה.</p>
+  <div class="dots" id="dots"></div>
+  <div class="who" id="who" aria-live="polite"></div>
+  <div class="legend">
+    <span><i class="c-help"></i>קיבלו מענה · 3</span>
+    <span><i class="c-ref"></i>הופנו לגורם מתאים · 2</span>
+    <span><i class="c-follow"></i>בליווי, עם תוכנית · 5</span>
+    <span><i class="c-call" style="border:3px solid var(--pink)"></i>עוד מנסים להשיג · 15</span>
+    <span><i class="c-nr"></i>בירור: כרגע לא צריכים · 13</span>
+    <span><i class="c-na" style="border:3px dashed #bdbdbd"></i>טלפון מנותק · 2</span>
+  </div>
+
+  <h2>רגעים של השבוע</h2>
+  <p class="sub">מה זה אומר בשטח.</p>
+  <div class="stories">
+    <div class="story"><div class="lbl">קיבלה מענה</div><h3>סנדי <small>· עמל אשדוד</small></h3><p>מתחילה ללמוד קלינאות תקשורת באוקטובר. קיבלה את הקישור למלגה פלוס, ויודעת שאפשר לכתוב לנו על כל שאלה.</p></div>
+    <div class="story"><div class="lbl">קיבלה מענה</div><h3>תהילה <small>· כרמיאל</small></h3><p>ביקשה "כל עזרה להתקדם בחיים". נכנסה לקורס חינמי, וממשיכה לחפש איתנו עוד.</p></div>
+    <div class="story"><div class="lbl">קיבלה מענה</div><h3>אביב <small>· מצפה רמון</small></h3><p>יש לה כבר מלגה, וקיבלה את מלגה פלוס כדי לבדוק עוד אפשרויות בעצמה.</p></div>
+    <div class="story ref"><div class="lbl">הופנתה</div><h3>אסיה <small>· מצפה רמון</small></h3><p>חיפשה עבודה עם משמעות בחיפה. חיברנו אותה לנתי מתעסוקה לחיילים.</p></div>
+    <div class="story ref"><div class="lbl">בליווי</div><h3>שגב <small>· מצפה רמון</small></h3><p>רוצה ללמוד כלכלה. קיבל קישורים לקורסי פסיכומטרי, ואנחנו בקשר.</p></div>
+    <div class="story ref"><div class="lbl">בליווי</div><h3>גיגי <small>· עמל אשדוד</small></h3><p>מתגייס במרץ ורוצה לעבוד במקביל לשירות. קבענו לחזור אליו באפריל.</p></div>
+  </div>
+
+  <h2>8 נרות, 8 בתי ספר</h2>
+  <p class="sub">בשבוע החנוכה הגענו לבוגרים מ‑8 בתי ספר. גובה הנר הוא מספר הבוגרים.</p>
+  <div class="candles" id="candles"></div>
+  <div class="names" id="names"></div>
+
+  <h2>הצוות</h2>
+  <div class="team">
+    <div class="mem">
+      <div class="top"><h3>מיטב</h3><div class="big">40<small>בוגרים</small></div></div>
+      <ul>
+        <li>כל 40 הבוגרים של השבוע עברו דרכה, עם 128 פעולות מתועדות</li>
+        <li>עברה על כל בתי הספר וחזרה עם מענים</li>
+        <li>פנתה ליתד צפון, למרכז הזדמנות ולכיוונים אשדוד</li>
+        <li>עבדה עם טליה משיח ועם המחנכות כדי להשיג בוגרים שלא עונים</li>
+      </ul>
+    </div>
+    <div class="mem">
+      <div class="top"><h3>אסמאא</h3><div class="big" style="font-size:20px">שותפויות<small>חדשות</small></div></div>
+      <ul>
+        <li>יצרה קשר עם שותפים חדשים</li>
+        <li>פגישת היכרות עם עלאא מהמכינות הקדם‑צבאיות</li>
+        <li>התחילה לעבוד על רשימות החוסרים של בתי הספר</li>
+        <li>ישיבת צוות ופגישת צוות עם מיטל</li>
+      </ul>
+    </div>
+    <div class="mem">
+      <div class="top"><h3>רותם</h3><div class="big">6<small>שיחות</small></div></div>
+      <ul>
+        <li>6 שיחות עם בוגרי עתיד שמיים מוצקין</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="next">
+    <h2>בשבוע הבא</h2>
+    <ol>
+      <li><b>15 בוגרים</b> עוד לא ענו. ממשיכים לנסות, וגם דרך הרכזים והמחנכות.</li>
+      <li><b>5 בוגרים בליווי</b>: רוסיטה וניקול ביקשו שנחזור אליהן, ואת קשת נתפוס אחרי חנוכה.</li>
+      <li><b>כל שיחה נכנסת ל‑Secure</b>, גם שיחה בלי מענה. ככה רואים את כל העבודה, כולל השיחות של אסמאא ושל המלגאים.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>מקור: תיבת הפניות ב‑HOPA Secure ודיווח השעות, 6.12–12.12.2026. ספרנו בוגרים, לא פניות.</span>
+    <a href="https://hopa.org.il" target="_blank" rel="noopener" class="ltr">hopa.org.il</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var G=[
+    ['help','סנדי · עמל אשדוד · קיבלה מענה'],['help','אביב · מצפה רמון · קיבלה מענה'],['help','תהילה · כרמיאל · קיבלה מענה'],
+    ['ref','אסיה · מצפה רמון · הופנתה'],['ref','רוני · כרמיאל · הופנתה'],
+    ['follow','שגב · מצפה רמון · בליווי'],['follow','גיגי · עמל אשדוד · בליווי'],['follow','קשת · מצפה רמון · בליווי'],['follow','רוסיטה · מצפה רמון · בליווי'],['follow','ניקול · כרמיאל · בליווי'],
+    ['call','שירה · עמל אשדוד'],['call','אליאב · עמל אשדוד'],['call','לוי יצחק · בית שאן'],['call','אופיר · מצפה רמון'],['call','איתן · עמל רמת דוד'],['call','יהב · מצפה רמון'],['call','ליאה · מצפה רמון'],['call','איתי · כרמיאל'],['call','אייל · דרור תל אביב'],['call','אלבייה · דרור תל אביב'],['call','אורי · בית שאן'],['call','אביה · בית הערבה'],['call','אביחי · כרמיאל'],['call','אליאנה · כרמיאל'],['call','מייקל · כרמיאל'],
+    ['nr','מיכאלה · עמל אשדוד'],['nr','חגית · מצפה רמון'],['nr','דרור · מצפה רמון'],['nr','יונתן · מצפה רמון'],['nr','שיר · מצפה רמון'],['nr','רז · מצפה רמון'],['nr','עידן · מצפה רמון'],['nr','אור · מצפה רמון'],['nr','מעיין · מצפה רמון'],['nr','אליענה · מצפה רמון'],['nr','ליאן · כרמיאל'],['nr','רפאל · בית הערבה'],['nr','ליה · שיח'],
+    ['na','נועה · שיח'],['na','מייגל · שיח']
+  ];
+  var lbl={call:' · עוד מנסים להשיג',nr:' · כרגע לא צריכים',na:' · טלפון מנותק'};
+  var box=document.getElementById('dots'),who=document.getElementById('who');
+  G.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.className='dot c-'+g[0];
+    b.type='button';
+    var t=g[1]+(lbl[g[0]]||'');
+    b.setAttribute('aria-label',t);
+    b.style.transitionDelay=(i*35)+'ms';
+    b.addEventListener('click',function(){
+      var s=box.querySelector('.sel'); if(s) s.classList.remove('sel');
+      b.classList.add('sel'); who.textContent=t;
+    });
+    box.appendChild(b);
+  });
+
+  var S=[['מצפה רמון',17],['כרמיאל',8],['עמל אשדוד',5],['שיח',3],['בית שאן',2],['בית הערבה',2],['דרור תל אביב',2],['עמל רמת דוד',1]];
+  var cs=document.getElementById('candles'),ns=document.getElementById('names'),max=17;
+  S.forEach(function(s){
+    var c=document.createElement('div');c.className='cnd';
+    c.innerHTML='<div class="flame"></div><div class="wax" style="height:'+Math.max(14,Math.round(s[1]/max*82))+'%">'+s[1]+'</div>';
+    cs.appendChild(c);
+    var n=document.createElement('div');n.textContent=s[0];ns.appendChild(n);
+  });
+
+  function show(el,fn){
+    if(!('IntersectionObserver' in window)){fn();return;}
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){fn();io.disconnect();}},{threshold:.3});
+    io.observe(el);
+  }
+  function dotsOn(){box.classList.add('on');}
+  show(box,dotsOn);
+  setTimeout(dotsOn,2500);
+})();
+</script>
+</body>
+</html>
