@@ -37,6 +37,8 @@
   .meta{font-size:13.5px;color:var(--muted)}
   .slots{margin:10px 0 0;padding-inline-start:20px;font-size:14.5px}
   .pref{font-size:13px;background:var(--pinks);border-radius:10px;padding:6px 10px;margin-top:8px;display:inline-block}
+  .tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+  .t-ok{background:#e3f5ec;color:var(--ok)}.t-warn{background:#fdf1dc;color:var(--warn)}.t-new{background:var(--pinks);color:var(--pinkd)}
   .sentlbl{font-size:13px;color:var(--ok);font-weight:700;margin-inline-start:auto}
   .ans{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
   .qa{margin:0}.qa dt{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:10px}.qa dd{margin:2px 0 0;white-space:pre-wrap;font-size:14.5px}
@@ -50,7 +52,7 @@
 <header class="hero"><div class="hero-in">
   <span class="logobox"><img src="hopa-logo.png" alt="הופה"></span>
   <h1>מנהלי אמית שנרשמו · סיכום ותיאום פגישות</h1>
-  <p>סיכום ללירון, ומייל לכל מנהל/ת עם שלוש הצעות למועד פגישה בזום (45 דק') בין 13.12 ל-17.12.</p>
+  <p>סיכום ללירון, ומייל לכל מנהל/ת עם שלוש הצעות למועד פגישה בזום (45 דק'). עודכן 12.12: תזכורת למי שלא ענו, ומייל ראשון לירושלים ולבית הילד.</p>
 </div></header>
 
 <main class="wrap" id="app">
@@ -63,15 +65,26 @@
 const FROM = 'meytal@hopa.org.il';
 const CC = 'liron@hopa.org.il';
 
-/* מועדים מוצעים — 45 דק', לפי הימים והשעות שכל מנהל/ת סימן/ה, בלי חפיפה בין בתי הספר
-   ובלי התנגשות ביומן של מיטל (שני+רביעי 13:45–16:00, חמישי 8:30–9:30) */
+/* מועדים מוצעים (עודכן 12.12) — 45 דק', לפי הימים והשעות שכל מנהל/ת סימן/ה, מ-14.12 והלאה,
+   בלי חפיפה בין בתי הספר ובלי התנגשות ביומן של מיטל (שני 14.12 13:45–16:00, שלישי 15.12 13:00–14:00,
+   רביעי 16.12 13:45–16:00, חמישי 8:30–9:30, רביעי 23.12 13:00–15:00) ובפגישה של רמלה (רביעי 16.12 11:30) */
 const SLOTS = {
-  'אמית טכנולוגי דתי אשקלון':   ['יום ראשון 13.12, בשעה 9:00','יום שני 14.12, בשעה 9:00','יום שלישי 15.12, בשעה 10:00'],
-  'מרכז נוער אמית דתי באר שבע':  ['יום ראשון 13.12, בשעה 10:15','יום שלישי 15.12, בשעה 8:30','יום רביעי 16.12, בשעה 9:00'],
-  'אמית טכנולוגי רמלה':          ['יום ראשון 13.12, בשעה 12:00','יום רביעי 16.12, בשעה 11:30','יום רביעי 16.12, בשעה 12:45'],
-  'אמית האופק':                  ['יום שני 14.12, בשעה 10:30','יום רביעי 16.12, בשעה 10:15','יום חמישי 17.12, בשעה 10:00'],
-  'אמית טכנולוגי צפת':           ['יום ראשון 13.12, בשעה 14:30','יום שלישי 15.12, בשעה 15:00','יום רביעי 16.12, בשעה 16:15']
+  'אמית טכנולוגי דתי אשקלון':   ['יום שני 14.12, בשעה 9:00','יום שלישי 15.12, בשעה 10:00','יום ראשון 20.12, בשעה 9:00'],
+  'מרכז נוער אמית דתי באר שבע':  ['יום שני 14.12, בשעה 10:15','יום רביעי 16.12, בשעה 9:00','יום שני 21.12, בשעה 9:00'],
+  'אמית טכנולוגי רמלה':          ['יום רביעי 16.12, בשעה 11:30'],
+  'אמית האופק':                  ['יום שני 14.12, בשעה 11:30','יום חמישי 17.12, בשעה 10:00','יום שני 21.12, בשעה 10:30'],
+  'אמית טכנולוגי צפת':           ['יום שלישי 15.12, בשעה 15:00','יום ראשון 20.12, בשעה 14:30','יום שלישי 22.12, בשעה 15:00'],
+  'אמית טכנולוגי ירושלים':       ['יום שני 14.12, בשעה 16:15','יום ראשון 20.12, בשעה 15:45','יום שני 21.12, בשעה 14:30'],
+  'אמית. בית הילד':              ['יום רביעי 16.12, בשעה 10:15','יום רביעי 23.12, בשעה 9:00','יום רביעי 30.12, בשעה 9:00']
 };
+/* מצב כל בית ספר: booked = נקבעה פגישה · remind = קיבלו מייל ב-7.12 ולא ענו · invite = עוד לא קיבלו מייל */
+const STATUS = {
+  'אמית טכנולוגי רמלה': 'booked',
+  'אמית טכנולוגי דתי אשקלון': 'remind', 'מרכז נוער אמית דתי באר שבע': 'remind', 'אמית האופק': 'remind', 'אמית טכנולוגי צפת': 'remind',
+  'אמית טכנולוגי ירושלים': 'invite', 'אמית. בית הילד': 'invite'
+};
+const statusOf = x => STATUS[x.school] || 'invite';
+const BOOKED_TXT = { 'אמית טכנולוגי רמלה': 'נקבעה פגישה: יום רביעי 16.12, בשעה 11:30 (אריאל אישר את הזימון)' };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -86,12 +99,19 @@ const fmtDate = iso => { try{ return new Date(iso).toLocaleDateString('he-IL',{d
 function mailParts(x){
   const slots = SLOTS[x.school] || [];
   const frontal = /פרונטלי/.test(x.meeting || '');
-  const subject = 'הופה × אמית — תיאום פגישת היכרות בזום · ' + x.school;
+  const remind = statusOf(x) === 'remind';
+  const subject = (remind ? 'תזכורת: ' : '') + 'הופה × אמית — תיאום פגישת היכרות בזום · ' + x.school;
+  const coordTxt = x.coord_name && x.coord_name.trim() !== String(x.fullname||'').trim() ? ' נשמח לצרף גם את ' + x.coord_name + ', הרכז/ת שבחרתם.' : '';
   const p = [];
   p.push('שלום ' + first(x.fullname) + ',');
-  p.push('תודה שמילאת את שאלון ההיכרות של תוכנית הבוגרים עבור ' + x.school + '. קראנו את התשובות בעיון, ושמחנו לראות את הרצון להמשיך ללוות את הבוגרים גם אחרי בית הספר.');
-  p.push('נשמח להיפגש לשיחת היכרות בזום, 45 דקות, עם לירון גולן, מנכ"לית הופה, ואיתי. בשיחה נעבור על מה שכתבת בשאלון, נראה איך התוכנית תיראה אצלכם ונתאם את הצעדים הראשונים.' + (x.coord_name && x.coord_name.trim() !== String(x.fullname||'').trim() ? ' נשמח לצרף גם את ' + x.coord_name + ', הרכז/ת שבחרתם.' : ''));
-  const intro = 'הצענו מועדים לפי הימים והשעות שסימנת בשאלון:';
+  if (remind) {
+    p.push('בשבוע שעבר שלחתי לך מייל על פגישת היכרות של תוכנית הבוגרים עם ' + x.school + ', ורציתי לוודא שהוא הגיע.');
+    p.push('נשמח להיפגש בזום, 45 דקות, עם לירון גולן, מנכ"לית הופה, ואיתי. נעבור על מה שכתבת בשאלון ונתאם את הצעדים הראשונים.' + coordTxt);
+  } else {
+    p.push('תודה שמילאת את שאלון ההיכרות של תוכנית הבוגרים עבור ' + x.school + '. קראנו את התשובות בעיון, ושמחנו לראות את הרצון להמשיך ללוות את הבוגרים גם אחרי בית הספר.');
+    p.push('נשמח להיפגש לשיחת היכרות בזום, 45 דקות, עם לירון גולן, מנכ"לית הופה, ואיתי. בשיחה נעבור על מה שכתבת בשאלון, נראה איך התוכנית תיראה אצלכם ונתאם את הצעדים הראשונים.' + coordTxt);
+  }
+  const intro = remind ? 'חלק מהמועדים שהצענו כבר עברו, אז הנה מועדים מעודכנים, לפי הימים והשעות שסימנת בשאלון:' : 'הצענו מועדים לפי הימים והשעות שסימנת בשאלון:';
   const reply = 'אפשר פשוט להשיב למייל הזה עם מספר המועד שמתאים. אם אף אחד מהם לא מתאים, נשמח לשמוע מה כן, ונשלח קישור לזום.';
   const front = frontal ? 'ראינו שהעדפת פגישה בבית הספר. נתחיל בהיכרות בזום, ונשמח לבחון יחד גם מפגש אצלכם בהמשך.' : '';
   const sig = ['בברכה,','מיטל פלג','סמנכ"לית תפעול | הופה','053-6256653','hopa.org.il'];
@@ -146,8 +166,9 @@ function summaryText(list){
   });
   L.push('');
   L.push('מה עולה מהשאלונים:');
-  L.push('• בכל 5 בתי הספר יש רכז/ת. בכל 5 האתגר המרכזי הוא תעסוקה, לימודים והמעבר שאחרי השירות.');
+  L.push('• ב-5 בתי הספר הראשונים יש רכז/ת. בכל 5 האתגר המרכזי הוא תעסוקה, לימודים והמעבר שאחרי השירות.');
   L.push('• בכל 5 הקשר עם הבוגרים קיים אבל לא מסודר (בעיקר קבוצות וואטסאפ וקשר אישי של מורים).');
+  L.push('• נוספו ב-7.12: אמית טכנולוגי ירושלים (נעה שיין, מנהלת) ואמית בית הילד (דינה שאקי, מנהלת). בשניהם עוד אין רכז/ת, וההתחייבות "צריך לברר". בית הילד: ילדי פנימייה ונוער בסיכון, 5 בי"ב.');
   L.push('• אשקלון, האופק וצפת מוכנים: רשימה מלאה, מסכימים להעביר, הרכז/ת התחייב/ה.');
   L.push('• באר שבע: רשימה מלאה (34 בי"ב, כ-1,000 בוגרים), אבל העברת הרשימה "צריך לבדוק".');
   L.push('• רמלה: הכי פחות מוכנים. רשימה חלקית, העברה "צריך לבדוק", התחייבות "צריך לברר", ומי שמילא את השאלון הוא גם הרכז.');
@@ -156,8 +177,12 @@ function summaryText(list){
   L.push('• חששות שעלו: "איך זה קורה בפועל" ואחוזי הצלחה (אשקלון), עייפות החומר (באר שבע), שיתוף פעולה רציני (רמלה).');
   L.push('• אשקלון, באר שבע ורמלה ביקשו פגישה פרונטלית בבית הספר.');
   L.push('');
-  L.push('הצעד הבא: שולחת לכל מנהל/ת מייל עם 3 מועדים לזום של 45 דק\' בין 13.12 ל-17.12, ואת בעותק. המועדים לפי מה שסימנו בשאלון:');
-  list.forEach(x => { L.push('• ' + x.school + ': ' + (SLOTS[x.school] || []).join(' / ')); });
+  L.push('מצב התיאום (12.12):');
+  L.push('• רמלה: נקבעה פגישה ביום רביעי 16.12, בשעה 11:30.');
+  L.push('• אשקלון, באר שבע, האופק וצפת: קיבלו מייל ב-7.12 ולא ענו. יוצאת תזכורת עם מועדים מעודכנים, ואת בעותק.');
+  L.push('• ירושלים ובית הילד: יוצא מייל ראשון עם 3 מועדים, ואת בעותק.');
+  L.push('המועדים המוצעים, לפי מה שסימנו בשאלון:');
+  list.filter(x => statusOf(x) !== 'booked').forEach(x => { L.push('• ' + x.school + ': ' + (SLOTS[x.school] || []).join(' / ')); });
   L.push('');
   L.push('כל הפרטים: https://meytalp-dev.github.io/hopa-nihul/amit-pgishot.html');
   return L.join('\n');
@@ -171,15 +196,27 @@ function render(list){
     '<td>'+esc(x.yb_count||'—')+' / '+esc(x.alumni_total||'—')+'</td>'+
     '<td>'+yes(x.list_has)+'</td><td>'+yes(x.share)+'</td><td>'+yes(x.commit)+'</td><td>'+esc(x.mechinot||'—')+'</td></tr>').join('');
 
-  const cards = list.map((x,i) => {
-    const m = mailParts(x), sent = LS.get('amit_sent_' + x.school);
+  const TAG = { booked:'<span class="tag t-ok">✓ נקבעה פגישה</span>', remind:'<span class="tag t-warn">⏰ לא ענו · תזכורת</span>', invite:'<span class="tag t-new">🆕 מייל ראשון</span>' };
+  const order = { invite:0, remind:1, booked:2 };
+  const idx = list.map((x,i)=>i).sort((a,b)=>order[statusOf(list[a])]-order[statusOf(list[b])]);
+  const cards = idx.map(i => {
+    const x = list[i], st = statusOf(x);
+    if (st === 'booked') {
+      return '<div class="sch sent" id="c'+i+'">'+
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+TAG.booked+'</div>'+
+        '<div class="meta">'+esc(x.fullname)+' · '+esc(BOOKED_TXT[x.school]||'')+'</div>'+
+        '<div class="btns"><button class="btn grey" data-ans="'+i+'">📄 כל התשובות בשאלון</button></div>'+
+        '<div class="ans" id="ans'+i+'" hidden>'+answersHtml(x)+'</div></div>';
+    }
+    const m = mailParts(x), sk = (st === 'remind' ? 'amit_remind_' : 'amit_sent_') + x.school, sent = LS.get(sk);
     return '<div class="sch'+(sent?' sent':'')+'" id="c'+i+'">'+
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+(sent?'<span class="sentlbl">✓ נשלח '+esc(sent)+'</span>':'')+'</div>'+
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+TAG[st]+(sent?'<span class="sentlbl">✓ נשלח '+esc(sent)+'</span>':'')+'</div>'+
       '<div class="meta">אל: '+esc(x.fullname)+' · <span class="ltr">'+esc(x.email)+'</span> · עותק: <span class="ltr">'+CC+'</span></div>'+
+      (st === 'remind' ? '<div class="meta">המייל הראשון נשלח ב-7.12, ועוד לא הגיעה תשובה.</div>' : '')+
       '<div class="pref">סימנו בשאלון: '+escT(x.meeting||'—')+'</div>'+
       '<ol class="slots">'+(SLOTS[x.school]||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+
       '<div class="btns">'+
-        '<a class="btn" data-mail="'+i+'" href="'+esc(mailtoHref(m))+'">✉️ פתיחת המייל</a>'+
+        '<a class="btn" data-mail="'+i+'" href="'+esc(mailtoHref(m))+'">'+(st === 'remind' ? '⏰ פתיחת מייל התזכורת' : '✉️ פתיחת המייל')+'</a>'+
         '<button class="btn grey" data-copy="'+i+'">📋 העתקת הנוסח</button>'+
         '<button class="btn grey" data-ans="'+i+'">📄 כל התשובות בשאלון</button>'+
         '<button class="btn grey" data-sent="'+i+'">'+(sent?'בטל סימון':'✓ סימון נשלח')+'</button>'+
@@ -209,13 +246,13 @@ function render(list){
     toast(ok ? 'הנוסח הועתק. לחצי בגוף המייל ו-Ctrl+V' : 'הנוסח נכנס לגוף המייל');
   }));
   document.querySelectorAll('[data-sent]').forEach(b => b.onclick = () => {
-    const k = 'amit_sent_' + list[+b.dataset.sent].school;
+    const sx = list[+b.dataset.sent], k = (statusOf(sx) === 'remind' ? 'amit_remind_' : 'amit_sent_') + sx.school;
     if (LS.get(k)) { try{ localStorage.removeItem(k); }catch(e){} } else LS.set(k, new Date().toLocaleDateString('he-IL'));
     render(list);
   });
 }
 
-/* נתוני השאלונים (7.12.2026) — בלי טלפונים ובלי מיילים של רכזים. הדף פתוח בלי קוד, לבקשת מיטל */
+/* נתוני השאלונים (עודכן 12.12.2026 מהגיליון — 7 בתי ספר) — בלי טלפונים ובלי מיילים של רכזים. הדף פתוח בלי קוד, לבקשת מיטל */
 const DATA = [
  {
   "school": "אמית טכנולוגי דתי אשקלון",
@@ -386,6 +423,74 @@ const DATA = [
   "concern": "תהליכים, שגרות וסדר יציב",
   "meeting": "ראשון, שני, שלישי, רביעי · אחה״צ (14:00–17:00) · לא משנה",
   "submittedAt": "2026-12-02T11:52:10.507Z"
+ },
+ {
+  "school": "אמית טכנולוגי ירושלים",
+  "fullname": "נעה שיין",
+  "role": "מנהלת",
+  "email": "noas@amit.org.il",
+  "symbol": "170407",
+  "lang": "עברית",
+  "coord_chosen": "עדיין לא",
+  "coord_name": "",
+  "hours": "כן",
+  "commit": "צריך לברר",
+  "yb_count": "35",
+  "alumni_total": "300",
+  "years_back": "10",
+  "list_has": "חלקית",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, שנת סיום",
+  "list_where": "מערכת בית ספרית",
+  "share": "כן",
+  "keepcontact": "חלקי / לא רשמי",
+  "how": "קבוצת וואטסאפ, קשר אישי של מורים",
+  "info": "קצת",
+  "challenge": "התמדה בצבא, יציאה מהמעגל",
+  "wa_groups": "כן, לרוב המחזורים",
+  "wa_admin": "",
+  "other_programs": "",
+  "prio": "שילוב בתעסוקה, ליווי במעבר לצבא/שירות, מיצוי זכויות, מניעת נשירה מהמסלול",
+  "who": "יועצת",
+  "mechinot": "כן",
+  "goal": "",
+  "why": "כי הצלחת הבוגרים כי הצלחה למדינת ישראל ולחברה ישראלית חזקה ומשגשגת",
+  "concern": "שיטתי",
+  "meeting": "ראשון, שני · אחה״צ (14:00–17:00) · פרונטלי, אצלנו בבית הספר",
+  "submittedAt": "2026-12-07T11:47:15.638Z"
+ },
+ {
+  "school": "אמית. בית הילד",
+  "fullname": "דינה שאקי",
+  "role": "מנהלת",
+  "email": "Shaki3@gmail.com",
+  "symbol": "",
+  "lang": "עברית",
+  "coord_chosen": "עדיין לא",
+  "coord_name": "",
+  "hours": "כן",
+  "commit": "צריך לברר",
+  "yb_count": "5",
+  "alumni_total": "",
+  "years_back": "4",
+  "list_has": "כן, מלאה",
+  "list_fields": "שם, ת״ז, טלפון, תאריך לידה, שנת סיום",
+  "list_where": "אקסל",
+  "share": "צריך לבדוק",
+  "keepcontact": "באופן מסודר",
+  "how": "קבוצת וואטסאפ, מפגשי מחזור, קשר אישי של מורים",
+  "info": "קצת",
+  "challenge": "חוסר יכולת לחיות בצורה עצמאית טובה. מקצוע, זוגיות התמודדות עם הבית",
+  "wa_groups": "כן, לרוב המחזורים",
+  "wa_admin": "המדריכים",
+  "other_programs": "לא",
+  "prio": "שילוב בתעסוקה, הכוונה ללימודים ומלגות, ליווי במעבר לצבא/שירות, מיצוי זכויות, מניעת נשירה מהמסלול, קשר וליווי אישי מתמשך",
+  "who": "רכז/ת, מורה מלווה",
+  "mechinot": "כן",
+  "goal": "",
+  "why": "שמענו עליכם והתלהבנו",
+  "concern": "האם היא מתאימה לנו. ילדי פנימיות. נוער בסיכון",
+  "meeting": "רביעי · בוקר (8:00–11:00) · לא משנה",
+  "submittedAt": "2026-12-07T14:41:30.388Z"
  }
 ];
 render(DATA);
