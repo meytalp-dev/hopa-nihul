@@ -71,7 +71,7 @@ const CC = 'liron@hopa.org.il';
 const SLOTS = {
   'אמית טכנולוגי דתי אשקלון':   ['יום שני 14.12, בשעה 9:00','יום שלישי 15.12, בשעה 10:00','יום ראשון 20.12, בשעה 9:00'],
   'מרכז נוער אמית דתי באר שבע':  ['יום שלישי 15.12, בשעה 8:45','יום ראשון 20.12, בשעה 10:15','יום שני 21.12, בשעה 9:00'],
-  'אמית טכנולוגי רמלה':          ['יום רביעי 16.12, בשעה 11:30'],
+  'אמית טכנולוגי רמלה':          ['יום ראשון 20.12, בשעה 12:00','יום רביעי 23.12, בשעה 11:30','יום ראשון 27.12, בשעה 12:00'],
   'אמית האופק':                  ['יום שני 14.12, בשעה 10:30'],
   'אמית טכנולוגי צפת':           ['יום שלישי 15.12, בשעה 15:00','יום ראשון 20.12, בשעה 14:30','יום שלישי 22.12, בשעה 15:00'],
   'אמית טכנולוגי ירושלים':       ['יום שני 14.12, בשעה 16:15','יום ראשון 20.12, בשעה 15:45','יום שני 21.12, בשעה 14:30'],
@@ -79,12 +79,13 @@ const SLOTS = {
 };
 /* מצב כל בית ספר: booked = נקבעה פגישה · remind = קיבלו מייל ב-7.12 ולא ענו · invite = עוד לא קיבלו מייל */
 const STATUS = {
-  'אמית טכנולוגי רמלה': 'booked', 'אמית האופק': 'booked',
+  'אמית האופק': 'booked', 'אמית טכנולוגי רמלה': 'pending', 'אמית טכנולוגי ירושלים': 'pending',
   'אמית טכנולוגי דתי אשקלון': 'remind', 'מרכז נוער אמית דתי באר שבע': 'remind', 'אמית טכנולוגי צפת': 'remind',
   'אמית טכנולוגי ירושלים': 'invite', 'אמית. בית הילד': 'invite'
 };
 const statusOf = x => STATUS[x.school] || 'invite';
-const BOOKED_TXT = { 'אמית טכנולוגי רמלה': 'נקבעה פגישה: יום רביעי 16.12, בשעה 11:30 (אריאל אישר את הזימון)',
+const BOOKED_TXT = { 'אמית טכנולוגי רמלה': 'הפגישה של רביעי 16.12 בוטלה מצדנו. ב-13.12 נשלחו לאריאל 3 מועדים חלופיים: ראשון 20.12 12:00 · רביעי 23.12 11:30 · ראשון 27.12 12:00. ממתינים לתשובה, ואחריה צריך לעדכן את הזימון ביומן.',
+                     'אמית טכנולוגי ירושלים': 'נעה ביקשה חמישי בשעה 13:15 עם צוות ההנהלה. ב-13.12 הוצע לה חמישי 24.12 בשעה 13:15. ממתינים לאישור.',
                      'אמית האופק': 'נקבעה פגישה: יום שני 14.12, בשעה 10:30 (עינת ענתה ב-13.12 ואישרה את הזימון)' };
 /* מיילים ששלח Claude מ-meytal@hopa.org.il לבקשת מיטל (גלוי בכל מכשיר, לא רק ב-localStorage) */
 /* 13.12 ערב: מיטל לא פנויה ברביעי 16.12 ובחמישי 17.12 — נשלח תיקון מועדים לבאר שבע ולבית הילד */
@@ -186,12 +187,13 @@ function summaryText(list){
   L.push('• אשקלון, באר שבע ורמלה ביקשו פגישה פרונטלית בבית הספר.');
   L.push('');
   L.push('מצב התיאום (12.12):');
-  L.push('• רמלה: נקבעה פגישה ביום רביעי 16.12, בשעה 11:30.');
+  L.push('• רמלה: הפגישה של רביעי 16.12 הוזזה. ממתינים לתשובת אריאל על אחד מ-3 מועדים חלופיים (20.12 / 23.12 / 27.12).');
+  L.push('• ירושלים: נעה ענתה ורוצה לצרף את צוות ההנהלה. הוצע חמישי 24.12 בשעה 13:15.');
   L.push('• האופק: נקבעה פגישה ביום שני 14.12, בשעה 10:30.');
   L.push('• אשקלון, באר שבע וצפת: קיבלו מייל ב-7.12 ולא ענו. ב-13.12 נשלחה תזכורת עם מועדים מעודכנים, ואת בעותק.');
   L.push('• ירושלים ובית הילד: ב-13.12 נשלח מייל ראשון עם 3 מועדים, ואת בעותק.');
   L.push('המועדים המוצעים, לפי מה שסימנו בשאלון:');
-  list.filter(x => statusOf(x) !== 'booked').forEach(x => { L.push('• ' + x.school + ': ' + (SLOTS[x.school] || []).join(' / ')); });
+  list.filter(x => statusOf(x) === 'remind' || statusOf(x) === 'invite').forEach(x => { L.push('• ' + x.school + ': ' + (SLOTS[x.school] || []).join(' / ')); });
   L.push('');
   L.push('כל הפרטים: https://meytalp-dev.github.io/hopa-nihul/amit-pgishot.html');
   return L.join('\n');
@@ -206,13 +208,14 @@ function render(list){
     '<td>'+yes(x.list_has)+'</td><td>'+yes(x.share)+'</td><td>'+yes(x.commit)+'</td><td>'+esc(x.mechinot||'—')+'</td></tr>').join('');
 
   const TAG = { booked:'<span class="tag t-ok">✓ נקבעה פגישה</span>', remind:'<span class="tag t-warn">⏰ לא ענו · תזכורת</span>', invite:'<span class="tag t-new">🆕 מייל ראשון</span>' };
-  const order = { invite:0, remind:1, booked:2 };
+  TAG.pending = '<span class="tag t-warn">⏳ ממתינים לתשובה על מועד</span>';
+  const order = { pending:0, invite:1, remind:2, booked:3 };
   const idx = list.map((x,i)=>i).sort((a,b)=>order[statusOf(list[a])]-order[statusOf(list[b])]);
   const cards = idx.map(i => {
     const x = list[i], st = statusOf(x);
-    if (st === 'booked') {
-      return '<div class="sch sent" id="c'+i+'">'+
-        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+TAG.booked+'</div>'+
+    if (st === 'booked' || st === 'pending') {
+      return '<div class="sch'+(st === 'booked' ? ' sent' : '')+'" id="c'+i+'">'+
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h3>'+esc(x.school)+'</h3>'+TAG[st]+'</div>'+
         '<div class="meta">'+esc(x.fullname)+' · '+esc(BOOKED_TXT[x.school]||'')+'</div>'+
         '<div class="btns"><button class="btn grey" data-ans="'+i+'">📄 כל התשובות בשאלון</button></div>'+
         '<div class="ans" id="ans'+i+'" hidden>'+answersHtml(x)+'</div></div>';
