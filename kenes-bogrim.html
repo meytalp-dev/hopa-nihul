@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הופה · ערכת הכנה לכנס בוגרים</title>
+<meta name="description" content="ערכה לרכזי ורכזות הבוגרים: איך מכינים כנס בוגרים בבית הספר, שלב אחר שלב.">
+<meta property="og:title" content="הופה · ערכת הכנה לכנס בוגרים">
+<meta property="og:description" content="ציר זמן עם משימות, חלוקת תפקידים, מבנה ערב מוצע והודעות מוכנות להעתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#E8348A; --pink-deep:#C2185B; --pink-soft:#FCE7F2;
+  --yellow:#FFF200; --yellow-deep:#FFD500; --yellow-soft:#FFFCE6;
+  --ink:#111111; --ink-2:#3A3A3A; --muted:#6B6B6B;
+  --line:#E9E7E4; --bg:#FFFFFF; --tint:#FAF8F5;
+  --green:#3BA55C; --green-soft:#E8F5EC;
+  --r-lg:24px; --r-md:16px;
+  --shadow:0 1px 2px rgba(17,17,17,.04), 0 8px 28px rgba(17,17,17,.06);
+  --maxw:880px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Rubik,"Heebo","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--pink-deep)}
+h1,h2,h3{line-height:1.25;margin:0;letter-spacing:-.02em;font-weight:800}
+.topbar{position:fixed;top:0;left:0;right:0;height:6px;z-index:60;
+  background:linear-gradient(90deg,var(--pink) 0%,#F0679E 35%,var(--yellow-deep) 72%,var(--yellow) 100%)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.hero{padding:52px 0 38px;
+  background:radial-gradient(1100px 420px at 88% -8%, rgba(255,242,0,.42), transparent 62%),
+             radial-gradient(900px 460px at 4% 4%, rgba(232,52,138,.14), transparent 60%),#FFF;
+  border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.logo-chip{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.logo-chip img{height:48px;width:auto}
+.logo-chip .org{border-inline-start:1px solid var(--line);padding-inline-start:14px;line-height:1.25}
+.logo-chip .org b{display:block;font-size:16px;font-weight:800;color:var(--ink)}
+.logo-chip .org span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.datechip{background:var(--yellow-soft);border:1px solid var(--yellow-deep);border-radius:999px;
+  padding:6px 16px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.hero h1{font-size:clamp(28px,5.4vw,42px)}
+.hero .sub{margin:14px 0 0;font-size:18px;color:var(--ink-2);max-width:700px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px}
+.toc a:hover{border-color:var(--pink);color:var(--pink-deep)}
+main{padding:34px 0 20px}
+section{margin-bottom:46px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--pink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.sec-head h2{font-size:clamp(21px,3.4vw,27px)}
+.sec-lead{color:var(--muted);font-size:15.5px;margin:6px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 24px;
+  box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card ul{margin:6px 0 4px;padding-inline-start:22px}
+.card li{margin-bottom:6px}
+.hl{background:linear-gradient(0deg,rgba(255,242,0,.55),rgba(255,242,0,.55)) no-repeat 0 78%/100% 34%;font-weight:700}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.why{grid-template-columns:1fr}}
+.why .pr{background:var(--tint);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.why .pr svg{width:30px;height:30px;stroke:var(--pink);margin-bottom:6px}
+.why .pr b{display:block;font-size:16px;margin-bottom:3px}
+.why .pr span{font-size:14.5px;color:var(--ink-2);line-height:1.55;display:block}
+
+/* ציר זמן */
+.progress{display:flex;align-items:center;gap:12px;background:var(--yellow-soft);border:1px solid var(--yellow-deep);
+  border-radius:var(--r-md);padding:12px 16px;margin-bottom:18px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.bar{flex:1;min-width:140px;height:10px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#F0679E);transition:width .3s}
+.reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.tl{position:relative;padding-inline-start:30px}
+.tl::before{content:"";position:absolute;inset-inline-start:11px;top:6px;bottom:6px;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,var(--pink),var(--yellow-deep))}
+.step{position:relative;margin-bottom:16px}
+.step::before{content:"";position:absolute;inset-inline-start:-26px;top:22px;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:3px solid var(--pink)}
+.step.done::before{background:var(--green);border-color:var(--green)}
+.step .when{display:inline-block;font-size:13px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);
+  border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.tasks{list-style:none;margin:8px 0 0;padding:0}
+.tasks li{margin:0}
+.tasks label{display:flex;gap:11px;align-items:flex-start;padding:7px 4px;cursor:pointer;border-radius:10px}
+.tasks label:hover{background:var(--tint)}
+.tasks input{flex:none;width:20px;height:20px;margin-top:4px;accent-color:var(--green);cursor:pointer}
+.tasks input:checked + span{color:var(--muted);text-decoration:line-through}
+.tasks small{display:block;color:var(--muted);font-size:13.5px;text-decoration:none}
+
+/* טבלאות */
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);margin:12px 0}
+th{background:var(--pink-soft);color:var(--pink-deep);font-weight:800;text-align:right;padding:10px 14px;white-space:nowrap}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--tint)}
+td.t{white-space:nowrap;font-weight:800;color:var(--pink-deep)}
+
+.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.stations{grid-template-columns:1fr 1fr}}
+.st{border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;background:#fff;text-decoration:none;color:var(--ink)}
+.st b{display:block;font-size:15px}
+.st span{font-size:13px;color:var(--muted)}
+a.st:hover{border-color:var(--pink)}
+
+/* הודעות */
+.msg{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.msg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--tint);
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+.msg-head h3{font-size:16.5px}
+.msg-head .meta{font-size:13px;color:var(--muted);font-weight:600}
+.msg-body{padding:16px 20px;white-space:pre-wrap;font-size:15.5px;line-height:1.75}
+.ph{background:var(--yellow-soft);border:1px dashed var(--yellow-deep);border-radius:6px;padding:0 4px;font-weight:600}
+.copy{display:inline-flex;align-items:center;gap:7px;background:var(--pink);color:#fff;border:0;border-radius:999px;
+  font:inherit;font-weight:700;font-size:14px;padding:8px 18px;cursor:pointer}
+.copy svg{width:16px;height:16px;stroke:#fff}
+.copy.ok{background:var(--green)}
+.note{background:var(--pink-soft);border-inline-start:5px solid var(--pink);border-radius:var(--r-md);padding:14px 18px;
+  font-size:15px;margin:14px 0}
+.note b{color:var(--pink-deep)}
+
+footer{border-top:1px solid var(--line);padding:22px 0 34px;background:var(--tint)}
+.frow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.frow img{height:38px;width:auto}
+.fnote{font-size:13.5px;color:var(--muted)}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .card{padding:16px 18px}
+  .msg-head{padding:12px 16px}
+  .msg-body{padding:14px 16px}
+  .copy{width:100%;justify-content:center;padding:11px}
+  .hero{padding:40px 0 30px}
+}
+@media print{.topbar,.toc,.copy,.reset{display:none}.card,.msg{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <a class="logo-chip" href="https://hopa.org.il" target="_blank" rel="noopener">
+        <img src="hopa-logo.png" alt="הופה">
+        <span class="org"><b>הופה</b><span>ליווי בוגרים</span></span>
+      </a>
+      <span class="datechip">לרכזי ורכזות הבוגרים</span>
+    </div>
+    <h1>ערכת הכנה לכנס בוגרים</h1>
+    <p class="sub">כל מה שצריך כדי להפיק כנס בוגרים בבית הספר: מה עושים ומתי, מי אחראי על מה, איך בונים את הערב, והודעות מוכנות להעתקה.</p>
+    <nav class="toc" aria-label="תוכן">
+      <a href="#lama">למה כנס</a>
+      <a href="#tziir">ציר זמן</a>
+      <a href="#mi">מי עושה מה</a>
+      <a href="#erev">מבנה הערב</a>
+      <a href="#hodaot">הודעות מוכנות</a>
+      <a href="#bakenes">בזמן הכנס</a>
+      <a href="#achrei">אחרי הכנס</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="lama">
+  <div class="sec-head"><span class="sec-num">1</span><h2>למה כנס בוגרים</h2></div>
+  <p class="sec-lead">כנס בוגרים הוא לא רק מפגש נוסטלגיה. זו ההזדמנות הכי טובה בשנה לחדש קשר עם הרבה בוגרים בבת אחת.</p>
+  <div class="why">
+    <div class="pr">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <b>חיבור מחדש</b>
+      <span>הבוגרים פוגשים את המורים ואת החברים, ונזכרים שיש להם כתובת בבית הספר.</span>
+    </div>
+    <div class="pr">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+      <b>פרטים מעודכנים</b>
+      <span>בערב אחד אפשר לעדכן טלפונים, לברר מה כל אחד עושה היום ולגלות מי צריך עזרה.</span>
+    </div>
+    <div class="pr">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      <b>חיבור למענים</b>
+      <span>שולחנות של צבא, לימודים, תעסוקה וזכויות. בוגר שבא לכנס יוצא עם צעד הבא.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="tziir">
+  <div class="sec-head"><span class="sec-num">2</span><h2>ציר זמן: מה עושים ומתי</h2></div>
+  <p class="sec-lead">סמנו משימות שבוצעו. הסימונים נשמרים בטלפון או במחשב שלכם.</p>
+  <div class="progress">
+    <span id="progTxt">0 מתוך 0 משימות</span>
+    <div class="bar"><i id="progBar"></i></div>
+    <button class="reset" id="resetBtn" type="button">איפוס</button>
+  </div>
+
+  <div class="tl" id="timeline">
+    <div class="step card">
+      <span class="when">6 שבועות לפני</span>
+      <h3>מחליטים ומתחילים</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t1"><span>קובעים תאריך ומקום עם המנהל/ת<small>מומלץ בחופשה (חנוכה, פסח, סוכות) או ביום חמישי בערב, כשחיילים בבית. בודקים שאין התנגשות עם בחינות או אירועים בעיר.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t2"><span>מחליטים אילו מחזורים מזמינים<small>לכנס ראשון: שלושת המחזורים האחרונים. אפשר להרחיב בשנה הבאה.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t3"><span>מכינים רשימת מוזמנים מ-HOPA Secure<small>מסך "ניהול בוגרים" ← סינון לפי שנת סיום. בוגרים בלי טלפון מעבירים למחנכים לשעבר, שיעזרו לאתר אותם.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t4"><span>מגייסים 2–4 בוגרים מתנדבים לצוות ההפקה<small>בוגרים שעדיין בקשר עם המחזור שלהם הם המזמינים הכי טובים.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t5"><span>מעדכנים את צוות הופה על התאריך<small>כדי לתאם נציגים לשולחנות המענים.</small></span></label></li>
+      </ul>
+    </div>
+
+    <div class="step card">
+      <span class="when">4 שבועות לפני</span>
+      <h3>מזמינים</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t6"><span>שולחים "שמרו את התאריך" לבוגרים<small>ההודעה מוכנה למטה, במקטע 5.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t7"><span>מבקשים מהמחנכים לשעבר להזמין אישית את הכיתה שלהם<small>בוגרים מגיעים בשביל המורים. הזמנה מהמחנך/ת עובדת יותר מכל פרסום.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t8"><span>מזמינים גורמים לשולחנות המענים<small>מרכז צעירים, מלגות, הכוון תעסוקתי, ייעוץ לשירות. רשימה מסודרת בדפי המענים של הופה.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t9"><span>בוחרים 2–3 בוגרים שיספרו את הסיפור שלהם<small>מסלולים שונים: צבא, שירות לאומי, לימודים, עבודה. 5 דקות לכל אחד.</small></span></label></li>
+      </ul>
+    </div>
+
+    <div class="step card">
+      <span class="when">שבועיים לפני</span>
+      <h3>מוודאים הגעה ומכינים את המקום</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t10"><span>מתקשרים או כותבים אישית למי שלא ענה<small>מחלקים את הרשימה בין הבוגרים המתנדבים והמחנכים.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t11"><span>מכינים שלט עם QR לשאלון המיפוי<small>הכתובת: <span dir="ltr">bogrim.hopa.org.il</span>. כך הבוגרים מעדכנים פרטים בכניסה, בלי דף נייר.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t12"><span>מזמינים כיבוד, ומסדרים הגברה ומקרן</span></label></li>
+        <li><label><input type="checkbox" data-k="t13"><span>מחליטים אם להזמין את תלמידי י"ב<small>מפגש עם בוגרים שנה-שנתיים אחריהם שווה להם יותר מכל הרצאה.</small></span></label></li>
+      </ul>
+    </div>
+
+    <div class="step card">
+      <span class="when">שבוע לפני</span>
+      <h3>סוגרים פינות</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t14"><span>שולחים תזכורת לכל המוזמנים</span></label></li>
+        <li><label><input type="checkbox" data-k="t15"><span>סופרים כמה אישרו, ומעדכנים את הכיבוד</span></label></li>
+        <li><label><input type="checkbox" data-k="t16"><span>מחלקים תפקידים לערב: קבלת פנים, צילום, הנחיה, שולחנות<small>הטבלה במקטע 3.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t17"><span>חזרה קצרה עם הבוגרים שמספרים את הסיפור שלהם</span></label></li>
+      </ul>
+    </div>
+
+    <div class="step card">
+      <span class="when">ביום הכנס</span>
+      <h3>הערב עצמו</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t18"><span>מגיעים שעה לפני ומסדרים: שלט QR בכניסה, שולחנות מענים, כיבוד</span></label></li>
+        <li><label><input type="checkbox" data-k="t19"><span>עמדת קבלת פנים: כל מי שנכנס סורק ומעדכן פרטים</span></label></li>
+        <li><label><input type="checkbox" data-k="t20"><span>רושמים כל בוגר שביקש עזרה, ובמה<small>פתק קצר מספיק. מזינים ל-Secure למחרת.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t21"><span>תמונה קבוצתית לכל מחזור</span></label></li>
+      </ul>
+    </div>
+
+    <div class="step card">
+      <span class="when">עד שבוע אחרי</span>
+      <h3>סוגרים מעגל</h3>
+      <ul class="tasks">
+        <li><label><input type="checkbox" data-k="t22"><span>שולחים הודעת תודה לבוגרים, למחנכים ולשותפים</span></label></li>
+        <li><label><input type="checkbox" data-k="t23"><span>מעדכנים ב-HOPA Secure את כל מי שהגיע<small>טלפונים חדשים, מה עושה היום, תאריך שיחה אחרונה.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t24"><span>חוזרים לכל בוגר שביקש עזרה<small>תוך שבוע. בוגר שביקש ולא קיבל תשובה לא יבוא לכנס הבא.</small></span></label></li>
+        <li><label><input type="checkbox" data-k="t25"><span>מסכמים עם המנהל/ת: כמה הגיעו, מה עבד, מה משנים בשנה הבאה</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="mi">
+  <div class="sec-head"><span class="sec-num">3</span><h2>מי עושה מה</h2></div>
+  <p class="sec-lead">הרכז/ת מוביל/ה, אבל כנס טוב נבנה מכמה ידיים.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>מי</th><th>מה באחריותו/ה</th></tr>
+    <tr><td><b>רכז/ת הבוגרים</b></td><td>מוביל/ה את ההכנה: לוח זמנים, רשימת מוזמנים, תיאום עם כולם, ואחרי הכנס עדכון ב-Secure וחזרה לבוגרים</td></tr>
+    <tr><td><b>מנהל/ת בית הספר</b></td><td>מאשר/ת תאריך ומקום, חותם/ת על ההזמנה, פותח/ת את הערב בברכה קצרה</td></tr>
+    <tr><td><b>המחנכים לשעבר</b></td><td>מזמינים אישית את הכיתה שלהם, מגיעים לכנס ופוגשים את הבוגרים</td></tr>
+    <tr><td><b>היועצת</b></td><td>נמצאת בערב, ומזהה בוגרים שצריכים שיחה נוספת או הפניה</td></tr>
+    <tr><td><b>בוגרים מתנדבים</b></td><td>מפיצים במחזור שלהם, עוזרים בקבלת פנים, ומספרים את הסיפור שלהם על הבמה</td></tr>
+    <tr><td><b>צוות הופה</b></td><td>ייעוץ בהכנה, תיאום נציגים לשולחנות המענים, ומענים לבוגרים שביקשו עזרה</td></tr>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section id="erev">
+  <div class="sec-head"><span class="sec-num">4</span><h2>מבנה ערב מוצע</h2></div>
+  <p class="sec-lead">כשעתיים וחצי. אפשר לקצר או לשנות לפי בית הספר.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>שעה</th><th>מה קורה</th></tr>
+    <tr><td class="t">18:30</td><td><b>התכנסות וכיבוד.</b> בכניסה: סריקת QR ועדכון פרטים בשאלון המיפוי</td></tr>
+    <tr><td class="t">19:00</td><td><b>פתיחה.</b> ברכה מהמנהל/ת ומהרכז/ת (10 דקות לכל היותר)</td></tr>
+    <tr><td class="t">19:10</td><td><b>"בוגר מספר".</b> 2–3 בוגרים מספרים מה עשו מאז הסיום, 5 דקות כל אחד</td></tr>
+    <tr><td class="t">19:30</td><td><b>שולחנות מענים.</b> סבב חופשי בין השולחנות, כ-45 דקות</td></tr>
+    <tr><td class="t">20:15</td><td><b>מפגש מחזורים.</b> כל מחזור עם המחנכים שלו</td></tr>
+    <tr><td class="t">20:45</td><td><b>סגירה.</b> תמונה קבוצתית ומה הלאה: "יש לכם כתובת בבית הספר"</td></tr>
+  </table></div>
+
+  <div class="card">
+    <h3>שולחנות המענים</h3>
+    <p style="margin:0;color:var(--ink-2);font-size:15.5px">ארבעה שולחנות מומלצים. לכל שולחן יש דף מענים מוכן של הופה, אפשר להדפיס אותו או להציג QR.</p>
+    <div class="stations">
+      <div class="st"><b>צבא ושירות</b><span>זכויות חיילים, שירות לאומי, מכינות</span></div>
+      <a class="st" href="manim-milgot.html" target="_blank" rel="noopener"><b>מלגות ולימודים</b><span>דף המענים ←</span></a>
+      <a class="st" href="manim-taasuka.html" target="_blank" rel="noopener"><b>תעסוקה</b><span>דף המענים ←</span></a>
+      <a class="st" href="manim-zchuyot.html" target="_blank" rel="noopener"><b>זכויות</b><span>דף המענים ←</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="hodaot">
+  <div class="sec-head"><span class="sec-num">5</span><h2>הודעות מוכנות</h2></div>
+  <p class="sec-lead">מעתיקים, ממלאים את החלקים המסומנים בצהוב, ושולחים בוואטסאפ.</p>
+
+  <div class="msg">
+    <div class="msg-head"><div><h3>שמרו את התאריך</h3><span class="meta">לבוגרים · 4 שבועות לפני</span></div>
+      <button class="copy" type="button" data-copy="m1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>העתק</button></div>
+    <div class="msg-body" id="m1">היי <span class="ph">[שם]</span>, מה שלומך? 👋
+כאן <span class="ph">[שם הרכז/ת]</span> מ<span class="ph">[שם בית הספר]</span>.
+
+אנחנו עושים כנס בוגרים, ואנחנו מאוד רוצים שתבוא/י!
+📅 <span class="ph">[יום ותאריך]</span> בשעה <span class="ph">[שעה]</span>
+📍 <span class="ph">[מקום]</span>
+
+יהיו שם החברים מהמחזור, המורים, כיבוד, ושולחנות עם מידע על מלגות, לימודים, עבודה וזכויות.
+
+אפשר לאשר הגעה בתשובה להודעה הזו 🙂
+ואם יש מישהו מהמחזור שלא שמע, נשמח שתעביר/י הלאה.</div>
+  </div>
+
+  <div class="msg">
+    <div class="msg-head"><div><h3>תזכורת</h3><span class="meta">לבוגרים · שבוע לפני ושוב יום לפני</span></div>
+      <button class="copy" type="button" data-copy="m2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>העתק</button></div>
+    <div class="msg-body" id="m2">היי <span class="ph">[שם]</span>! תזכורת קטנה 😊
+כנס הבוגרים של <span class="ph">[שם בית הספר]</span> כבר ב<span class="ph">[יום ותאריך]</span>, בשעה <span class="ph">[שעה]</span>, ב<span class="ph">[מקום]</span>.
+
+<span class="ph">[שם המחנך/ת]</span> ועוד הרבה מהמחזור שלך כבר אישרו.
+מחכים לך!</div>
+  </div>
+
+  <div class="msg">
+    <div class="msg-head"><div><h3>הודעה למנהל/ת ולצוות</h3><span class="meta">6 שבועות לפני</span></div>
+      <button class="copy" type="button" data-copy="m3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>העתק</button></div>
+    <div class="msg-body" id="m3">שלום <span class="ph">[שם]</span>,
+אני מתכננ/ת כנס בוגרים למחזורים <span class="ph">[שנים]</span>, ב<span class="ph">[תאריך מוצע]</span>.
+
+המטרה: לחדש קשר עם הבוגרים, לעדכן את הפרטים שלהם ולחבר אותם למענים (מלגות, לימודים, תעסוקה וזכויות), בשיתוף הופה.
+
+אשמח לעזרה בשלושה דברים:
+1. אישור התאריך והמקום
+2. ברכה קצרה בפתיחת הערב
+3. בקשה מהמחנכים לשעבר להזמין אישית את הכיתות שלהם
+
+תודה!
+<span class="ph">[שם הרכז/ת]</span></div>
+  </div>
+
+  <div class="msg">
+    <div class="msg-head"><div><h3>תודה אחרי הכנס</h3><span class="meta">לבוגרים · יום-יומיים אחרי</span></div>
+      <button class="copy" type="button" data-copy="m4"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>העתק</button></div>
+    <div class="msg-body" id="m4">היי <span class="ph">[שם]</span>, תודה שבאת לכנס! 💛
+היה מרגש לראות אותך.
+
+ואם לא יצא לך לעדכן פרטים, זה הקישור (2 דקות):
+<span dir="ltr">bogrim.hopa.org.il</span>
+
+ותזכור/י: יש לך כתובת בבית הספר. אם צריך משהו, לימודים, עבודה, זכויות או סתם התייעצות, אני כאן.
+<span class="ph">[שם הרכז/ת]</span></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="bakenes">
+  <div class="sec-head"><span class="sec-num">6</span><h2>בזמן הכנס: עדכון פרטים</h2></div>
+  <div class="card">
+    <ul>
+      <li><b>שלט QR בכניסה</b> לשאלון המיפוי (<span dir="ltr">bogrim.hopa.org.il</span>). בוגר/ת מעדכן/ת טלפון, מה עושה היום, והאם צריך/ה עזרה.</li>
+      <li><b>מישהו ליד השלט:</b> בוגר/ת מתנדב/ת שעוזר/ת לסרוק ומזכיר/ה לכל מי שנכנס.</li>
+      <li><b>לא אוספים ת"ז ופרטים על דף נייר.</b> הכל דרך השאלון, כדי שהמידע יישמר במקום מאובטח.</li>
+      <li><b>צילום ופרסום:</b> מודיעים בפתיחה שמצלמים. תמונה או סיפור של בוגר/ת מפרסמים רק בהסכמה שלו/ה.</li>
+    </ul>
+  </div>
+  <div class="note"><b>בוגר/ת במצוקה?</b> אם בערב עולה סימן למצוקה, שיחה עם היועצת עוד באותו ערב, ועדכון לצוות הופה למחרת.</div>
+</section>
+
+<!-- 7 -->
+<section id="achrei">
+  <div class="sec-head"><span class="sec-num">7</span><h2>אחרי הכנס</h2></div>
+  <div class="card">
+    <ul>
+      <li><b>תודה:</b> הודעה לבוגרים (מוכנה למעלה), וגם למחנכים ולשותפים שישבו בשולחנות.</li>
+      <li><b>עדכון ב-HOPA Secure:</b> לכל מי שהגיע מעדכנים טלפון, מה עושה היום ותאריך שיחה אחרונה. מי שמילא את השאלון כבר מופיע.</li>
+      <li><b>מי שביקש עזרה:</b> חוזרים אליו תוך שבוע. אם צריך מענה שלא נמצא אצלכם, פונים לצוות הופה.</li>
+      <li><b>סיכום עם המנהל/ת:</b> <span class="hl">כמה הגיעו, כמה עדכנו פרטים, כמה ביקשו עזרה</span>, ומה משנים בשנה הבאה.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה"></a>
+    <span class="fnote">ערכת הכנה לכנס בוגרים · הופה · <a href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='hopa-kenes-bogrim-v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+  var state=load();
+  var boxes=[].slice.call(document.querySelectorAll('.tasks input[type=checkbox]'));
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    document.getElementById('progTxt').textContent=done+' מתוך '+boxes.length+' משימות';
+    document.getElementById('progBar').style.width=(boxes.length?Math.round(done*100/boxes.length):0)+'%';
+    [].forEach.call(document.querySelectorAll('.step'),function(st){
+      var bs=st.querySelectorAll('input[type=checkbox]'), all=bs.length>0;
+      [].forEach.call(bs,function(b){ if(!b.checked) all=false; });
+      st.classList.toggle('done',all);
+    });
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.k];
+    b.addEventListener('change',function(){ state[b.dataset.k]=b.checked; save(state); refresh(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('לנקות את כל הסימונים?')) return;
+    state={}; save(state); boxes.forEach(function(b){ b.checked=false; }); refresh();
+  });
+  refresh();
+
+  function fallbackCopy(t){
+    var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0,ta.value.length);
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){
+    var label=btn.innerHTML;
+    btn.addEventListener('click',function(){
+      var t=document.getElementById(btn.dataset.copy).innerText.trim();
+      function done(){ btn.classList.add('ok'); btn.textContent='הועתק ✓';
+        setTimeout(function(){ btn.classList.remove('ok'); btn.innerHTML=label; },1800); }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(t).then(done,function(){ if(fallbackCopy(t)) done(); });
+      } else if(fallbackCopy(t)) done();
+    });
+  });
+})();
+</script>
+</body>
+</html>
