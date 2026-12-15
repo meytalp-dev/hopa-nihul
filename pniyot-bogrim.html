@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פניות הבוגרים תשפ"ז · הופה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFF200;--pink:#E8348A;--pink-d:#B8146A;--pink-l:#F9C3DC;--black:#000;--white:#fff;
+  --paper:#FAFAF7;--mute:#5c5c5c;--line:#e4e4df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--black);background:var(--white);line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* ===== hero ===== */
+.hero{background:var(--yellow);position:relative;overflow:hidden}
+.hero .wrap{padding-top:22px;padding-bottom:64px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top img{height:52px;display:block}
+.top .when{font-size:15px;font-weight:500;text-align:right}
+.big{font-weight:900;font-size:clamp(120px,30vw,300px);line-height:.82;letter-spacing:-.04em;margin:46px 0 0}
+.hero h1{font-weight:900;font-size:clamp(30px,5.4vw,58px);line-height:1.08;margin-top:18px;max-width:14ch}
+.hero .lead{font-size:clamp(17px,2.2vw,21px);max-width:44ch;margin-top:18px;font-weight:500}
+.sun{position:absolute;left:-140px;top:40px;width:520px;height:520px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(0,0,0,.07) 0 4deg,transparent 4deg 15deg);pointer-events:none}
+.sun::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--pink)}
+
+/* ===== numbers strip ===== */
+.strip{background:var(--black);color:var(--white)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fig{padding:34px 22px 34px 0;border-inline-start:1px solid #333}
+.fig:first-child{border-inline-start:0;padding-inline-start:0}
+.fig:not(:first-child){padding-inline-start:28px}
+.fig b{display:block;font-size:clamp(48px,8vw,84px);font-weight:900;line-height:1;color:var(--yellow)}
+.fig:nth-child(3) b{color:var(--pink)}
+.fig span{display:block;font-size:18px;font-weight:700;margin-top:10px}
+.fig small{display:block;font-size:14.5px;color:#bdbdbd;margin-top:2px}
+
+/* ===== where they went (flow) ===== */
+.flow-sec{padding:76px 0 56px}
+h2{font-weight:900;font-size:clamp(28px,4.6vw,44px);line-height:1.12;max-width:20ch}
+.sub{color:var(--mute);font-size:17px;margin-top:10px;max-width:56ch}
+.flow{position:relative;display:grid;grid-template-columns:132px minmax(60px,1fr) minmax(250px,1.5fr);
+  height:600px;margin-top:40px}
+.src{background:var(--pink);color:var(--white);border-radius:14px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:10px;position:relative;z-index:1;align-self:center;height:48%}
+.src b{font-size:64px;font-weight:900;line-height:1}
+.src span{font-size:15px;font-weight:700;line-height:1.3;margin-top:8px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow path{fill:var(--pink);opacity:.3;transition:opacity .2s}
+.flow path.hi{opacity:.55}
+.dests{grid-column:3;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.dest{display:flex;align-items:stretch;gap:14px;min-height:46px}
+.dest .bar{width:16px;border-radius:5px;background:var(--pink-l);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;flex:none}
+.dest .bar i{display:block;background:var(--pink-d)}
+.dest .lbl{align-self:center;line-height:1.3}
+.dest .lbl b{font-weight:900;font-size:22px;margin-inline-start:6px}
+.dest .lbl strong{font-weight:700;font-size:17px}
+.dest .lbl small{display:block;color:var(--pink-d);font-weight:700;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.rest{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:17px;max-width:62ch}
+.rest b{font-weight:900}
+
+/* ===== voices ===== */
+.voices{background:var(--paper);padding:76px 0 84px}
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 64px;margin-top:40px}
+.q{padding-top:26px;border-top:6px solid var(--pink)}
+.q.svc{border-top-color:var(--black)}
+.q p{font-size:clamp(19px,2.3vw,23px);line-height:1.5;font-weight:500}
+.q .what{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--pink);color:var(--white)}
+.q.svc .what{background:var(--black)}
+
+/* ===== footer ===== */
+footer{background:var(--yellow)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px}
+footer img{height:40px;display:block}
+footer .src-note{font-size:14px}
+footer a.site{font-weight:900;font-size:18px;text-decoration:none;border-bottom:3px solid var(--black)}
+
+@media (max-width:760px){
+  .strip .wrap{grid-template-columns:1fr}
+  .fig,.fig:not(:first-child){padding:22px 0;border-inline-start:0;border-top:1px solid #333}
+  .fig:first-child{border-top:0}
+  .qs{grid-template-columns:1fr;gap:40px}
+  .sun{width:260px;height:260px;left:-130px;top:90px}
+  .hero .wrap{padding-bottom:48px}
+  .flow{grid-template-columns:70px 64px 1fr;height:700px}
+  .src{height:40%}
+  .src b{font-size:34px}
+  .src span{font-size:12px}
+  .dest{gap:10px}
+  .dest .lbl strong{font-size:15.5px}
+  .dest .lbl b{font-size:19px}
+  .dest .lbl small{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top">
+      <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה – לאתר"></a>
+      <div class="when">פניות בוגרים, תשפ"ז<br>מ-2.9.2026 עד 14.12.2026</div>
+    </div>
+    <div class="big">237</div>
+    <h1>בוגרים פנו אלינו מתחילת השנה</h1>
+    <p class="lead">מ-20 בתי ספר, עם 437 בקשות לעזרה: תעסוקה, מלגות, השלמת בגרויות, הכשרה מקצועית, הכוונה לימודית ושירות צבאי. פנינו לכל בוגר שפנה אלינו עד 8.12.</p>
+  </div>
+</header>
+
+<section class="strip" aria-label="הנתונים המרכזיים">
+  <div class="wrap">
+    <div class="fig"><b>20</b><span>בתי ספר</span><small>שהבוגרים שלהם פנו אלינו</small></div>
+    <div class="fig"><b>142</b><span>יצרנו איתם קשר</span><small>שיחה אישית עם הבוגר</small></div>
+    <div class="fig"><b>49</b><span>יצאו עם צעד ממשי</span><small>חיבור לגורם מתאים או תוצאה בפועל</small></div>
+  </div>
+</section>
+
+<section class="flow-sec">
+  <div class="wrap">
+    <h2>מה קיבלו הבוגרים מהופה</h2>
+    <p class="sub">49 בוגרים יצאו מהשיחה איתנו עם צעד ממשי. כך הם התחלקו בין הגורמים שחיברנו אותם אליהם.</p>
+
+    <div class="flow" id="flow">
+      <svg id="flowSvg" aria-hidden="true"></svg>
+      <div class="src" id="src"><b>49</b><span>בוגרים עם צעד ממשי</span></div>
+      <div class="dests" id="dests">
+        <div class="dest" data-n="17" data-r="1"><div class="bar"></div><div class="lbl"><strong>רכזי הבוגרים בבתי הספר</strong><b>17</b><small>בעיקר השלמת בגרויות · אחד כבר נרשם לבחינה</small></div></div>
+        <div class="dest" data-n="6" data-r="4"><div class="bar"></div><div class="lbl"><strong>מלגות</strong><b>6</b><small>4 כבר קיבלו מלגה</small></div></div>
+        <div class="dest" data-n="6" data-r="1"><div class="bar"></div><div class="lbl"><strong>קורסים, הכשרות ומכינות</strong><b>6</b><small>אחת כבר נרשמה לקורס</small></div></div>
+        <div class="dest" data-n="6" data-r="0"><div class="bar"></div><div class="lbl"><strong>מרכזי ריאן</strong><b>6</b></div></div>
+        <div class="dest" data-n="5" data-r="2"><div class="bar"></div><div class="lbl"><strong>תעסוקה</strong><b>5</b><small>2 כבר השתלבו בעבודה</small></div></div>
+        <div class="dest" data-n="5" data-r="0"><div class="bar"></div><div class="lbl"><strong>מרכזי הזדמנות</strong><b>5</b></div></div>
+        <div class="dest" data-n="4" data-r="1"><div class="bar"></div><div class="lbl"><strong>ליווי אישי וצבא</strong><b>4</b><small>דרך דוד, לאחיי, יתד</small></div></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--pink-l)"></i>חוברו לגורם</span>
+      <span><i style="background:var(--pink-d)"></i>כבר יש תוצאה: נרשמו, קיבלו מלגה, התקבלו לעבודה</span>
+    </div>
+
+    <p class="rest">ומ-142 הבוגרים שיצרנו איתם קשר: <b>13</b> עדיין בתהליך, ושיחת המשך כבר נקבעה. <b>80</b> אמרו שכרגע אינם זקוקים לעזרה. 34 מהם בצבא, בשנת שירות או לפני גיוס, ונחזור אליהם לקראת השחרור.</p>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="wrap">
+    <h2>מאחורי המספרים</h2>
+    <div class="qs">
+      <div class="q svc"><p>בוגר שעובד כמחסנאי ורוצה להיות הנדסאי חשמל חובר למרכז ריאן ליד ביתו. עכשיו הוא בודק איך ללמוד ולהמשיך לעבוד.</p><span class="what">חובר לגורם מתאים</span></div>
+      <div class="q"><p>בוגרת שחיפשה קורס ערב בכתיבה, בלי מחשב בבית, נרשמה לקורס כתיבה חינמי.</p><span class="what">תוצאה בפועל</span></div>
+      <div class="q"><p>לבוגר חסרו בגרויות. בעזרת רכזת הבוגרים של בית הספר הוא נרשם לבחינה.</p><span class="what">תוצאה בפועל</span></div>
+      <div class="q svc"><p>בוגר שרוצה ללמוד חובש נתקע בגלל העברית. בנינו איתו תוכנית: קודם שיפור העברית, אחר כך הקורס.</p><span class="what">חובר לגורם מתאים</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה – לאתר"></a>
+    <span class="src-note">הנתונים ממערכת הפניות של הופה, נכון ל-14.12.2026</span>
+    <a class="site" href="https://hopa.org.il" target="_blank" rel="noopener" dir="ltr">hopa.org.il</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var flow=document.getElementById('flow'),svg=document.getElementById('flowSvg'),
+      src=document.getElementById('src'),dests=[].slice.call(document.querySelectorAll('.dest'));
+  var total=dests.reduce(function(s,d){return s+ +d.dataset.n},0);
+  // row heights proportional to count; result share drawn inside each bar
+  dests.forEach(function(d){
+    d.style.flex=d.dataset.n+' 1 0';
+    var r=+d.dataset.r,n=+d.dataset.n,bar=d.querySelector('.bar');
+    if(r){var i=document.createElement('i');i.style.height=(r/n*100)+'%';bar.appendChild(i);}
+  });
+  function draw(){
+    var F=flow.getBoundingClientRect(),S=src.getBoundingClientRect();
+    var xs=S.left-F.left, ys=S.top-F.top, hs=S.height, acc=0, out='';
+    dests.forEach(function(d,k){
+      var B=d.querySelector('.bar').getBoundingClientRect();
+      var xd=B.right-F.left, y0d=B.top-F.top, y1d=B.bottom-F.top;
+      var n=+d.dataset.n, y0s=ys+hs*acc/total, y1s=ys+hs*(acc+n)/total; acc+=n;
+      var mx=(xs+xd)/2;
+      out+='<path data-k="'+k+'" d="M'+xs+','+y0s+' C'+mx+','+y0s+' '+mx+','+y0d+' '+xd+','+y0d+
+           ' L'+xd+','+y1d+' C'+mx+','+y1d+' '+mx+','+y1s+' '+xs+','+y1s+' Z"/>';
+    });
+    svg.innerHTML=out;
+  }
+  dests.forEach(function(d,k){
+    function on(v){var p=svg.querySelector('path[data-k="'+k+'"]');if(p)p.classList.toggle('hi',v);}
+    d.addEventListener('mouseenter',function(){on(true)});
+    d.addEventListener('mouseleave',function(){on(false)});
+  });
+  draw();
+  window.addEventListener('resize',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
