@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הופה · איך עובדים עם תכנית השוברים להכשרה מקצועית</title>
+<meta name="description" content="מדריך צוות: זכאות, גוף מפנה, תהליך ליווי ותשלומים בתכנית השוברים של משרד העבודה">
+<link rel="icon" href="hopa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#E8348A; --pinkd:#C2185B; --pinks:#FCE7F2;
+  --yel:#FFF200; --yeld:#FFD500; --yels:#FFFCE6;
+  --ink:#141414; --ink2:#4a4a4a; --line:#ececec;
+  --green:#3BA55C; --blue:#3D7DD8; --orange:#F5A623; --purple:#7E57C2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1b1b;color:var(--ink);font-family:Rubik,system-ui,sans-serif}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:var(--pinkd)}
+
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+.s{position:absolute;inset:0;background:#fff;padding:120px 150px 110px;display:none;flex-direction:column;justify-content:center;overflow:hidden}
+.s.on{display:flex}
+.s::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:linear-gradient(90deg,var(--yel),var(--pink))}
+.kick{position:absolute;top:44px;right:150px;font-size:20px;font-weight:600;color:var(--pink);letter-spacing:.5px}
+.num{position:absolute;top:44px;left:150px;font-size:20px;color:#999}
+.brand{position:absolute;bottom:34px;right:150px}
+.brand img{height:40px;display:block}
+h1{font-size:110px;line-height:1.02;font-weight:900;margin:0}
+h2{font-size:66px;line-height:1.08;font-weight:800;margin:0 0 18px}
+.lead{font-size:32px;line-height:1.45;color:var(--ink2);margin:0 0 34px;max-width:1500px}
+.hl{background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 6px}
+.pk{color:var(--pink)}
+.src{font-size:20px;color:#888;margin-top:24px}
+
+/* פתיחה */
+.cover{background:var(--yel)}
+.cover::before{display:none}
+.cover>*{position:relative;z-index:1}
+.cover .logo{height:150px;margin-bottom:50px;align-self:flex-start}
+.cover .sub{font-size:42px;margin-top:28px;font-weight:500;max-width:1400px;line-height:1.35}
+.cover .who{margin-top:60px;font-size:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cover .who b{background:#141414;color:var(--yel);padding:10px 24px;border-radius:99px;font-weight:700}
+.sun{position:absolute!important;z-index:0!important;left:-160px;bottom:-200px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 31%),repeating-conic-gradient(var(--yeld) 0 8deg,transparent 8deg 18deg);opacity:.75;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* מספרים */
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+.big3 div{text-align:center;padding:46px 20px;border-radius:30px;background:#141414;color:#fff}
+.big3 div:nth-child(2){background:var(--pink)}
+.big3 div:nth-child(3){background:var(--yel);color:#141414}
+.big3 b{display:block;font-size:120px;font-weight:900;line-height:1}
+.big3 span{display:block;font-size:30px;margin-top:16px;font-weight:500;line-height:1.35}
+
+/* צ'קליסט זכאות */
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 34px;margin:0 0 28px;padding:0;list-style:none}
+.checks li{display:flex;gap:20px;align-items:flex-start;font-size:29px;line-height:1.4;padding:24px 28px;border-radius:22px;background:#f6f6f6}
+.checks li .k{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.checks li b{display:block;font-size:31px}
+.checks li small{display:block;font-size:23px;color:var(--ink2);margin-top:4px}
+.warn{display:flex;align-items:center;gap:22px;padding:24px 32px;border-radius:24px;background:var(--yels);border:3px dashed var(--yeld);font-size:28px;font-weight:600;line-height:1.4}
+.warn svg{font-size:46px;color:var(--pink)}
+
+/* כרטיסים */
+.cards{display:grid;gap:26px}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:32px 30px 28px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:9px;background:var(--bc,var(--pink))}
+.card .pct{font-size:64px;font-weight:900;color:var(--bc,var(--pink));line-height:1}
+.card h3{font-size:31px;margin:12px 0 10px;font-weight:800}
+.card p{font-size:24px;line-height:1.45;margin:0;color:var(--ink2)}
+.card ul{margin:0;padding:0 24px 0 0;font-size:24px;line-height:1.5;color:var(--ink2)}
+
+/* טבלת גוף מפנה */
+.route{width:100%;border-collapse:separate;border-spacing:0 12px;font-size:27px}
+.route td{padding:20px 28px;background:#f6f6f6;line-height:1.35}
+.route td:first-child{border-radius:0 20px 20px 0;font-weight:700;width:38%}
+.route td:last-child{border-radius:20px 0 0 20px}
+.route tr:nth-child(odd) td{background:var(--pinks)}
+.route small{display:block;font-size:21px;color:var(--ink2);font-weight:400;margin-top:4px}
+
+/* מי עושה מה */
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.who3 .card{display:flex;flex-direction:column}
+.who3 .role{font-size:22px;font-weight:800;color:var(--bc);margin-bottom:4px}
+
+/* תהליך */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stp{border-radius:24px;padding:26px 26px 24px;background:#f6f6f6;position:relative}
+.stp .k{display:inline-flex;width:54px;height:54px;border-radius:50%;background:var(--pink);color:#fff;font-size:28px;font-weight:900;align-items:center;justify-content:center;margin-bottom:12px}
+.stp:nth-child(even) .k{background:#141414;color:var(--yel)}
+.stp h3{font-size:28px;margin:0 0 6px;font-weight:800}
+.stp p{font-size:22px;line-height:1.42;margin:0;color:var(--ink2)}
+.stp em{position:absolute;top:22px;left:22px;font-style:normal;font-size:17px;font-weight:800;background:var(--yel);padding:4px 12px;border-radius:99px}
+
+/* שעונים */
+.dark{background:#141414;color:#fff}
+.dark h2{color:#fff}.dark .lead{color:#cfcfcf}.dark .num{color:#888}.dark .brand{display:none}
+.clocks{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.clk{border-radius:26px;padding:30px 24px;background:#222;border:3px solid #333}
+.clk b{display:block;font-size:76px;font-weight:900;line-height:1;color:var(--yel)}
+.clk b small{font-size:30px;font-weight:700}
+.clk h3{font-size:27px;margin:14px 0 8px;font-weight:800}
+.clk p{font-size:21px;line-height:1.42;margin:0;color:#cfcfcf}
+.clk.red{border-color:var(--pink)}.clk.red b{color:var(--pink)}
+
+/* תשלומים */
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:26px}
+.pay div{border-radius:26px;padding:30px 30px;background:var(--pinks)}
+.pay div:nth-child(2){background:var(--yels)}
+.pay div:nth-child(3){background:#f1f1f1}
+.pay b{display:block;font-size:24px;font-weight:800;color:var(--pinkd)}
+.pay h3{font-size:34px;margin:8px 0 10px;font-weight:900}
+.pay p{font-size:24px;line-height:1.45;margin:0;color:var(--ink2)}
+
+/* שאלות */
+.qs{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px;counter-reset:q}
+.qs li{counter-increment:q;font-size:26px;line-height:1.4;padding:20px 26px 20px 26px;border-radius:20px;border:2px solid var(--line);display:flex;gap:16px}
+.qs li::before{content:counter(q);flex:none;width:44px;height:44px;border-radius:50%;background:var(--yel);font-weight:900;display:flex;align-items:center;justify-content:center}
+
+/* סיום */
+.end{background:var(--pink);color:#fff}
+.end::before{display:none}
+.end h2{color:#fff;font-size:80px}
+.end .kick,.end .num{color:#fff}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1500px;margin:20px 0 40px}
+.links a{display:flex;align-items:center;gap:18px;background:#fff;color:#141414;text-decoration:none;border-radius:22px;padding:24px 30px;font-size:27px;font-weight:700}
+.links a span{display:block;font-size:20px;font-weight:400;color:var(--ink2);margin-top:2px}
+.links a svg{font-size:40px;color:var(--pink)}
+.site{display:inline-flex;align-items:center;gap:28px;background:var(--yel);color:#141414;padding:24px 44px;border-radius:40px;font-size:38px;font-weight:800;text-decoration:none;align-self:flex-start}
+.site img{height:90px}
+
+/* מושן */
+.s.on .a1{animation:up .7s both cubic-bezier(.2,.8,.2,1)}
+.s.on .st{animation:up .7s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(.25s + var(--d,0) * .1s)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on .a1,.s.on .st{animation:none}.sun{animation:none}}
+
+#ctl{position:fixed;bottom:16px;left:16px;display:flex;gap:8px;z-index:20;opacity:.4;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{border:0;background:rgba(255,255,255,.92);color:#141414;border-radius:12px;height:42px;min-width:42px;padding:0 12px;font:600 15px Rubik,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+#ctl button svg{font-size:20px}
+#bar{position:fixed;top:0;right:0;left:0;height:4px;z-index:21}
+#bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+
+/* נייד: גלילה */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  html,body{height:auto;background:#fff}
+  #stage{position:static;display:block;overflow:visible}
+  #deck{width:auto;height:auto;transform:none!important}
+  .s{position:relative;display:flex;inset:auto;padding:58px 16px 64px;border-bottom:10px solid #f1f1f1}
+  .s .a1,.s .st{animation:none!important}
+  .kick{top:24px;right:16px;font-size:14px}
+  .num{top:24px;left:16px;font-size:13px}
+  .brand{bottom:16px;right:16px}.brand img{height:26px}
+  h1{font-size:42px}
+  h2,.end h2{font-size:29px}
+  .lead{font-size:17px;margin-bottom:18px}
+  .cover{padding-top:70px;padding-bottom:90px}.cover .logo{height:70px;margin-bottom:26px}.cover .sub{font-size:19px}.cover .who{font-size:15px;margin-top:28px}
+  .sun{width:340px;height:340px;left:-120px;bottom:-140px}
+  .big3,.checks,.c4,.c3,.who3,.path,.clocks,.pay,.qs,.links{grid-template-columns:1fr;gap:12px}
+  .big3 div{padding:20px}.big3 b{font-size:54px}.big3 span{font-size:16px}
+  .checks li{font-size:16px;padding:14px;gap:12px}.checks li .k{width:34px;height:34px;font-size:17px}.checks li b{font-size:17px}.checks li small{font-size:14px}
+  .warn{font-size:15px;padding:14px 16px;gap:12px}.warn svg{font-size:30px}
+  .card{padding:20px 18px}.card .pct{font-size:38px}.card h3{font-size:19px;margin:8px 0 6px}.card p,.card ul{font-size:15px}
+  .route{font-size:15px;border-spacing:0 8px}.route td{padding:12px 12px}.route small{font-size:13px}
+  .route td:first-child{width:42%}
+  .who3 .role{font-size:14px}
+  .stp{padding:16px}.stp .k{width:36px;height:36px;font-size:18px;margin-bottom:6px}.stp h3{font-size:18px}.stp p{font-size:15px}.stp em{font-size:12px;top:14px;left:14px}
+  .clk{padding:16px}.clk b{font-size:42px}.clk b small{font-size:18px}.clk h3{font-size:18px;margin:8px 0 4px}.clk p{font-size:15px}
+  .pay div{padding:18px}.pay b{font-size:14px}.pay h3{font-size:20px}.pay p{font-size:15px}
+  .qs li{font-size:15px;padding:12px 14px;gap:10px}.qs li::before{width:28px;height:28px;font-size:14px}
+  .links{margin:12px 0 22px}.links a{font-size:16px;padding:14px 16px;gap:12px}.links a span{font-size:13px}.links a svg{font-size:26px}
+  .site{font-size:17px;padding:12px 22px;gap:12px}.site img{height:34px}
+  .src{font-size:13px}
+  #ctl,#bar{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 פתיחה -->
+<section class="s cover" data-k="מדריך צוות">
+  <div class="sun" aria-hidden="true"></div>
+  <img class="logo a1" src="hopa-logo.png" alt="Hopa! פתאום הכל נראה אפשרי">
+  <h1 class="a1">שובר להכשרה מקצועית</h1>
+  <div class="sub a1">איך מלווים בוגר/ת מבדיקת הזכאות, דרך קבלת השובר, ועד יציאה להכשרה וקבלת ההחזר</div>
+  <div class="who a1"><b>למלוות התיק ולהנהלה</b><span>לפי נוהל משרד העבודה, בתוקף מ-25.6.2025</span></div>
+</section>
+
+<!-- 2 מה זה -->
+<section class="s" data-k="מה זה בכלל">
+  <h2 class="a1">המדינה מממנת <span class="hl">חלק גדול</span> מקורס מקצועי</h2>
+  <p class="lead a1">הבוגר/ת לומד/ת קורס מקצועי ומשלם/ת עליו למכללה. משרד העבודה מחזיר לו/לה את החלק שלו בשלוש פעימות. הבקשה מוגשת רק דרך <b>גוף מפנה</b>.</p>
+  <div class="big3">
+    <div class="st"><b>90%</b><span>מימון מקסימלי, במקצועות המבוקשים ביותר</span></div>
+    <div class="st"><b class="ltr">15,000</b><span>₪ תקרה לקורס מקצועי<br>(25,000 ₪ במקצועות עתירי תשתית)</span></div>
+    <div class="st"><b>3</b><span>שנים: פעם אחת בכל שלוש שנים</span></div>
+  </div>
+</section>
+
+<!-- 3 זכאות -->
+<section class="s" data-k="בדיקת זכאות">
+  <h2 class="a1">ארבע שאלות לבוגר/ת לפני שמתחילים</h2>
+  <ul class="checks">
+    <li class="st"><span class="k">1</span><div><b>בן/בת 18 ומעלה, אזרח/ית או תושב/ת?</b><small>בגיל העבודה</small></div></li>
+    <li class="st"><span class="k">2</span><div><b>לא עובד/ת, או מרוויח/ה עד כ-10,800 ₪ ברוטו?</b><small>עד 75% מהשכר הממוצע במשק. המספר מתעדכן: בודקים בלמ"ס</small></div></li>
+    <li class="st"><span class="k">3</span><div><b>לא קיבל/ה שובר בשלוש השנים האחרונות?</b><small>וגם לא מקבל/ת מימון ממשרד ממשלתי אחר לאותו קורס</small></div></li>
+    <li class="st"><span class="k">4</span><div><b>יש חשבון בנק פעיל?</b><small>בלי אישור ניהול חשבון אין שובר. חשבון מעוקל: יש פתרון (נספח ה'2)</small></div></li>
+  </ul>
+  <div class="warn a1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>חיילים משוחררים:</b> מגמות שמוכרות למימוש פיקדון לא ממומנות בשובר. בהן משתמשים בפיקדון, ושומרים את השובר לקורס אחר.</span></div>
+</section>
+
+<!-- 4 מה לומדים -->
+<section class="s" data-k="מה אפשר ללמוד">
+  <h2 class="a1">כמה מקבלים? תלוי מה לומדים</h2>
+  <p class="lead a1">גובה השובר = הנמוך מבין מחיר הקורס לתקרה, כפול אחוז המימון. את הסכום המדויק בודקים <a href="https://www.labor-shovarim.co.il/?CategoryID=256&ArticleID=138" target="_blank" rel="noopener">בסימולטור</a>.</p>
+  <div class="cards c4">
+    <div class="card st" style="--bc:var(--pink)"><div class="pct"><span class="ltr">50%–90%</span></div><h3>קורס מקצועי בפיקוח</h3><p>האחוז נקבע לפי הביקוש למקצוע (חתך א'/ב'/ג'). תקרה בין 6,000 ל-15,000 ₪.</p></div>
+    <div class="card st" style="--bc:var(--orange)"><div class="pct">50%</div><h3>קורס שלא בפיקוח</h3><p>עד 9,000 ₪. המכללה חותמת על תצהיר (נספח ה'3), והשכר במקצוע לפחות 140% משכר המינימום.</p></div>
+    <div class="card st" style="--bc:var(--blue)"><div class="pct">90%</div><h3>השלמת בגרות</h3><p>אנגלית או מתמטיקה, מ-3 יחידות. עד 5,000 ₪, ועוד 1,000 ₪ לכל יחידה נוספת.</p></div>
+    <div class="card st" style="--bc:var(--green)"><div class="pct">90%</div><h3>עברית / אנגלית</h3><p>עד 3,200 ₪ לרמה. עד 4 שוברים כאלה, והם לא פוגעים בזכאות לשובר מקצועי.</p></div>
+  </div>
+  <div class="src a1">רשימת הקורסים, המוסדות והתקרות מתעדכנת באתר השוברים של משרד העבודה.</div>
+</section>
+
+<!-- 5 גוף מפנה -->
+<section class="s" data-k="גוף מפנה">
+  <h2 class="a1">הופה לא מגישה. <span class="pk">גוף מפנה</span> מגיש.</h2>
+  <p class="lead a1">רק גוף שמשרד העבודה אישר יכול להגיש בקשה, והתקציב מוקצה לכל גוף בנפרד. התפקיד שלנו: לבחור את הגוף שמתאים לבוגר/ת ולהגיע אליו עם תיק מוכן.</p>
+  <table class="route a1">
+    <tr><td>בוגרים מהחברה הערבית, הבדואית והדרוזית</td><td>מרכזי הכוון תעסוקתי ייעודיים למגזר הערבי של משרד העבודה</td></tr>
+    <tr><td>חיילים משוחררים</td><td>האגף והקרן להכוונת חיילים משוחררים</td></tr>
+    <tr><td>עד גיל 30 עם תיק ברווחה<small>"צעירים בסיכון"</small></td><td>רווחה ויתד, דרך מקדמי התעסוקה ברשות</td></tr>
+    <tr><td>בישול, ריתוך, CNC</td><td>המכללה עצמה, אם היא ברשימה<small>למשל אורט דן גורמה, מכללות עתיד, רימונים טבריה, עמל. רק למגמות האלה</small></td></tr>
+    <tr><td>כל השאר</td><td>שירות התעסוקה. יש פגישה מקוונת לצעירים שעובדים ולא מקבלים דמי אבטלה</td></tr>
+  </table>
+</section>
+
+<!-- 6 מי עושה מה -->
+<section class="s" data-k="חלוקת עבודה">
+  <h2 class="a1">מי עושה מה</h2>
+  <div class="who3">
+    <div class="card st" style="--bc:var(--pink)"><div class="role">הופה · מלווה התיק</div><h3>מאתרת, מכינה, מלווה</h3><ul><li>בודקת זכאות ובוחרת גוף מפנה</li><li>שתי פגישות הכנה לפחות</li><li>קורס, מכללה וחישוב בסימולטור</li><li>תיק מסמכים מלא</li><li>מעקב אחרי כל מועד, עד שהבוגר/ת עובד/ת</li></ul></div>
+    <div class="card st" style="--bc:#141414"><div class="role" style="--bc:#141414">הגוף המפנה</div><h3>מגיש ומאשר</h3><ul><li>ממלא את טופס הבקשה המקוון (נספח ה')</li><li>מגיש למשרד העבודה</li><li>מקבל את ההחלטה</li><li>אפשר להגיש דרכו גם את בקשות התשלום</li></ul></div>
+    <div class="card st" style="--bc:var(--yeld)"><div class="role" style="--bc:#9a7d00">הבוגר/ת</div><h3>אקטיבי/ת לאורך כל הדרך</h3><ul><li>חותם/ת על ההצהרה (נספח ה'1)</li><li>נרשם/ת ומשלם/ת למכללה</li><li>מגיע/ה ל-80% מהשיעורים לפחות</li><li>מגיש/ה בקשות החזר בזמן</li></ul></div>
+  </div>
+  <p class="src a1">מלווים, לא עושים במקום. הבירוקרטיה דורשת שהבוגר/ת יהיה/תהיה שותף/ה פעיל/ה.</p>
+</section>
+
+<!-- 7 התהליך -->
+<section class="s" data-k="תהליך הליווי">
+  <h2 class="a1">שמונה צעדים, מהשיחה הראשונה עד העבודה</h2>
+  <div class="path">
+    <div class="stp st"><span class="k">1</span><h3>איתור</h3><p>בוגר/ת שמחפש/ת מקצוע, לא עובד/ת או מרוויח/ה מעט</p></div>
+    <div class="stp st"><span class="k">2</span><h3>בדיקת זכאות</h3><p>ארבע השאלות, ובחירת גוף מפנה</p></div>
+    <div class="stp st"><span class="k">3</span><h3>שתי פגישות הכנה</h3><p>מקצוע, חלופות, חסמים, מוטיבציה, ואיך משלמים מראש</p></div>
+    <div class="stp st"><span class="k">4</span><h3>קורס ומכללה</h3><p>מהרשימה של משרד העבודה. חישוב בסימולטור</p></div>
+    <div class="stp st"><span class="k">5</span><h3>תיק לגוף המפנה</h3><p>הצהרה, אישור בנק, תצהיר מכללה אם צריך</p></div>
+    <div class="stp st"><span class="k">6</span><h3>אישור</h3><p>תשובה מהמשרד תוך 5 ימי עבודה</p><em>5 ימים</em></div>
+    <div class="stp st"><span class="k">7</span><h3>הרשמה</h3><p>השובר בתוקף 3 חודשים בלבד</p><em>3 חודשים</em></div>
+    <div class="stp st"><span class="k">8</span><h3>לימודים והחזרים</h3><p>שלוש פעימות, ובסוף ליווי לעבודה בתחום</p></div>
+  </div>
+</section>
+
+<!-- 8 הכסף -->
+<section class="s" data-k="התשלומים">
+  <h2 class="a1">הכסף מגיע בשלוש פעימות</h2>
+  <p class="lead a1">הבוגר/ת משלם/ת למכללה, ובכל פעימה מקבל/ת שליש מהשובר לחשבון הבנק. כל פעימה מבקשים בנספח ו', ישירות או דרך הגוף המפנה.</p>
+  <div class="pay">
+    <div class="st"><b>פעימה 1</b><h3>תוך 45 יום מתחילת הקורס</h3><p>אישור רישום וקבלה על התשלום. <b>בלי הפעימה הזו אין גם את 2 ו-3.</b></p></div>
+    <div class="st"><b>פעימה 2</b><h3>אחרי חצי מהקורס</h3><p>בתנאי נוכחות של 80% לפחות. אפשר גם לוותר עליה ולקבל הכל בפעימה 3.</p></div>
+    <div class="st"><b>פעימה 3</b><h3>עד 6 חודשים מהסיום</h3><p>עם תעודה או אישור זכאות לתעודה. לכל המאוחר 24 חודשים מתחילת הקורס.</p></div>
+  </div>
+  <div class="warn a1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span><b>אין כסף לשלם מראש או שהחשבון מעוקל?</b> אפשר לבקש שהתשלום יעבור ישירות למכללה (נספח ה'2), בהצהרה של הבוגר/ת והגוף המפנה ובאישור המשרד.</span></div>
+</section>
+
+<!-- 9 השעונים -->
+<section class="s dark" data-k="מועדים">
+  <h2 class="a1">חמישה מועדים <span style="color:var(--yel)">שאסור לפספס</span></h2>
+  <p class="lead a1">לכל מועד כזה פותחים תזכורת ביום שבו השובר מאושר.</p>
+  <div class="clocks">
+    <div class="clk st"><b>3 <small>חודשים</small></b><h3>תוקף השובר</h3><p>להירשם לקורס לפני שהשובר פג</p></div>
+    <div class="clk red st"><b>45 <small>יום</small></b><h3>פעימה 1</h3><p>מפספסים = מאבדים את כל ההחזרים</p></div>
+    <div class="clk st"><b>80%</b><h3>נוכחות</h3><p>עד מחצית הקורס, תנאי לפעימה 2</p></div>
+    <div class="clk st"><b>6 <small>חודשים</small></b><h3>פעימה 3</h3><p>מיום הסיום, עם תעודה</p></div>
+    <div class="clk st"><b>30 <small>יום</small></b><h3>ערעור</h3><p>על החלטה שלילית, בנספח ז'</p></div>
+  </div>
+</section>
+
+<!-- 10 נשירה וסימני אזהרה -->
+<section class="s" data-k="מתי לעצור">
+  <h2 class="a1">לפני שמגישים, ואם משהו משתבש</h2>
+  <div class="cards c3">
+    <div class="card st" style="--bc:var(--pink)"><h3>מתאים כש...</h3><ul><li>יש מוטיבציה ויכולת להתמיד</li><li>יש איך לשלם מראש, או שסגרנו פתרון</li><li>הבוגר/ת מסוגל/ת לעמוד בבירוקרטיה</li></ul></div>
+    <div class="card st" style="--bc:var(--orange)"><h3>כדאי לחשוב שוב כש...</h3><ul><li>המחויבות עוד לא שם</li><li>אין חשבון בנק ואין פתרון</li><li>הקורס מתאים יותר למימון אחר, כמו פיקדון</li></ul></div>
+    <div class="card st" style="--bc:var(--blue)"><h3>אם עוזבים באמצע</h3><ul><li>לפני פעימה 2: אפשר שובר נוסף פעם אחת תוך 3 שנים, והסכום ששולם מקוזז</li><li>אחרי פעימה 2: שובר חדש רק אחרי 3 שנים</li><li>כל שינוי בקורס או במכללה מחייב דיווח ואישור מחדש</li></ul></div>
+  </div>
+</section>
+
+<!-- 11 שאלות פתוחות -->
+<section class="s" data-k="שאלות פתוחות">
+  <h2 class="a1">מה עוד לא ידוע לנו</h2>
+  <p class="lead a1">על השאלות האלה עוד אין תשובה. עד שתגיע, כל מקרה כזה מתייעצים עליו לפני שמבטיחים משהו לבוגר/ת.</p>
+  <ul class="qs">
+    <li class="st">האם הופה יכולה להיות גוף מפנה, או לקבל מסלול מוסדר מול גוף מפנה?</li>
+    <li class="st">האם לימודים במגמה מקצועית בבית ספר של משרד העבודה נחשבים "שובר או כלי אחר", כך שחלה עליהם מגבלת שלוש השנים?</li>
+    <li class="st">האם אפשר להתחיל את התהליך לפני השחרור מצה"ל?</li>
+    <li class="st">האם נשאר תקציב לשנה הקרובה, ומה קורה כשהוא נגמר?</li>
+  </ul>
+</section>
+
+<!-- 12 קישורים -->
+<section class="s end" data-k="קישורים">
+  <h2 class="a1">כל מה שצריך, במקום אחד</h2>
+  <div class="links">
+    <a class="st" href="https://www.labor-shovarim.co.il/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div>אתר תכנית השוברים<span>נוהל, טפסים, רשימת קורסים ותקרות</span></div></a>
+    <a class="st" href="https://www.labor-shovarim.co.il/?CategoryID=256&ArticleID=138" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"/></svg><div>סימולטור גובה השובר<span>כמה הבוגר/ת יקבל/ת</span></div></a>
+    <a class="st" href="https://www.labor-shovarim.co.il/?CategoryID=175&ArticleID=122" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div>נספחים וטפסים<span>ה'1 הצהרה · ה'2 תשלום · ה'3 תצהיר מכללה · ו' החזר · ז' ערעור</span></div></a>
+    <a class="st" href="https://www.taasuka.gov.il/he/applicants/shovarim/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div>פגישה בשירות התעסוקה<span>לצעירים עובדים שלא מקבלים דמי אבטלה</span></div></a>
+    <a class="st" href="https://avodata.labor.gov.il/occupations" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><div>עבודאטה<span>שכר במקצוע, לקורס שלא בפיקוח</span></div></a>
+    <a class="st" href="tel:1599500818"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div>מוקד השוברים <span class="ltr" style="display:inline;font-size:inherit;font-weight:700;color:#141414">1599-500-818</span><span><bdi dir="ltr">8:30–16:00</bdi> · faxshov@mgar.co.il</span></div></a>
+  </div>
+  <a class="site a1" href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="Hopa!"><span class="ltr">hopa.org.il</span></a>
+</section>
+
+</div></div>
+
+<div id="ctl">
+  <button id="bPrev" aria-label="הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button id="bNext" aria-label="הבא"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button id="bFull" aria-label="מסך מלא"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slides = [...document.querySelectorAll('.s')];
+const TOTAL = slides.length;
+slides.forEach((s, i) => {
+  s.insertAdjacentHTML('afterbegin', '<div class="kick">' + esc(s.dataset.k || '') + '</div>');
+  s.insertAdjacentHTML('beforeend', '<div class="num"><span class="ltr">' + (i+1) + ' / ' + TOTAL + '</span></div>');
+  if (!s.classList.contains('cover') && !s.classList.contains('end') && !s.classList.contains('dark'))
+    s.insertAdjacentHTML('beforeend', '<div class="brand"><img src="hopa-logo.png" alt="Hopa!"></div>');
+  s.querySelectorAll('.st').forEach((el, k) => el.style.setProperty('--d', k));
+});
+let cur = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), TOTAL - 1);
+const isStack = () => matchMedia('(max-width:860px), (max-aspect-ratio:1/1)').matches;
+function go(i){
+  cur = Math.min(Math.max(i, 0), TOTAL - 1);
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  $('#bar i').style.width = ((cur + 1) / TOTAL * 100) + '%';
+  try { history.replaceState(null, '', location.search + '#' + (cur + 1)); } catch(e) {}
+}
+function fit(){ $('#deck').style.transform = isStack() ? 'none' : 'scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; }
+addEventListener('resize', fit); fit();
+const next = () => go(cur + 1), prev = () => go(cur - 1);
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'PageDown' || k === ' ') { e.preventDefault(); next(); }
+  else if (k === 'ArrowRight' || k === 'PageUp') { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(TOTAL - 1);
+  else if (k === 'f' || k === 'F' || k === 'כ') toggleFull();
+});
+$('#stage').addEventListener('click', e => {
+  if (isStack() || e.target.closest('a,button')) return;
+  (e.clientX < innerWidth / 2 ? next : prev)();
+});
+$('#bNext').onclick = next; $('#bPrev').onclick = prev; $('#bFull').onclick = toggleFull;
+function toggleFull(){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch(e) {} }
+go(cur);
+</script>
+</body>
+</html>
