@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>קליטת בתי ספר · תוכנית הבוגרים · הופה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* הופה · ורוד #E8348A · צהוב #FFF200 · Rubik · RTL */
+:root{
+  --pink:#E8348A; --pink-deep:#C2185B; --pink-soft:#FCE7F2;
+  --yellow:#FFF200; --yellow-soft:#FFFBD1;
+  --ink:#1F1A24; --muted:#6B6475; --line:#ECE6EF; --bg:#FAF8FB; --card:#fff;
+  --ok:#1E8E5A; --ok-soft:#E3F5EC; --warn:#B45309; --warn-soft:#FEF3E2;
+  --s1:#7C5CBF; --s2:#2E7FC1; --s3:#E8348A; --s4:#1E8E5A;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--pink-deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+header.top img{height:46px}
+h1{font-size:26px;margin:0;font-weight:800}
+.sub{color:var(--muted);margin:2px 0 0;font-size:15px}
+.proto{background:var(--yellow-soft);border:1px solid #F1E58A;border-radius:12px;padding:10px 14px;font-size:14px;margin:14px 0 22px}
+h2{font-size:19px;margin:28px 0 12px;font-weight:700}
+
+/* ── תרשים הזרימה ── */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 14px 12px;position:relative;cursor:pointer;transition:border-color .15s, box-shadow .15s;display:flex;flex-direction:column}
+.stage:hover{box-shadow:0 4px 18px rgba(40,20,60,.08)}
+.stage.on{border-color:var(--c)}
+.stage:not(:first-child)::before{content:"";position:absolute;top:34px;right:-24px;width:20px;height:2px;background:#CFC6D6}
+.stage:not(:first-child)::after{content:"";position:absolute;top:29px;right:-28px;border:6px solid transparent;border-left:8px solid #CFC6D6;border-right:0;transform:scaleX(-1)}
+.st-head{display:flex;align-items:center;gap:10px}
+.st-num{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.st-name{font-weight:800;font-size:18px}
+.st-count{margin-inline-start:auto;background:var(--pink-soft);color:var(--pink-deep);border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.st-goal{color:var(--muted);font-size:13.5px;margin:8px 0 8px}
+.st-items{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line)}
+.st-items li{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.st-items li:last-child{border-bottom:0}
+.st-items .dot{width:7px;height:7px;border-radius:50%;background:var(--c);margin-top:8px;flex:none}
+.st-items .send{font-size:12px;color:var(--c);font-weight:600;white-space:nowrap}
+.st-items .due{font-size:12px;color:var(--muted);white-space:nowrap}
+.st-exit{margin-top:auto;padding-top:10px;font-size:13px;color:var(--muted)}
+.paused-chip{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#F1EEF3;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;border:2px solid transparent}
+.paused-chip.on{border-color:#8E8597}
+
+/* ── רשימת בתי ספר ── */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;min-width:0;flex:1 1 220px;background:#fff}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--pink);color:#fff;display:inline-flex;gap:6px;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.filter-note{font-size:14px;color:var(--muted)}
+.filter-note button{font:inherit;background:none;border:0;color:var(--pink-deep);cursor:pointer;text-decoration:underline;padding:0}
+.schools{display:grid;gap:10px}
+.srow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(160px,1.3fr) 110px 1.6fr 1.6fr 24px;gap:14px;align-items:center;cursor:pointer}
+.srow{grid-template-columns:minmax(150px,1.2fr) 100px 1.4fr 1.5fr auto}
+.srow:hover{border-color:#D9CDE0}
+.srow.paused{opacity:.6}
+.sname{font-weight:700}
+.snet{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#fff;background:var(--c);white-space:nowrap}
+.badge.gray{background:#8E8597}
+.prog{display:flex;gap:4px}
+.prog span{flex:1;height:8px;border-radius:4px;background:#EEE9F1;position:relative;overflow:hidden}
+.prog span i{position:absolute;inset:0 0 0 auto;background:var(--c);border-radius:4px}
+.prog-lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+.next{font-size:14px}
+.next b{font-weight:600}
+.next .lbl{font-size:12px;color:var(--muted);display:block}
+.chev{color:#B9AFC2}
+
+/* ── כרטיס בית ספר ── */
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,96vw);max-height:92vh;box-shadow:0 20px 60px rgba(30,10,40,.25)}
+dialog::backdrop{background:rgba(31,26,36,.45)}
+.dlg-head{position:sticky;top:0;background:#fff;z-index:2;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.dlg-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dlg-title h3{margin:0;font-size:21px}
+.x{margin-inline-start:auto;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
+.dlg-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.dlg-tools label{font-size:14px;color:var(--muted)}
+.dlg-tools select{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+.dlg-body{padding:6px 18px 20px}
+details.sec{border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+details.sec summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:700}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec[open] summary{background:#FBF9FC;border-bottom:1px solid var(--line)}
+.sec .cnt{margin-inline-start:auto;font-size:13px;color:var(--muted);font-weight:500}
+.sec .cur{font-size:12px;background:var(--yellow);color:var(--ink);border-radius:999px;padding:1px 8px;font-weight:700}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:11px 14px;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);margin-top:2px;cursor:pointer}
+.it-t{font-weight:600}
+.item.done .it-t{color:var(--muted);text-decoration:line-through;text-decoration-color:#C9C1CF}
+.it-d{font-size:13.5px;color:var(--muted)}
+.it-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.chip{font-size:12.5px;border-radius:999px;padding:2px 9px;background:#F3F0F5;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+a.chip{background:var(--pink-soft);color:var(--pink-deep);font-weight:600}
+.chip.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.chip.late{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.chip.auto{background:#E8F1FA;color:#1F5F95}
+.it-meta select,.it-meta input[type=date]{font:inherit;font-size:12.5px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.it-note{display:block;width:100%;margin-top:8px;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;resize:none;overflow:hidden;background:#FDFCFE;min-height:34px}
+.it-note:focus{outline:none;border-color:var(--pink);background:#fff}
+.open-btn{font:inherit;font-size:14px;font-weight:600;color:var(--pink-deep);background:var(--pink-soft);border-radius:999px;padding:6px 12px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.note{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:64px;resize:vertical}
+.foot{margin-top:40px;text-align:center;font-size:13px;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr;gap:26px}
+  .stage:not(:first-child)::before{top:-20px;right:50%;width:2px;height:16px}
+  .stage:not(:first-child)::after{top:-8px;right:calc(50% - 5px);border:6px solid transparent;border-top:8px solid #CFC6D6;border-bottom:0;transform:none}
+  .srow{grid-template-columns:1fr auto;gap:8px 12px}
+  .srow .c-prog,.srow .c-next,.srow .open-btn{grid-column:1 / -1}
+  .srow .open-btn{justify-content:center;padding:9px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>קליטת בתי ספר · תוכנית הבוגרים</h1>
+      <p class="sub">מהפנייה הראשונה ועד ליווי שוטף: מה עושים ומה שולחים בכל שלב, ומה כבר נעשה בכל בית ספר.</p>
+    </div>
+    <a href="https://hopa.org.il" target="_blank" rel="noopener" aria-label="hopa.org.il"><img src="hopa-logo.png" alt="הופה"></a>
+  </header>
+
+  <div class="proto"><b>דף לדוגמה, לאישור התוכן לפני הבנייה ב-HOPA Secure.</b> בתי הספר והסימונים שלהם הם דוגמה בלבד (לפי טופס ההיכרות של אמית), ולא מצב חי. הסימונים נשמרים רק בדפדפן הזה. ב-Secure הם יישמרו בשרת, וסעיפים שכבר רשומים שם (רכז/ת, רשימה, תוכנית עבודה, שאלון מיפוי) יסומנו לבד.</div>
+
+  <h2>תרשים הזרימה</h2>
+  <div class="flow" id="flow"></div>
+  <div id="pausedWrap"></div>
+
+  <h2>בתי הספר</h2>
+  <div class="bar">
+    <input id="newName" placeholder="שם בית ספר חדש" aria-label="שם בית ספר חדש">
+    <button class="btn" id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>הוספת בית ספר</button>
+  </div>
+  <p class="filter-note" id="filterNote"></p>
+  <div class="schools" id="schools"></div>
+
+  <p class="foot">הופה · <a href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a></p>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script>
+const NIHUL='https://meytalp-dev.github.io/hopa-nihul/';
+const TEAM=['מיטל','לירון','מיטב','אסמאא'];
+
+/* ── השלבים והצ'ק ליסט ── */
+const STAGES=[
+ {id:'interest',name:'התעניינות',c:'var(--s1)',goal:'להכיר את בית הספר ולהחליט יחד אם מצטרפים.',exit:'יוצאים כשהמנהל/ת אמר/ה "מצטרפים".',items:[
+  {id:'i1',t:'פנייה ראשונה למנהל/ת',d:'שיחה או מייל: מי אנחנו ומה התוכנית נותנת לבית הספר.',send:'מסלול תלמידים ובוגרים (PDF)',url:'https://drive.google.com/file/d/1_pPT9pA7-CGwA4RnOoug7RiUFoiLtv9H/view'},
+  {id:'i2',t:'שליחת טופס היכרות למנהל/ת',d:'פרטי בית הספר, מספר בוגרים, מי מלווה היום.',send:'טופס היכרות',url:NIHUL+'intake.html'},
+  {id:'i3',t:'טופס ההיכרות מולא',d:'',auto:'ב-Secure: לפי הטופס'},
+  {id:'i4',t:'קביעת פגישת היכרות (זום, 45 דקות)',d:'שלושה מועדים לבחירה; לירון בעותק.'},
+  {id:'i5',t:'פגישת היכרות התקיימה',d:'מצגת ההיכרות (כרגע בגרסה של אמית).',send:'מצגת היכרות',url:NIHUL+'hekerut-amit.html'},
+  {id:'i6',t:'החלטה: מצטרפים',d:'אם "לא עכשיו", מסמנים את בית הספר כ"לא עכשיו" בכרטיס.'}
+ ]},
+ {id:'prep',name:'הכנה',c:'var(--s2)',goal:'לפתוח את בית הספר במערכת ולקבל את הבוגרים.',exit:'יוצאים כשיש רכז/ת עם גישה ורשימת בוגרים במערכת.',items:[
+  {id:'p1',t:'מינוי רכז/ת בוגרים',d:'שם, טלפון ומייל, נרשם ב"ניהול בתי ספר".',auto:'ב-Secure: יש רכז/ת'},
+  {id:'p2',t:'פתיחת בית הספר ב-HOPA Secure',d:'שם בית הספר בדיוק כפי שייכתב בכל מקום.'},
+  {id:'p3',t:'שליחת גישות למנהל/ת ולרכז/ת',d:'משתמש וסיסמה ל-Secure, ואיתם סרטון המערכת.',links:[{l:'דף שליחת גישות',u:NIHUL+'hopa-secure-send.html'},{l:'סרטון המערכת',u:'https://drive.google.com/file/d/1ROeCQ42P2vMlJO0FyC2YbgCYXyb5itFA/view'}]},
+  {id:'p4',t:'קבלת רשימת בוגרים מבית הספר',d:'שם, טלפון, ת"ז, שנת סיום ומגמה.'},
+  {id:'p5',t:'ייבוא הרשימה ל-Secure',d:'תצוגה מקדימה, אישור, ואז ייבוא.',auto:'ב-Secure: יש בוגרים'},
+  {id:'p6',t:'שליחת מסמך ליבת הפעילות לרכז/ת',d:'מה רכז/ת הבוגרים עושה בפועל.',send:'מסמך ליבה',url:NIHUL+'liba.html'},
+  {id:'p7',t:'צירוף לקבוצת הוואטסאפ של הרכזים ולרשימת התפוצה',d:''},
+  {id:'p8',t:'פורטל בית ספרי בהופה דש',d:'קישור אישי לפורטל של בית הספר.'}
+ ]},
+ {id:'join',name:'הצטרפות',c:'var(--s3)',goal:'לבנות יחד את תוכנית השנה ולהתחיל לעבוד עם הבוגרים.',exit:'יוצאים כשיש תוכנית עבודה ושאלון המיפוי יצא לבוגרים.',items:[
+  {id:'j1',t:'שליחת דף "ברוכים הבאים"',d:'מה עושים בכל שכבה, לוח השנה והמדדים.',send:'ברוכים הבאים',url:'https://hopa-welcome-bogrim.vercel.app/'},
+  {id:'j2',t:'פגישת עבודה: מנהל/ת + רכז/ת',d:'בונים יחד את תוכנית השנה לפי חודשים, עם אחראי/ת לכל פעולה.',send:'בונים תוכנית',url:NIHUL+'bonim-tochnit.html'},
+  {id:'j3',t:'תוכנית עבודה בית ספרית הוגשה',d:'',send:'טופס תוכנית עבודה',url:NIHUL+'taktziv.html',auto:'ב-Secure: יש תוכנית'},
+  {id:'j4',t:'פתיחת קבוצת וואטסאפ לבוגרים',d:'בית הספר פותח; ערוץ הקשר השוטף עם הבוגרים.'},
+  {id:'j5',t:'שליחת שאלון המיפוי לבוגרים',d:'כולל הסכמה וחתימה.',auto:'ב-Secure: שאלון מיפוי נשלח'},
+  {id:'j6',t:'הודעת "מזל טוב, המערכת מוכנה"',d:'',send:'מזל טוב',url:NIHUL+'mazaltov.html'}
+ ]},
+ {id:'ongoing',name:'בליווי',c:'var(--s4)',goal:'ליווי שוטף לפי לוח הגאנט תשפ"ז.',exit:'',items:[
+  {id:'o1',t:'שליחת לוח הגאנט ומועדי מפגשי הרכזים',d:'כל המפגשים עם "הוספה ליומן", בלשונית "גאנט שנתי" בפורטל בית הספר.'},
+  {id:'o2',t:'תזכורת וקישור למפגש רכזים: לקראת חודש החשיפה',d:'זום, רביעי 8:30 עד 10:00.',due:'2027-01-27'},
+  {id:'o3',t:'חודש חשיפה: י"ב והורים',d:'מפגש בשכבת י"ב וחשיפה בערב הורים.',send:'מצגת אחרי י"ב',url:NIHUL+'yb.html',due:'2027-02-28'},
+  {id:'o4',t:'פגישה אישית: מנהל/ת + רכז/ת',d:'מעקב אחרי תוכנית העבודה ונתוני הקשר עם הבוגרים.',due:'2027-02-28'},
+  {id:'o5',t:'תזכורת וקישור למפגש רכזים',d:'זום בשעה 13:30: היערכות לסיום שנה.',due:'2027-04-14'},
+  {id:'o6',t:'פגישת סיום שנה',d:'תמונת מצב, הישגים, לקחים והיערכות לשנה הבאה.',due:'2027-06-30'}
+ ]}
+];
+const STAGE_IDX=Object.fromEntries(STAGES.map((s,i)=>[s.id,i]));
+const LINKS=it=>it.links||(it.url?[{l:it.send,u:it.url}]:[]);
+
+/* ── נתוני דוגמה: בתי ספר חדשים של אמית (מילאו טופס היכרות עד 12.12) ── */
+const SEED=[
+ 'אמית אשקלון','אמית באר שבע','אמית רמלה','אמית האופק','אמית צפת','אמית ירושלים','בית הילד'
+].map(n=>({name:n,net:'רשת אמית',stage:'interest',paused:false,note:'',done:{i1:{on:'',by:''},i2:{on:'',by:''},i3:{on:'',by:''}}}));
+
+const KEY='hopa-kelita-bogrim-v1';
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return JSON.parse(JSON.stringify(SEED));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+let DB=load();
+let FILTER=null; // stage id | 'paused' | null
+let OPEN=-1;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${+dd}.${+m}.${y.slice(2)}`;};
+const ICON={
+ link:'<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
+ auto:'<svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>'
+};
+
+function stageStats(s,st){const items=STAGES[STAGE_IDX[st]].items;const n=items.filter(it=>s.done[it.id]).length;return{n,total:items.length};}
+function nextItem(s){
+  if(s.paused)return null;
+  for(let i=STAGE_IDX[s.stage];i<STAGES.length;i++){const it=STAGES[i].items.find(it=>!s.done[it.id]);if(it)return{it,st:STAGES[i]};}
+  return null;
+}
+
+function renderFlow(){
+  const counts={};STAGES.forEach(s=>counts[s.id]=0);let paused=0;
+  DB.forEach(s=>s.paused?paused++:counts[s.stage]++);
+  document.getElementById('flow').innerHTML=STAGES.map((st,i)=>`
+    <div class="stage ${FILTER===st.id?'on':''}" style="--c:${st.c}" data-f="${st.id}" role="button" tabindex="0" aria-label="סינון לפי שלב ${esc(st.name)}">
+      <div class="st-head"><span class="st-num">${i+1}</span><span class="st-name">${esc(st.name)}</span><span class="st-count">${counts[st.id]} בתי ספר</span></div>
+      <p class="st-goal">${esc(st.goal)}</p>
+      <ul class="st-items">${st.items.map(it=>`<li><span class="dot"></span><span>${esc(it.t)}${LINKS(it).map(x=>` <span class="send">· ${esc(x.l)}</span>`).join('')}${it.due?` <span class="due">· עד ${fmt(it.due)}</span>`:''}</span></li>`).join('')}</ul>
+      ${st.exit?`<div class="st-exit">${esc(st.exit)}</div>`:''}
+    </div>`).join('');
+  document.getElementById('pausedWrap').innerHTML=`<span class="paused-chip ${FILTER==='paused'?'on':''}" data-f="paused" role="button" tabindex="0">לא עכשיו · ${paused}</span>`;
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    const go=()=>{FILTER=FILTER===el.dataset.f?null:el.dataset.f;render();document.getElementById('schools').scrollIntoView({behavior:'smooth',block:'start'});};
+    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
+  });
+}
+
+function renderList(){
+  const note=document.getElementById('filterNote');
+  if(FILTER){const nm=FILTER==='paused'?'לא עכשיו':STAGES[STAGE_IDX[FILTER]].name;note.innerHTML=`מוצגים בתי הספר בשלב <b>${esc(nm)}</b> · <button id="clr">הצגת הכל</button>`;document.getElementById('clr').onclick=()=>{FILTER=null;render();};}
+  else note.textContent='';
+  const rows=DB.map((s,i)=>({s,i})).filter(({s})=>!FILTER||(FILTER==='paused'?s.paused:(!s.paused&&s.stage===FILTER)));
+  const el=document.getElementById('schools');
+  if(!rows.length){el.innerHTML='<div class="empty">אין בתי ספר בשלב הזה.</div>';return;}
+  el.innerHTML=rows.map(({s,i})=>{
+    const st=STAGES[STAGE_IDX[s.stage]];
+    const nx=nextItem(s);
+    const segs=STAGES.map((x,k)=>{const{n,total}=stageStats(s,x.id);const pct=Math.round(n/total*100);return `<span title="${esc(x.name)}: ${n}/${total}" style="--c:${x.c}"><i style="width:${pct}%"></i></span>`;}).join('');
+    const {n,total}=stageStats(s,s.stage);
+    return `<div class="srow ${s.paused?'paused':''}" data-i="${i}" role="button" tabindex="0">
+      <div><div class="sname">${esc(s.name)}</div>${s.net?`<div class="snet">${esc(s.net)}</div>`:''}</div>
+      <div>${s.paused?'<span class="badge gray">לא עכשיו</span>':`<span class="badge" style="--c:${st.c}">${esc(st.name)}</span>`}</div>
+      <div class="c-prog"><div class="prog">${segs}</div><div class="prog-lbl">${esc(st.name)}: ${n} מתוך ${total}</div></div>
+      <div class="c-next next">${nx?`<span class="lbl">הצעד הבא</span><b>${esc(nx.it.t)}</b>`:(s.paused?'':'<span class="lbl">הכל בוצע</span>')}</div>
+      <span class="open-btn">${ICON.check}סימון משימות</span>
+    </div>`;}).join('');
+  el.querySelectorAll('.srow').forEach(r=>{const go=()=>openSchool(+r.dataset.i);r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'){go();}};});
+}
+
+function openSchool(i){
+  OPEN=i;const s=DB[i];const d=document.getElementById('dlg');
+  const cur=STAGE_IDX[s.stage];
+  d.innerHTML=`
+   <div class="dlg-head">
+     <div class="dlg-title"><h3>${esc(s.name)}</h3>${s.net?`<span class="snet">${esc(s.net)}</span>`:''}<button class="x" id="xBtn" aria-label="סגירה">×</button></div>
+     <div class="dlg-tools">
+       <label for="stSel">שלב:</label>
+       <select id="stSel">${STAGES.map(st=>`<option value="${st.id}" ${st.id===s.stage?'selected':''}>${esc(st.name)}</option>`).join('')}</select>
+       ${cur<STAGES.length-1?`<button class="btn sm" id="advBtn">מעבר ל${esc(STAGES[cur+1].name)}</button>`:''}
+       <button class="btn ghost sm" id="pauseBtn">${s.paused?'חזרה לפעילות':'לא עכשיו'}</button>
+     </div>
+   </div>
+   <div class="dlg-body">
+     ${STAGES.map((st,k)=>{const{n,total}=stageStats(s,st.id);return `
+     <details class="sec" ${k===cur?'open':''} style="--c:${st.c}">
+       <summary><span class="st-num" style="width:26px;height:26px;font-size:13px">${k+1}</span>${esc(st.name)}${k===cur?' <span class="cur">השלב הנוכחי</span>':''}<span class="cnt">${n}/${total}</span></summary>
+       ${st.items.map(it=>{const dn=s.done[it.id];const late=!dn&&it.due&&it.due<today();return `
+       <div class="item ${dn?'done':''}">
+         <input type="checkbox" data-it="${it.id}" ${dn?'checked':''} aria-label="${esc(it.t)}">
+         <div>
+           <div class="it-t">${esc(it.t)}</div>
+           ${it.d?`<div class="it-d">${esc(it.d)}</div>`:''}
+           <div class="it-meta">
+             ${LINKS(it).map(x=>`<a class="chip" href="${x.u}" target="_blank" rel="noopener">${ICON.link}${esc(x.l)}</a>`).join('')}
+             ${it.due?`<span class="chip ${late?'late':''}">עד ${fmt(it.due)}</span>`:''}
+             ${it.auto?`<span class="chip auto" title="ב-Secure הסעיף יסומן אוטומטית">${ICON.auto}${esc(it.auto)}</span>`:''}
+             ${dn?`<span class="chip ok">בוצע</span>
+               <input type="date" data-on="${it.id}" value="${esc(dn.on)}" aria-label="תאריך ביצוע">
+               <select data-by="${it.id}" aria-label="מי ביצע"><option value="">מי?</option>${TEAM.map(t=>`<option ${dn.by===t?'selected':''}>${t}</option>`).join('')}</select>`:''}
+           </div>
+           <textarea class="it-note" rows="1" data-note="${it.id}" placeholder="הערה" aria-label="הערה: ${esc(it.t)}">${esc((s.notes||{})[it.id]||'')}</textarea>
+         </div>
+       </div>`;}).join('')}
+     </details>`;}).join('')}
+     <h4 style="margin:18px 0 6px">הערות</h4>
+     <textarea class="note" id="noteTa" placeholder="מה חשוב לדעת על בית הספר הזה">${esc(s.note)}</textarea>
+     <p style="margin-top:14px"><button class="btn ghost sm" id="delBtn">מחיקת בית הספר מהרשימה</button></p>
+   </div>`;
+  d.querySelector('#xBtn').onclick=()=>d.close();
+  d.querySelector('#stSel').onchange=e=>{s.stage=e.target.value;save();render();openSchool(i);};
+  const adv=d.querySelector('#advBtn');if(adv)adv.onclick=()=>{s.stage=STAGES[cur+1].id;s.paused=false;save();render();openSchool(i);};
+  d.querySelector('#pauseBtn').onclick=()=>{s.paused=!s.paused;save();render();openSchool(i);};
+  d.querySelector('#noteTa').oninput=e=>{s.note=e.target.value;save();};
+  d.querySelector('#delBtn').onclick=()=>{if(confirm('למחוק את '+s.name+' מהרשימה?')){DB.splice(i,1);save();d.close();render();}};
+  d.querySelectorAll('[data-it]').forEach(cb=>cb.onchange=()=>{
+    const id=cb.dataset.it;
+    if(cb.checked)s.done[id]={on:today(),by:''};else delete s.done[id];
+    save();render();
+    const openSecs=[...d.querySelectorAll('details.sec')].map(x=>x.open);
+    const top=d.scrollTop;
+    openSchool(i);
+    d.querySelectorAll('details.sec').forEach((x,k)=>x.open=openSecs[k]);
+    d.scrollTop=top;
+  });
+  d.querySelectorAll('[data-on]').forEach(x=>x.onchange=()=>{s.done[x.dataset.on].on=x.value;save();});
+  d.querySelectorAll('[data-by]').forEach(x=>x.onchange=()=>{s.done[x.dataset.by].by=x.value;save();});
+  d.querySelectorAll('[data-note]').forEach(x=>{
+    const fit=()=>{x.style.height='auto';x.style.height=x.scrollHeight+2+'px';};fit();
+    x.oninput=()=>{s.notes=s.notes||{};const v=x.value;if(v.trim())s.notes[x.dataset.note]=v;else delete s.notes[x.dataset.note];save();fit();};
+    x.onchange=()=>renderList();
+  });
+  if(!d.open)d.showModal();
+}
+
+document.getElementById('addBtn').onclick=()=>{
+  const inp=document.getElementById('newName');const n=inp.value.trim();if(!n)return inp.focus();
+  DB.unshift({name:n,net:'',stage:'interest',paused:false,note:'',done:{}});inp.value='';save();FILTER=null;render();
+};
+document.getElementById('newName').onkeydown=e=>{if(e.key==='Enter')document.getElementById('addBtn').click();};
+
+function render(){renderFlow();renderList();}
+render();
+</script>
+</body>
+</html>
