@@ -105,6 +105,11 @@ a.chip{background:var(--pink-soft);color:var(--pink-deep);font-weight:600}
 .chip.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
 .chip.late{background:var(--warn-soft);color:var(--warn);font-weight:600}
 .chip.auto{background:#E8F1FA;color:#1F5F95}
+.chip.data{background:var(--yellow-soft);color:#6B5A00;font-weight:600}
+.infos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.info{font-size:12.5px;background:#F3F0F5;border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:4px}
+.info.soon{background:var(--yellow);font-weight:600}
+.info.miss{background:var(--warn-soft);color:var(--warn)}
 .it-meta select,.it-meta input[type=date]{font:inherit;font-size:12.5px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .it-note{display:block;width:100%;margin-top:8px;font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;resize:none;overflow:hidden;background:#FDFCFE;min-height:34px}
 .it-note:focus{outline:none;border-color:var(--pink);background:#fff}
@@ -134,7 +139,7 @@ svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke
     <a href="https://hopa.org.il" target="_blank" rel="noopener" aria-label="hopa.org.il"><img src="hopa-logo.png" alt="הופה"></a>
   </header>
 
-  <div class="proto"><b>דף לדוגמה, לאישור התוכן לפני הבנייה ב-HOPA Secure.</b> בתי הספר והסימונים שלהם הם דוגמה בלבד (לפי טופס ההיכרות של אמית), ולא מצב חי. הסימונים נשמרים רק בדפדפן הזה. ב-Secure הם יישמרו בשרת, וסעיפים שכבר רשומים שם (רכז/ת, רשימה, תוכנית עבודה, שאלון מיפוי) יסומנו לבד.</div>
+  <div class="proto"><b>דף לדוגמה, לאישור התוכן לפני הבנייה ב-HOPA Secure.</b> בתי הספר של אמית נטענו מטופס ההיכרות ומהיומן, נכון ל-19.12. בגרסה הזו הם לא מתעדכנים לבד. הסימונים נשמרים רק בדפדפן הזה. ב-Secure הם יישמרו בשרת, וסעיפים שכבר רשומים שם (רכז/ת, רשימה, תוכנית עבודה, שאלון מיפוי) יסומנו לבד.</div>
 
   <h2>תרשים הזרימה</h2>
   <div class="flow" id="flow"></div>
@@ -180,7 +185,8 @@ const STAGES=[
  {id:'join',name:'הצטרפות',c:'var(--s3)',goal:'לבנות יחד את תוכנית השנה ולהתחיל לעבוד עם הבוגרים.',exit:'יוצאים כשיש תוכנית עבודה ושאלון המיפוי יצא לבוגרים.',items:[
   {id:'j1',t:'שליחת דף "ברוכים הבאים"',d:'מה עושים בכל שכבה, לוח השנה והמדדים.',send:'ברוכים הבאים',url:'https://hopa-welcome-bogrim.vercel.app/'},
   {id:'j2',t:'פגישת עבודה: מנהל/ת + רכז/ת',d:'בונים יחד את תוכנית השנה לפי חודשים, עם אחראי/ת לכל פעולה.',send:'בונים תוכנית',url:NIHUL+'bonim-tochnit.html'},
-  {id:'j3',t:'תוכנית עבודה בית ספרית הוגשה',d:'',send:'טופס תוכנית עבודה',url:NIHUL+'taktziv.html',auto:'ב-Secure: יש תוכנית'},
+  {id:'j7',t:'תוכנית עבודה שנתית (כללית) הוגשה',d:'מטרה, רכיבים ופעולות לכל רכיב, עם בנק הרעיונות של הרכזים.',send:'תוכנית שנתית',url:NIHUL+'tochnit-shnatit.html',auto:'ב-Secure: יש תוכנית כללית'},
+  {id:'j3',t:'תוכנית תקציבית הוגשה',d:'על מה הולך התקציב: מה עושים, כמה עולה, לכמה בוגרים.',send:'תוכנית תקציבית',url:NIHUL+'taktziv.html',auto:'ב-Secure: יש תוכנית תקציבית'},
   {id:'j4',t:'פתיחת קבוצת וואטסאפ לבוגרים',d:'בית הספר פותח; ערוץ הקשר השוטף עם הבוגרים.'},
   {id:'j5',t:'שליחת שאלון המיפוי לבוגרים',d:'כולל הסכמה וחתימה.',auto:'ב-Secure: שאלון מיפוי נשלח'},
   {id:'j6',t:'הודעת "מזל טוב, המערכת מוכנה"',d:'',send:'מזל טוב',url:NIHUL+'mazaltov.html'}
@@ -197,12 +203,28 @@ const STAGES=[
 const STAGE_IDX=Object.fromEntries(STAGES.map((s,i)=>[s.id,i]));
 const LINKS=it=>it.links||(it.url?[{l:it.send,u:it.url}]:[]);
 
-/* ── נתוני דוגמה: בתי ספר חדשים של אמית (מילאו טופס היכרות עד 12.12) ── */
-const SEED=[
- 'אמית אשקלון','אמית באר שבע','אמית רמלה','אמית האופק','אמית צפת','אמית ירושלים','בית הילד'
-].map(n=>({name:n,net:'רשת אמית',stage:'interest',paused:false,note:'',done:{i1:{on:'',by:''},i2:{on:'',by:''},i3:{on:'',by:''}}}));
+/* ── בתי הספר של אמית: מטופס ההיכרות (גיליון נתונים) ומהיומן, נכון ל-19.12.26 ──
+   contact = מי שמילא/ה את הטופס · coord = רכז/ת מהטופס (hasMail = יש מייל בטופס; המייל עצמו לא מוצג בדף ציבורי)
+   meet = פגישת היכרות מהיומן (held = כבר התקיימה) */
+const D=(on)=>({on,by:''});
+const RAW=[
+ {name:'אמית טכנולוגי דתי אשקלון',intake:'2026-11-29',contact:'רחלי מלכה, סגנית',coord:{name:'שקד אלמליח',hasMail:true}},
+ {name:'מרכז נוער אמית דתי באר שבע',intake:'2026-11-30',contact:'הראל רז, מנהל',coord:{name:'אלישבע שאול',hasMail:false}},
+ {name:'אמית טכנולוגי רמלה',intake:'2026-12-01',contact:'אריאל כהן, חבר הנהלה',coord:{name:'אריאל כהן',hasMail:true},meet:{date:'2026-12-23',time:'11:30'}},
+ {name:'אמית האופק',intake:'2026-12-02',contact:'עינת רובין, מנהלת',coord:{name:'ספיר שמילוביץ',hasMail:true},meet:{date:'2026-12-14',time:'10:30',held:true}},
+ {name:'אמית טכנולוגי צפת',intake:'2026-12-02',contact:'נדביה נאה, מנהל',coord:{name:'הדס סבן',hasMail:false}},
+ {name:'אמית טכנולוגי ירושלים',intake:'2026-12-07',contact:'נעה שיין, מנהלת'},
+ {name:'אמית בית הילד',intake:'2026-12-07',contact:'דינה שאקי, מנהלת'},
+ {name:'כפר הנוער אמית עליה פתח תקווה',intake:'2026-12-18',contact:'איילת מנדלסון, מנהלת',meet:{date:'2026-12-21',time:'14:30'}}
+];
+const SEED=RAW.map(r=>{
+  const done={i1:D(''),i2:D(''),i3:D(r.intake)};
+  if(r.meet){done.i6=D('');done.i4=D('');if(r.meet.held)done.i5=D(r.meet.date);}
+  if(r.coord)done.p1=D(r.intake);
+  return {name:r.name,net:'רשת אמית',stage:r.meet?'prep':'interest',paused:false,note:'',contact:r.contact,coord:r.coord||null,meet:r.meet||null,done};
+});
 
-const KEY='hopa-kelita-bogrim-v1';
+const KEY='hopa-kelita-bogrim-v2';
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return JSON.parse(JSON.stringify(SEED));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
 let DB=load();
@@ -214,6 +236,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${+dd}.${+m}.${y.slice(2)}`;};
 const ICON={
  link:'<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
  check:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
  auto:'<svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>'
 };
@@ -242,6 +265,20 @@ function renderFlow(){
   });
 }
 
+function meetTxt(m){return m?`${fmt(m.date)} · ${m.time}`:'';}
+function infoLine(s){
+  const bits=[];
+  if(s.meet)bits.push(`<span class="info ${s.meet.held?'':'soon'}">${ICON.cal}${s.meet.held?'נפגשנו':'פגישת היכרות'} ${meetTxt(s.meet)}</span>`);
+  bits.push(s.coord?`<span class="info">רכז/ת: ${esc(s.coord.name)}</span>`:`<span class="info miss">אין עדיין רכז/ת</span>`);
+  return `<div class="infos">${bits.join('')}</div>`;
+}
+function autoNote(s,id){
+  if(id==='i4'&&s.meet)return `${ICON.cal}מהיומן: ${meetTxt(s.meet)}`;
+  if(id==='i5'&&s.meet&&s.meet.held)return `${ICON.cal}מהיומן: התקיימה ${meetTxt(s.meet)}`;
+  if(id==='p1'&&s.coord)return `מטופס ההיכרות: ${esc(s.coord.name)} · ${s.coord.hasMail?'יש מייל בטופס':'אין מייל בטופס'}`;
+  if(id==='i3'&&s.contact)return `מילא/ה: ${esc(s.contact)}`;
+  return '';
+}
 function renderList(){
   const note=document.getElementById('filterNote');
   if(FILTER){const nm=FILTER==='paused'?'לא עכשיו':STAGES[STAGE_IDX[FILTER]].name;note.innerHTML=`מוצגים בתי הספר בשלב <b>${esc(nm)}</b> · <button id="clr">הצגת הכל</button>`;document.getElementById('clr').onclick=()=>{FILTER=null;render();};}
@@ -255,7 +292,7 @@ function renderList(){
     const segs=STAGES.map((x,k)=>{const{n,total}=stageStats(s,x.id);const pct=Math.round(n/total*100);return `<span title="${esc(x.name)}: ${n}/${total}" style="--c:${x.c}"><i style="width:${pct}%"></i></span>`;}).join('');
     const {n,total}=stageStats(s,s.stage);
     return `<div class="srow ${s.paused?'paused':''}" data-i="${i}" role="button" tabindex="0">
-      <div><div class="sname">${esc(s.name)}</div>${s.net?`<div class="snet">${esc(s.net)}</div>`:''}</div>
+      <div><div class="sname">${esc(s.name)}</div>${s.net?`<div class="snet">${esc(s.net)}</div>`:''}${infoLine(s)}</div>
       <div>${s.paused?'<span class="badge gray">לא עכשיו</span>':`<span class="badge" style="--c:${st.c}">${esc(st.name)}</span>`}</div>
       <div class="c-prog"><div class="prog">${segs}</div><div class="prog-lbl">${esc(st.name)}: ${n} מתוך ${total}</div></div>
       <div class="c-next next">${nx?`<span class="lbl">הצעד הבא</span><b>${esc(nx.it.t)}</b>`:(s.paused?'':'<span class="lbl">הכל בוצע</span>')}</div>
@@ -290,6 +327,7 @@ function openSchool(i){
            <div class="it-meta">
              ${LINKS(it).map(x=>`<a class="chip" href="${x.u}" target="_blank" rel="noopener">${ICON.link}${esc(x.l)}</a>`).join('')}
              ${it.due?`<span class="chip ${late?'late':''}">עד ${fmt(it.due)}</span>`:''}
+             ${autoNote(s,it.id)?`<span class="chip data">${autoNote(s,it.id)}</span>`:''}
              ${it.auto?`<span class="chip auto" title="ב-Secure הסעיף יסומן אוטומטית">${ICON.auto}${esc(it.auto)}</span>`:''}
              ${dn?`<span class="chip ok">בוצע</span>
                <input type="date" data-on="${it.id}" value="${esc(dn.on)}" aria-label="תאריך ביצוע">

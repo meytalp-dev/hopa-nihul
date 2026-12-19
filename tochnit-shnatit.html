@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית עבודה שנתית · ליווי בוגרים · הופה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#E8348A;--pink-dark:#c02673;--pink-soft:#fde7f2;--yellow:#FFF200;
+    --ink:#1f1f26;--muted:#7d7d8a;--line:#ebe6ee;--bg:#f6f2f7;--card:#fff;--ok:#22b573;
+    --shadow:0 4px 18px rgba(31,31,38,.07)}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{font-family:'Rubik',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  button,input,textarea,select{font-family:inherit;font-size:inherit}
+  a{color:var(--pink-dark)}
+  .in{max-width:720px;margin:0 auto;padding:0 16px}
+
+  header{background:#fff;color:var(--ink);padding:18px 0 24px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  header:after{content:"";position:absolute;inset-inline-start:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,242,0,.22),transparent 65%)}
+  .hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;display:inline-flex}
+  .logo img{height:38px;display:block}
+  header h1{margin:0;font-size:23px;font-weight:900;letter-spacing:-.3px}
+  header .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+
+  nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(31,31,38,.05)}
+  nav.toc .in{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+  nav.toc .in::-webkit-scrollbar{display:none}
+  nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  nav.toc a.on{background:var(--pink);border-color:var(--pink);color:#fff}
+
+  main{padding:16px 0 120px}
+  section{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-top:14px;scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .sec-head .num{background:var(--pink);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none;margin-top:2px}
+  .sec-head h2{margin:0;font-size:18px;font-weight:900}
+  .sec-head small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:1px}
+
+  p{margin:0 0 10px}
+  .callout{background:var(--pink-soft);border-radius:14px;padding:13px 15px;margin:12px 0;font-size:14.5px}
+  .callout b{color:var(--pink-dark)}
+  .callout.y{background:#fffdf0;border:1.5px solid #f6e98a}
+  .credit{font-size:12.5px;color:var(--muted);margin:6px 0 0;display:flex;gap:6px;align-items:flex-start}
+  .credit b{color:var(--ink)}
+  ul{margin:6px 0 12px;padding-inline-start:22px}li{margin-bottom:5px}
+
+  /* התוכנית שלי */
+  .tsel{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+  .tsel button .x{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.45;margin-top:4px}
+  .tsel button{border:2px solid var(--line);background:#fff;border-radius:13px;padding:11px 12px;cursor:pointer;text-align:right;transition:.15s}
+  .tsel button:hover{border-color:var(--pink)}
+  .tsel button .n{font-size:11px;font-weight:800;color:var(--muted)}
+  .tsel button .t{font-size:14.5px;font-weight:800;line-height:1.2}
+  .tsel button.on{border-color:var(--accent);background:#fff}
+  .tsel button.on .n{color:var(--accent)}
+  .pch{border:2px solid var(--c);border-radius:15px;padding:12px 14px;margin-top:12px}
+  .pch h3{margin:0;font-size:16.5px;font-weight:900;color:var(--c)}
+  .pact{border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
+  .pact .top{display:flex;gap:8px;align-items:center;margin-bottom:5px}
+  .ptag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--pink-soft);color:var(--pink-dark)}
+  .ptag.tidea{background:#fffbd0;color:#7a6a00}
+  .pact .x{margin-inline-start:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12.5px;text-decoration:underline}
+  .pact select.idsel{margin-top:6px;width:100%;border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;background:#fbfafc;color:var(--muted);font-size:13px}
+  .pact select.msel{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px;background:#fff}
+
+  input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+  textarea{min-height:70px;resize:vertical}
+  label.fl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+  .two{display:flex;gap:10px;flex-wrap:wrap}.two>div{flex:1 1 160px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:12px 24px;font-weight:800;font-size:15.5px;cursor:pointer;text-decoration:none}
+  .btn:active{transform:scale(.97)}
+  .btn.pink{background:var(--pink);color:#fff;box-shadow:0 8px 22px rgba(232,52,138,.3)}
+  .btn.yellow{background:var(--yellow);color:#111}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:13.5px;padding:9px 16px;border-radius:11px;font-weight:700}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+  .err{color:#d9534f;font-size:13.5px;font-weight:700;margin-top:8px;min-height:16px}
+  .livehint{font-size:12.5px;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px}
+
+  .taken{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:13px 15px;position:fixed;bottom:12px;inset-inline:0;margin:0 auto;max-width:688px;z-index:25;box-shadow:0 10px 30px rgba(0,0,0,.14);display:flex;align-items:center;gap:14px}
+  .taken .h{font-size:12px;font-weight:800;color:var(--pink-dark)}
+  .taken .n{font-size:26px;font-weight:900;line-height:1.1}
+  .taken .s{font-size:12px;color:var(--muted)}
+  .taken a{margin-inline-start:auto;color:#111;background:var(--yellow);text-decoration:none;border-radius:10px;padding:8px 13px;font-weight:800;font-size:13px;white-space:nowrap}
+  @media (max-width:740px){.taken{inset-inline:10px}}
+  .taken.off{display:none}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 40px}
+  #toast{position:fixed;inset-inline:0;bottom:84px;margin:auto;width:max-content;max-width:88%;background:#fff;color:#111;border:2px solid var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.15);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  #toast.show{opacity:1}
+
+  /* ---- מסמך A4 (נפתח באותו דף, בלי לשמור ולהעביר בין לשוניות) ---- */
+  #docView{display:none;background:#e9e5ec;min-height:100vh}
+  body.docmode #app{display:none}
+  body.docmode #docView{display:block}
+  .dbar{background:#fff;border-bottom:1px solid #d5d0da;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+  .dbar h1{margin:0;font-size:17px;font-weight:800}
+  .dbar small{color:var(--muted);font-size:12.5px}
+  .dbar .sp{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .dbar button{border:none;border-radius:10px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+  .dbar button.y{background:var(--yellow);color:#111}
+  .dbar button.g{background:#fff;color:var(--ink);border:1.5px solid #d5d0da}
+  .dwrap{overflow-x:auto;padding:0 8px}
+  .page{--line:#d5d0da;width:210mm;min-height:297mm;background:#fff;margin:14px auto;padding:15mm 15mm 12mm;box-shadow:0 6px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+  .page .head{display:flex;align-items:flex-start;gap:14px;border-bottom:3px solid var(--pink);padding-bottom:12px;flex:none}
+  .page .head img{height:42px}
+  .page .head h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.5px;line-height:1.12}
+  .page .head .s{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .page .head .who{margin-inline-start:auto;text-align:left;font-size:12px;font-weight:700;line-height:1.7}
+  .page .head .who span{display:inline-block;border-bottom:1.3px solid var(--line);min-width:45mm;height:17px}
+  .page .head .who b{color:var(--pink-dark);font-weight:800}
+  .page h3{font-size:15.5px;font-weight:900;margin:17px 0 5px;display:flex;align-items:center;gap:8px}
+  .page h3 .n{background:var(--pink);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+  .page h3 small{font-weight:500;color:var(--muted);font-size:12px}
+  .page p{margin:0 0 8px;font-size:12.5px;line-height:1.5}
+  .page .hero{border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .page .hero .l{font-size:13.5px;font-weight:600;flex:1;min-width:140px;line-height:1.45}
+  .page .hero .l b{color:var(--pink-dark);display:block;font-size:11px;font-weight:800;margin-bottom:3px}
+  .page .hero .sp{display:flex;gap:9px;flex-wrap:wrap}
+  .page .hero .sp div{background:#f6f2f7;border-radius:9px;padding:6px 11px;font-size:10.5px;text-align:center;min-width:52px}
+  .page .hero .sp b{display:block;font-size:17px;color:var(--pink-dark)}
+  .page table{width:100%;border-collapse:collapse;margin-top:6px}
+  .page th{background:#f6f2f7;font-size:10.5px;font-weight:800;color:var(--pink-dark);padding:6px 8px;text-align:right;border:1.3px solid var(--line)}
+  .page td{border:1.3px solid var(--line);padding:6px 8px;font-size:11.5px;line-height:1.35;vertical-align:top}
+  .page td.e{height:11mm;padding:0}
+  .page td.c{text-align:center;font-weight:700;white-space:nowrap}
+  .page tr.ch td{background:#faf8fb;font-weight:800;font-size:11px;padding:4px 8px}
+  .page .line{border-bottom:1.3px solid var(--line);height:22px}
+  .page .box{border:1.3px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;min-height:18mm;line-height:1.45;white-space:pre-wrap}
+  .page .note{background:#fffdf0;border:1.3px solid #f0e08a;border-radius:9px;padding:8px 11px;font-size:11.5px;line-height:1.45;margin-top:8px}
+  .page .note b{color:#8a7500}
+  .page .sig{margin-top:auto;padding-top:14px;display:flex;gap:20px;flex:none}
+  .page .sig>div{flex:1}
+  .page .sig .l{border-bottom:1.3px solid var(--line);height:20px;margin-bottom:3px}
+  .page .sig .c{font-size:10px;color:var(--muted);font-weight:700}
+  .page .foot{margin-top:10px;border-top:1.3px solid var(--line);padding-top:8px;font-size:9.5px;color:var(--muted);display:flex;flex:none}
+  .page .foot .r{margin-inline-start:auto}
+  @media (max-width:820px){.page{zoom:.72}}
+  @media (max-width:520px){.page{zoom:.46}}
+  @media print{
+    body,#docView{background:#fff}.dbar{display:none}.dwrap{display:contents}
+    .page{box-shadow:none;margin:0;width:auto;min-height:auto;padding:10mm 12mm;zoom:1}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+<header><div class="in">
+  <div class="hrow">
+    <span class="logo"><img src="hopa-logo.png" alt="הופה"></span>
+    <div><h1>תוכנית עבודה שנתית · ליווי בוגרים</h1><div class="sub">ממלאים לפי הסדר: מטרה, רכיבים ופעולות לכל רכיב</div></div>
+  </div>
+</div></header>
+
+<nav class="toc"><div class="in" id="toc"></div></nav>
+
+<main class="in">
+
+  <section id="s1">
+    <div class="sec-head"><div class="num">1</div><div><h2>מי אני</h2><small>שם ובית ספר. הם יופיעו בראש המסמך</small></div></div>
+    <div class="two">
+      <div><label class="fl" for="p_who">שם הרכז/ת</label><input type="text" id="p_who" maxlength="60" placeholder="שם מלא"></div>
+      <div><label class="fl" for="p_school">שם בית הספר</label><input type="text" id="p_school" maxlength="80" placeholder="שם בית הספר"></div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="sec-head"><div class="num">2</div><div><h2>התוכנית שלי</h2><small>מטרה, רכיבים, ולכל רכיב פעולות</small></div></div>
+
+    <label class="fl" for="p_goal">א · המטרה שלי במשפט אחד: איזה שינוי אני רוצה לראות אצל הבוגרים?</label>
+    <textarea id="p_goal" maxlength="400" placeholder="למשל: שכל בוגר יידע שיש לו כתובת בבית הספר גם אחרי הלימודים"></textarea>
+
+    <label class="fl" style="margin-top:16px">ב · הרכיבים שאני עובד/ת עליהם השנה. לוחצים כדי לבחור.</label>
+    <div class="tsel" id="p_chaps"></div>
+
+    <label class="fl" style="margin-top:16px">ג · לכל רכיב שבחרתם: לפחות פעולה אחת. מה, באיזה חודש, עם מי.</label>
+    <div class="callout" style="margin-top:4px"><b>לא יודעים מה לכתוב?</b> בתוך כל פעולה יש רשימה "בחרו מהרעיונות": רעיונות מעשיים שכבר עובדים בבתי ספר אחרים.</div>
+    <p class="credit"><span>💡</span><span>הרעיונות נאספו מרכזות ורכזי בוגרים בבתי הספר של הופה. <b>תודה לכל מי שכתב/ה.</b></span></p>
+    <div id="p_list"></div>
+  </section>
+
+  <section id="s3">
+    <div class="sec-head"><div class="num">3</div><div><h2>שומרים ומפיקים מסמך</h2><small>שלוש שאלות קצרות, ואז שני כפתורים</small></div></div>
+
+    <label class="fl" for="p_partner">מי השותף/ה שלי בבית הספר? בשם.</label>
+    <input type="text" id="p_partner" placeholder="למשל: רונית, היועצת" maxlength="80">
+
+    <label class="fl" for="p_block">מה עלול לעצור אותי, ומה הצעד הקטן שעוקף את זה?</label>
+    <textarea id="p_block" maxlength="400" placeholder="למשל: אין לי רשימת בוגרים. הצעד: לבקש מהמזכירות עד סוף החודש"></textarea>
+
+    <label class="fl" for="p_measure">יעד אחד שלי לסוף השנה, לפי SMART: מה בדיוק · כמה · עד מתי (לא חובה)</label>
+    <input type="text" id="p_measure" placeholder="למשל: עד סוף יוני, ל-80% מבוגרי המחזור האחרון יש טלפון מעודכן" maxlength="140">
+
+    <div class="btnrow" style="margin-top:18px">
+      <button class="btn pink" id="saveBtn" type="button">שמירה ושליחה</button>
+      <button class="btn yellow" id="printBtn" type="button">הפקת המסמך</button>
+    </div>
+    <div class="err" id="err"></div>
+    <div class="livehint" id="p_saved"></div>
+    <ul style="margin-top:12px;font-size:14px">
+      <li><b>שמירה ושליחה</b>: התוכנית נשמרת אצלנו בהופה, כדי שנוכל ללוות אתכם לאורך השנה.</li>
+      <li><b>הפקת המסמך</b>: נפתח דף A4 עם התוכנית שלכם, לשמירה כ-PDF ולמייל למנהל/ת.</li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="taken off" id="takenBar">
+  <div><div class="h">בתוכנית שלי</div><div class="n"><span id="tk">0</span> פעולות</div>
+  <div class="s"><span id="tkm">0</span> עם חודש · <span id="tkw">0</span> עם שותף/ה</div></div>
+  <a href="#s2">לתוכנית</a>
+</div>
+
+<footer class="in">תוכנית הבוגרים · <b>הופה</b> · <a href="https://hopa.org.il" target="_blank" rel="noopener">hopa.org.il</a></footer>
+</div>
+
+<div id="docView">
+  <div class="dbar">
+    <div><h1>תוכנית עבודה שנתית · ליווי בוגרים</h1><small id="docMode"></small></div>
+    <div class="sp"><button class="g" type="button" id="backBtn">חזרה לעריכה</button><button class="g" type="button" id="blankBtn">טופס ריק</button><button class="y" type="button" id="doPrint">הדפסה / שמירה כ-PDF</button></div>
+  </div>
+  <div class="dwrap"><div id="doc"></div></div>
+</div>
+
+<div id="toast"></div>
+
+<script src="elias-data.js"></script>
+<script src="ideas-2110.js"></script>
+<script>
+var EXEC_URL='https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
+/* מפתח נפרד ממפגשי הרכזים (m4-), כדי שהתוכניות של בתי הספר החדשים לא יתערבבו איתם */
+var KEY_PREFIX='shnatit-';
+var PLAN_KEY='hopa-shnatit-plan';
+var MONTHS=['ספטמבר','אוקטובר','נובמבר','דצמבר','ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט'];
+var SRC_TAG={'table':['tidea','מהרעיונות'],'me':['','שלי']};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2100)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsJson(k,d){try{return JSON.parse(lsGet(k))||d}catch(e){return d}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function chap(n){return (typeof chapterByNum==='function'&&chapterByNum(n))||{n:0,t:'פעולות נוספות',c:'#999',key:'x'}}
+var CHAPS=(typeof CHAPTERS!=='undefined'&&CHAPTERS)||[];
+/* הסבר קצר לכל רכיב, לבתי ספר שמצטרפים השנה */
+var CHAP_EXPLAIN={
+  1:'מי בצוות עובד איתי על הבוגרים (מנהל/ת, יועצת, מחנכי י״ב) ומה כל אחד לוקח על עצמו.',
+  2:'הכנה לפני הסיום: מכירים כל תלמיד/ה, בונים יחד תמונת עתיד ומקבלים הסכמה להמשך הליווי.',
+  3:'רשימת בוגרים מסודרת ומעודכנת ב-HOPA Secure: מי הבוגרים, איך משיגים אותם ומה הם עושים היום.',
+  4:'כמה פעמים ובאיזה ערוץ מדברים עם הבוגרים (שיחה, וואטסאפ, קבוצה), ועם מי מתחילים.',
+  5:'מה עושים עם מה ששמענו: מחברים את הבוגר/ת למלגה, ללימודים, לעבודה או לזכות שמגיעה לו/ה.',
+  6:'מפגשים שמחזירים את הבוגרים לבית הספר: יום בוגרים, מפגש מחזור, בוגרים שמספרים לתלמידים.',
+  7:'רושמים כל שיחה ופנייה ב-HOPA Secure, וכך רואים מה השתנה לאורך השנה.',
+  8:'הגיבוי של ההנהלה: זמן לרכז/ת, תקציב ומקום לתוכנית בלוח השנה של בית הספר.'
+};
+
+var devId=lsGet('hopa-shnatit-dev');
+if(!devId){devId=uid();lsSet('hopa-shnatit-dev',devId)}
+
+function jsonp(params,tmo){
+  return new Promise(function(res,rej){
+    var cb='cb'+Math.random().toString(36).slice(2);
+    params=Object.assign({},params,{callback:cb});
+    var s=document.createElement('script');
+    var t=setTimeout(function(){cl();rej(new Error('timeout'))},tmo||25000);
+    function cl(){try{delete window[cb]}catch(e){window[cb]=undefined}s.remove();clearTimeout(t)}
+    window[cb]=function(d){cl();res(d)};
+    s.src=EXEC_URL+'?'+new URLSearchParams(params).toString();
+    s.onerror=function(){cl();rej(new Error('network'))};
+    document.head.appendChild(s);
+  });
+}
+/* טלפון שמחובר לגוגל נחסם לפעמים ב-JSONP — קודם fetch בלי עוגיות, JSONP כגיבוי */
+async function call(params,tmo){
+  try{
+    var r=await fetch(EXEC_URL+'?'+new URLSearchParams(params).toString(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(tmo||20000):undefined});
+    var d=await r.json();if(d&&d.ok)return d;throw new Error((d&&d.error)||'שגיאה');
+  }catch(e){
+    var d2=await jsonp(params,tmo||20000);if(d2&&d2.ok)return d2;throw new Error((d2&&d2.error)||'שגיאה');
+  }
+}
+function delay(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function callRetry(p,tries){var e;for(var i=1;i<=(tries||4);i++){try{return await call(p,20000)}catch(x){e=x}await delay(700+i*600)}throw e}
+
+/* ---- ניווט ---- */
+var SECS=[['s1','1 · מי אני'],['s2','2 · התוכנית'],['s3','3 · שמירה ומסמך']];
+$('toc').innerHTML=SECS.map(function(s){return '<a href="#'+s[0]+'">'+esc(s[1])+'</a>'}).join('');
+var links=[].slice.call($('toc').querySelectorAll('a'));
+function onScrollNav(){
+  var y=scrollY+120,cur=0;
+  SECS.forEach(function(s,i){var el=$(s[0]);if(el&&el.offsetTop<=y)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  /* שורת "בתוכנית שלי" רק בשלב התוכנית, כדי שלא תסתיר שדות וכפתורים בשאר הדף */
+  $('takenBar').classList.toggle('off',cur!==1);
+}
+addEventListener('scroll',onScrollNav,{passive:true});
+
+/* ---- המודל ---- */
+var plan=lsJson(PLAN_KEY,null)||{who:'',school:'',goal:'',chaps:[],acts:[],partner:'',block:'',measure:'',ts:''};
+['chaps','acts'].forEach(function(k){if(!Array.isArray(plan[k]))plan[k]=[]});
+var saveT=null,lastPushed='';
+
+function visibleActs(){return plan.acts.filter(function(a){return (a.what||'').trim()})}
+function monthOf(a){
+  if(a.m!=null&&a.m!==''&&!isNaN(Number(a.m)))return Number(a.m);
+  var w=String(a.when||'');for(var i=0;i<MONTHS.length;i++)if(w.indexOf(MONTHS[i])>-1)return i;
+  return -1;
+}
+
+/* ---- זהות: שם בית הספר גם מהקישור (?school=) ---- */
+(function(){var q=new URLSearchParams(location.search),s=(q.get('school')||'').trim(),n=(q.get('n')||'').trim();
+  if(s)plan.school=s; if(n&&!plan.who)plan.who=n;})();
+$('p_who').value=plan.who||'';$('p_school').value=plan.school||'';
+$('p_who').addEventListener('input',function(){plan.who=this.value;savePlan()});
+$('p_school').addEventListener('input',function(){plan.school=this.value;savePlan()});
+
+/* ---- המטרה ושדות המסמך ---- */
+$('p_goal').value=plan.goal||'';
+$('p_goal').addEventListener('input',function(){plan.goal=this.value;savePlan()});
+['partner','block','measure'].forEach(function(k){
+  var el=$('p_'+k);el.value=plan[k]||'';
+  el.addEventListener('input',function(){plan[k]=this.value;savePlan()});
+});
+
+/* ---- רכיבים ופעולות ---- */
+function monthOpts(sel){return '<option value="-1">מתי? בחרו חודש</option>'+MONTHS.map(function(m,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+m+'</option>'}).join('')}
+function ideaOpts(ch){
+  var l=(window.IDEAS&&IDEAS[ch])||[];
+  if(!l.length)return '<option value="">אין רעיונות ברכיב הזה</option>';
+  return '<option value="">או בחרו מהרעיונות ('+l.length+')</option>'+l.map(function(x,i){return '<option value="'+i+'">'+esc(String(x.t).slice(0,95))+'</option>'}).join('');
+}
+function actRow(a){
+  var tg=SRC_TAG[a.src]||SRC_TAG.me;
+  return '<div class="pact" data-id="'+a.id+'"><div class="top"><span class="ptag '+tg[0]+'">'+tg[1]+'</span><button type="button" class="x">הסרה</button></div>'+
+    '<label class="fl" style="margin-top:2px">הפעולה</label>'+
+    '<input type="text" data-f="what" maxlength="160" placeholder="כותבים לבד…" value="'+esc(a.what)+'">'+
+    '<select class="idsel" data-ch="'+a.ch+'" aria-label="בחירה מהרעיונות">'+ideaOpts(a.ch)+'</select>'+
+    '<div class="two" style="margin-top:6px"><div><label class="fl">מתי</label><select data-f="m" class="msel">'+monthOpts(monthOf(a))+'</select></div>'+
+    '<div><label class="fl">עם מי</label><input type="text" data-f="who" maxlength="60" value="'+esc(a.who)+'"></div></div></div>';
+}
+function paintPlan(){
+  $('p_chaps').innerHTML=CHAPS.map(function(c){
+    var on=plan.chaps.indexOf(c.n)>-1;
+    return '<button type="button" data-n="'+c.n+'" class="'+(on?'on':'')+'" style="--accent:'+c.c+'">'+
+      '<span class="n">'+(on?'✓ בתוכנית שלי':'רכיב '+c.n)+'</span><span class="t" style="display:block">'+esc(c.t)+'</span>'+
+      (CHAP_EXPLAIN[c.n]?'<span class="x">'+esc(CHAP_EXPLAIN[c.n])+'</span>':'')+'</button>';
+  }).join('');
+  [].slice.call($('p_chaps').children).forEach(function(b){
+    b.onclick=function(){
+      var n=Number(b.dataset.n),i=plan.chaps.indexOf(n);
+      if(i>-1){
+        if(plan.acts.some(function(a){return a.ch===n&&(a.what||'').trim()})&&!confirm('יש פעולות ברכיב הזה. להסיר אותו עם הפעולות?'))return;
+        plan.chaps.splice(i,1);plan.acts=plan.acts.filter(function(a){return a.ch!==n});
+      }else plan.chaps.push(n);
+      savePlan();paintPlan();
+    };
+  });
+  var order=plan.chaps.slice().sort(function(a,b){return a-b});
+  var extra=plan.acts.filter(function(a){return !(a.ch>0)});
+  if(!order.length&&!extra.length){$('p_list').innerHTML='<p class="livehint" style="margin-top:12px">קודם בוחרים רכיב בסעיף ב, ואז תופיע כאן תיבה להוסיף לו פעולות.</p>';paintBar();return}
+  $('p_list').innerHTML=order.map(function(n){
+    var c=chap(n),l=plan.acts.filter(function(a){return a.ch===n});
+    return '<div class="pch" style="--c:'+c.c+'"><h3>'+esc(c.t)+'</h3>'+
+      (l.length?l.map(actRow).join(''):'<p class="livehint">עוד אין פעולות ברכיב הזה.</p>')+
+      '<div class="btnrow"><button type="button" class="btn ghost addp" data-new="'+n+'">+ פעולה</button></div></div>';
+  }).join('')+
+  (extra.length?'<div class="pch" style="--c:#999"><h3>פעולות נוספות</h3>'+extra.map(actRow).join('')+'</div>':'');
+  [].slice.call($('p_list').querySelectorAll('.pact')).forEach(function(row){
+    var a=plan.acts.filter(function(x){return x.id===row.dataset.id})[0];if(!a)return;
+    [].slice.call(row.querySelectorAll('input')).forEach(function(inp){
+      inp.addEventListener('input',function(){a[inp.dataset.f]=inp.value;savePlan();paintBar()});
+    });
+    row.querySelector('.msel').onchange=function(){var m=Number(this.value);if(m<0)delete a.m;else a.m=m;savePlan();paintBar()};
+    row.querySelector('.idsel').onchange=function(){
+      if(this.value==='')return;var x=((window.IDEAS&&IDEAS[a.ch])||[])[Number(this.value)];if(!x)return;
+      a.what=x.t;a.src='table';savePlan();paintPlan();toast('נבחר מהרעיונות ✓');
+    };
+    row.querySelector('.x').onclick=function(){plan.acts=plan.acts.filter(function(x){return x.id!==a.id});savePlan();paintPlan();toast('הוסר')};
+  });
+  [].slice.call($('p_list').querySelectorAll('[data-new]')).forEach(function(b){
+    b.onclick=function(){
+      var id=uid();plan.acts.push({id:id,ch:Number(b.dataset.new),what:'',who:'',src:'me'});
+      savePlan();paintPlan();
+      var inp=$('p_list').querySelector('.pact[data-id="'+id+'"] input');if(inp)inp.focus();
+    };
+  });
+  paintBar();
+}
+function paintBar(){
+  var l=visibleActs();
+  $('tk').textContent=l.length;
+  $('tkm').textContent=l.filter(function(a){return monthOf(a)>-1}).length;
+  $('tkw').textContent=l.filter(function(a){return (a.who||'').trim()}).length;
+}
+
+/* ---- שמירה ---- */
+function savePlan(){
+  plan.ts=new Date().toISOString();
+  lsSet(PLAN_KEY,JSON.stringify(plan));
+  clearTimeout(saveT);saveT=setTimeout(pushPlan,5000);
+}
+function payload(){
+  return {who:(plan.who||'').trim(),school:(plan.school||'').trim(),goal:plan.goal||'',chaps:plan.chaps,acts:visibleActs(),
+    partner:plan.partner||'',block:plan.block||'',measure:plan.measure||'',ts:new Date().toISOString(),source:'תוכנית עבודה שנתית · ליווי בוגרים'};
+}
+async function pushPlan(loud){
+  clearTimeout(saveT);saveT=null;
+  var p=payload();
+  if(!p.who||!p.school){if(loud)$('err').textContent='צריך שם ושם בית ספר (שלב 1).';return false}
+  if(!p.goal&&!p.acts.length){if(loud)$('err').textContent='התוכנית עדיין ריקה.';return false}
+  var sig=JSON.stringify(p).replace(/"ts":"[^"]*"/,'');
+  if(!loud&&sig===lastPushed)return true;
+  var params={action:'intakeSubmit',school:KEY_PREFIX+'tochnit-'+devId,json:JSON.stringify(p)};
+  var ok=false;
+  try{await callRetry(params,loud?4:2);ok=true}
+  catch(e){try{await fetch(EXEC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString()});ok=true}catch(e2){}}
+  if(ok)lastPushed=sig;
+  $('p_saved').textContent=ok?'נשמר אצלנו ✓ '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'לא נשמר בשרת, הכול שמור במכשיר. ננסה שוב.';
+  return ok;
+}
+$('saveBtn').onclick=async function(){
+  $('err').textContent='';var btn=this;btn.disabled=true;btn.textContent='שומר…';
+  var ok=await pushPlan(true);
+  btn.disabled=false;btn.textContent='שמירה ושליחה';
+  if(ok)toast('נשמר ✓ התוכנית אצלנו');
+  else if(!$('err').textContent)$('err').textContent='לא נשמר. נסו שוב, מה שכתבתם שמור במכשיר.';
+};
+
+/* ---- מסמך A4 ---- */
+function whenText(a){var m=monthOf(a);return m>-1?MONTHS[m]:(a.when||'')}
+function whoLine(label,val){return '<div><b>'+label+':</b> '+(val?'<span style="border:0;min-width:0">'+esc(val)+'</span>':'<span></span>')+'</div>'}
+function renderDoc(live){
+  if(live&&!(live.goal||(live.acts&&live.acts.length)))live=null;
+  $('docMode').textContent=live?('מולא ע״י '+(live.who||'')+(live.school?' · '+live.school:'')):'טופס ריק למילוי ביד';
+  var acts=live?(live.acts||[]).filter(function(a){return (a.what||'').trim()}):[];
+  var chapsUsed=[];
+  if(live){
+    (live.chaps||[]).forEach(function(n){n=Number(n);if(n&&chapsUsed.indexOf(n)<0)chapsUsed.push(n)});
+    acts.forEach(function(a){var n=Number(a.ch)||0;if(n&&chapsUsed.indexOf(n)<0)chapsUsed.push(n)});
+    chapsUsed.sort(function(a,b){return a-b});
+  }
+  var rows='';
+  if(acts.length){
+    var byMonth=function(a,b){var x=monthOf(a),y=monthOf(b);return (x<0?99:x)-(y<0?99:y)};
+    chapsUsed.forEach(function(n){
+      var c=chap(n),l=acts.filter(function(a){return Number(a.ch)===n}).sort(byMonth);
+      if(!l.length)return;
+      rows+='<tr class="ch"><td colspan="3" style="color:'+c.c+'">'+c.n+' · '+esc(c.t)+'</td></tr>';
+      l.forEach(function(a){rows+='<tr><td>'+esc(a.what)+'</td><td class="c">'+(esc(whenText(a))||'—')+'</td><td class="c">'+(esc(a.who)||'—')+'</td></tr>'});
+    });
+    var extra=acts.filter(function(a){return !(Number(a.ch)>0)}).sort(byMonth);
+    if(extra.length){
+      rows+='<tr class="ch"><td colspan="3">פעולות נוספות</td></tr>';
+      extra.forEach(function(a){rows+='<tr><td>'+esc(a.what)+'</td><td class="c">'+(esc(whenText(a))||'—')+'</td><td class="c">'+(esc(a.who)||'—')+'</td></tr>'});
+    }
+  }else{
+    for(var i=0;i<11;i++)rows+='<tr><td class="e"></td><td class="e"></td><td class="e"></td></tr>';
+  }
+  var withMonth=acts.filter(function(a){return monthOf(a)>-1}).length;
+  var measures=['בוגרי המחזור האחרון שיש לנו טלפון אישי שלהם','בוגרים שדיברנו איתם לפחות פעם אחת השנה',
+    'בוגרים שחוברו למענה, ובדקנו שהחיבור עבד','בוגרים במצב "לומד / עובד / משרת"'];
+  if(live&&(live.measure||'').trim())measures.push(live.measure.trim());
+  $('doc').innerHTML=
+  '<div class="page">'+
+    '<div class="head">'+
+      '<img src="hopa-logo.png" alt="הופה">'+
+      '<div><h2>תוכנית עבודה שנתית<br>ליווי בוגרים</h2>'+
+        '<div class="s">תוכנית הבוגרים של הופה · מה נעשה השנה, מתי ועם מי</div></div>'+
+      '<div class="who">'+whoLine('בית הספר',live?live.school:'')+whoLine('רכז/ת',live?live.who:'')+whoLine('תאריך','')+'</div>'+
+    '</div>'+
+    '<div class="hero">'+
+      '<div class="l"><b>המטרה שלי · איזה שינוי אני רוצה לראות אצל הבוגרים</b>'+(live&&live.goal?esc(live.goal):'<span style="opacity:.4">________________________________________________</span>')+'</div>'+
+      '<div class="sp"><div><b>'+(live?chapsUsed.length:'__')+'</b>רכיבים</div><div><b>'+(live?acts.length:'__')+'</b>פעולות</div><div><b>'+(live?withMonth:'__')+'</b>עם חודש</div></div>'+
+    '</div>'+
+    '<h3><span class="n">1</span>הפעולות <small>· מה נעשה השנה, מתי ועם מי</small></h3>'+
+    '<table><tr><th style="width:58%">הפעולה</th><th style="width:17%">מתי</th><th>עם מי</th></tr>'+rows+'</table>'+
+    '<h3><span class="n">2</span>השותפים בבית הספר</h3>'+
+    (live&&live.partner?'<div class="box" style="min-height:10mm">'+esc(live.partner)+'</div>':'<div class="line"></div><div class="line" style="margin-top:8px"></div>')+
+    '<div class="note"><b>רכז לבד לא שורד.</b> תוכנית ליווי בוגרים מחזיקה כשיש לצידה יועצ/ת, מחנכ/ת י״ב ומזכירות, ולא כשהיא תלויה באדם אחד.</div>'+
+    '<h3><span class="n">3</span>החסם המרכזי והצעד שעוקף אותו</h3>'+
+    '<div class="box">'+(live&&live.block?esc(live.block):'')+'</div>'+
+    '<h3><span class="n">4</span>מה נמדוד בסוף השנה</h3>'+
+    '<table><tr><th style="width:62%">המדד</th><th>היעד</th></tr>'+
+    measures.map(function(r){return '<tr><td>'+esc(r)+'</td><td class="e" style="width:28%"></td></tr>'}).join('')+'</table>'+
+    '<div class="sig">'+
+      '<div><div class="l"></div><div class="c">רכז/ת בוגרים</div></div>'+
+      '<div><div class="l"></div><div class="c">מנהל/ת בית הספר</div></div>'+
+    '</div>'+
+    '<div class="foot"><span><b>הופה</b> · תוכנית הבוגרים · hopa.org.il</span>'+
+      '<span class="r">מאגר מענים ארצי לצעירים · מלגות · תעסוקה · מיצוי זכויות</span></div>'+
+  '</div>';
+}
+function openDoc(live){renderDoc(live);document.body.classList.add('docmode');scrollTo(0,0)}
+$('printBtn').onclick=function(){
+  if(!(plan.who||'').trim()||!(plan.school||'').trim()){$('err').textContent='מלאו שם ושם בית ספר (שלב 1) לפני ההפקה.';location.hash='s1';return}
+  $('err').textContent='';lsSet(PLAN_KEY,JSON.stringify(plan));pushPlan();
+  openDoc(payload());
+};
+$('backBtn').onclick=function(){document.body.classList.remove('docmode');var s=$('s3');if(s)s.scrollIntoView()};
+$('blankBtn').onclick=function(){openDoc(null)};
+$('doPrint').onclick=function(){window.print()};
+
+/* ---- הפעלה ---- */
+paintPlan();onScrollNav();
+if(new URLSearchParams(location.search).get('blank')==='1')openDoc(null);
+addEventListener('pagehide',function(){if(saveT){clearTimeout(saveT);pushPlan()}});
+</script>
+</body>
+</html>
