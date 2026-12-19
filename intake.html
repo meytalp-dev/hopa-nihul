@@ -226,6 +226,29 @@
         <label class="lbl">כמה שנים אחורה תרצו ללכת?</label>
         <input type="number" name="years_back" min="0" placeholder="למשל: 3 מחזורים אחרונים">
       </div>
+      <div class="q">
+        <label class="lbl">מה אחוז הגיוס אצלכם בבית הספר? <span class="opt">· לא חובה</span></label>
+        <div class="row2">
+          <div><input type="number" name="draft_pct" min="0" max="100" placeholder="אחוז גיוס (%)"></div>
+          <div><input type="text" name="draft_count" placeholder="כמה מתוך המחזור (למשל 45 מתוך 60)"></div>
+        </div>
+      </div>
+      <div class="q">
+        <label class="lbl">כמה מהבוגרים הולכים למכינות? <span class="opt">· לא חובה</span></label>
+        <input type="text" name="mech_count" placeholder="מספר משוער בכל מחזור">
+      </div>
+      <div class="q" data-q="persist_known">
+        <label class="lbl">האם אתם יודעים את מדד ההתמדה של בית הספר?</label>
+        <div class="opts" data-single="persist_known">
+          <div class="opt-chip" data-v="כן">כן</div>
+          <div class="opt-chip" data-v="לא">לא</div>
+        </div>
+        <input type="text" id="persistVal" name="persist_val" placeholder="מה המדד?" style="display:none;margin-top:10px">
+      </div>
+      <div class="q">
+        <label class="lbl">כמה תלמידים המשיכו בשנה שעברה ללימודי י"ג–י"ד? <span class="opt">· לא חובה</span></label>
+        <input type="number" name="yg_count" min="0" placeholder="מספר משוער">
+      </div>
       <div class="q" data-q="list_has">
         <label class="lbl">יש לכם רשימה מלאה של הבוגרים?</label>
         <div class="opts" data-single="list_has">
@@ -329,14 +352,13 @@
       <div class="sub">כדי שנתאים את הליווי בדיוק למה שאתם מחפשים.</div>
 
       <div class="q" data-q="prio">
-        <label class="lbl">מה הכי חשוב לכם שהתוכנית תיתן לבוגרים שלכם? <span class="opt">· אפשר לבחור כמה שרוצים</span></label>
+        <label class="lbl">במה חשוב לכם שהתוכנית תעזור? <span class="opt">· אפשר לבחור כמה שרוצים</span></label>
         <div class="opts" data-multi="prio">
-          <div class="opt-chip multi" data-v="שילוב בתעסוקה">שילוב בתעסוקה</div>
-          <div class="opt-chip multi" data-v="הכוונה ללימודים ומלגות">הכוונה ללימודים ומלגות</div>
-          <div class="opt-chip multi" data-v="ליווי במעבר לצבא/שירות">ליווי במעבר לצבא / שירות</div>
-          <div class="opt-chip multi" data-v="מיצוי זכויות">מיצוי זכויות</div>
-          <div class="opt-chip multi" data-v="מניעת נשירה מהמסלול">שמירה על מסלול נורמטיבי תקין</div>
-          <div class="opt-chip multi" data-v="קשר וליווי אישי מתמשך">קשר וליווי אישי מתמשך</div>
+          <div class="opt-chip multi" data-v="ליווי ומענה לבוגרים">ליווי ומענה לבוגרים</div>
+          <div class="opt-chip multi" data-v="מתן מענים לבוגרים">מתן מענים לבוגרים</div>
+          <div class="opt-chip multi" data-v="ליווי והכשרה לצוות">ליווי והכשרה לצוות</div>
+          <div class="opt-chip multi" data-v="חשיפה של הצוות לתוכניות המשך">חשיפה של הצוות לתוכניות המשך</div>
+          <div class="opt-chip multi" data-v="שמירה על קשר עם בוגרים">שמירה על קשר עם בוגרים</div>
           <div class="opt-chip multi" data-v="אחר">אחר</div>
         </div>
         <input type="text" id="prioOther" placeholder="מה עוד חשוב לכם?" style="display:none;margin-top:10px">
@@ -352,12 +374,32 @@
         </div>
       </div>
 
-      <div class="q" data-q="mechinot">
-        <label class="lbl">תרצו שנחבר אתכם למכינות קדם־צבאיות?</label>
-        <div class="opts" data-single="mechinot">
+      <div class="q" data-q="army_prep">
+        <label class="lbl">אילו תוכניות הכנה לצבא יש לכם בבית הספר? <span class="opt">· אפשר כמה</span></label>
+        <div class="opts" data-multi="army_prep">
+          <div class="opt-chip multi" data-v="תכל״ס">תכל״ס</div>
+          <div class="opt-chip multi" data-v="מעגלים">מעגלים</div>
+          <div class="opt-chip multi" data-v="תוכנית של משרד הביטחון">תוכנית של משרד הביטחון</div>
+          <div class="opt-chip multi" data-v="אחר">אחר</div>
+          <div class="opt-chip multi" data-v="אין בכלל">אין בכלל</div>
+        </div>
+        <input type="text" id="armyOther" placeholder="איזו תוכנית?" style="display:none;margin-top:10px">
+      </div>
+
+      <div class="q" data-q="mech_contact">
+        <label class="lbl">האם יש לכם קשר עם מכינות קדם־צבאיות?</label>
+        <div class="opts" data-single="mech_contact">
           <div class="opt-chip" data-v="כן">כן</div>
-          <div class="opt-chip" data-v="אולי, נשמח לשמוע">אולי, נשמח לשמוע</div>
-          <div class="opt-chip" data-v="לא כרגע">לא כרגע</div>
+          <div class="opt-chip" data-v="לא">לא</div>
+        </div>
+        <input type="text" id="mechWhich" name="mech_which" placeholder="עם אילו מכינות?" style="display:none;margin-top:10px">
+        <div id="mechConnectBox" style="display:none;margin-top:12px">
+          <label class="lbl">האם תרצו שנחבר אתכם למכינות לחשיפה?</label>
+          <div class="opts" data-single="mech_connect">
+            <div class="opt-chip" data-v="כן">כן</div>
+            <div class="opt-chip" data-v="אולי, נשמח לשמוע">אולי, נשמח לשמוע</div>
+            <div class="opt-chip" data-v="לא כרגע">לא כרגע</div>
+          </div>
         </div>
       </div>
 
@@ -455,7 +497,8 @@ else { $('#schoolTag').textContent = 'שאלון היכרות'; }
 /* מצב התשובות (שאלות לחיצה) */
 const state = { keepcontact:'', info:'', how:[], who:[], prio:[],
   network:'', lang:'', coord_chosen:'', hours:'', commit:'',
-  list_has:'', list_fields:[], list_where:[], share:'', wa_groups:'', mechinot:'',
+  list_has:'', list_fields:[], list_where:[], share:'', wa_groups:'',
+  persist_known:'', army_prep:[], mech_contact:'', mech_connect:'',
   days:[], times:[], meet_how:'' };
 
 /* בחירה יחידה */
@@ -466,6 +509,10 @@ document.querySelectorAll('[data-single]').forEach(box=>{
     box.querySelectorAll('.opt-chip').forEach(x=>x.classList.remove('on'));
     c.classList.add('on'); state[key]=c.dataset.v; clearMiss(box); updateProgress();
     if(key==='network'){ const o=state.network==='אחר'; $('#networkOther').style.display=o?'block':'none'; if(o) $('#networkOther').focus(); }
+    if(key==='persist_known'){ const y=state.persist_known==='כן'; $('#persistVal').style.display=y?'block':'none'; if(y) $('#persistVal').focus(); }
+    if(key==='mech_contact'){ const y=state.mech_contact==='כן';
+      $('#mechWhich').style.display=y?'block':'none'; $('#mechConnectBox').style.display=y?'none':'block';
+      if(y) $('#mechWhich').focus(); }
   });
 });
 /* בחירה מרובה */
@@ -474,7 +521,12 @@ document.querySelectorAll('[data-multi]').forEach(box=>{
   box.addEventListener('click',e=>{
     const c = e.target.closest('.opt-chip'); if(!c) return;
     c.classList.toggle('on');
+    if(key==='army_prep' && c.classList.contains('on')){
+      /* "אין בכלל" לא מסתדר עם תוכנית שנבחרה */
+      box.querySelectorAll('.opt-chip.on').forEach(x=>{ if(x!==c && (c.dataset.v==='אין בכלל' || x.dataset.v==='אין בכלל')) x.classList.remove('on'); });
+    }
     state[key] = [...box.querySelectorAll('.opt-chip.on')].map(x=>x.dataset.v);
+    if(key==='army_prep'){ const o=state.army_prep.includes('אחר'); $('#armyOther').style.display=o?'block':'none'; if(o && c.classList.contains('on')) $('#armyOther').focus(); }
     if(key==='prio'){ const other=state.prio.includes('אחר'); $('#prioOther').style.display=other?'block':'none'; if(other && c.classList.contains('on')) $('#prioOther').focus(); }
     clearMiss(box); updateProgress();
   });
@@ -521,13 +573,25 @@ $('#form').addEventListener('submit',async e=>{
     coord_chosen:state.coord_chosen, coord_name:g('coord_name'), coord_email:g('coord_email'),
     hours:state.hours, commit:state.commit,
     yb_count:g('yb_count'), alumni_total:g('alumni_total'), years_back:g('years_back'),
+    draft_pct:g('draft_pct'), draft_count:g('draft_count'), mech_count:g('mech_count'),
+    persist_known:state.persist_known, persist_val: state.persist_known==='כן' ? g('persist_val') : '',
+    yg_count:g('yg_count'),
+    army_prep:state.army_prep.map(v=> v==='אחר' ? ('אחר: '+($('#armyOther').value.trim()||'—')) : v).join(', '),
+    mech_contact:state.mech_contact,
+    mech_which: state.mech_contact==='כן' ? g('mech_which') : '',
+    mech_connect: state.mech_contact==='לא' ? state.mech_connect : '',
     list_has:state.list_has, list_fields:state.list_fields.join(', '), list_where:state.list_where.join(', '),
     share:state.share,
     keepcontact:state.keepcontact, how:state.how.join(', '),
     info:state.info, challenge:g('challenge'),
     wa_groups:state.wa_groups, wa_admin:g('wa_admin'), other_programs:g('other_programs'),
     prio:state.prio.map(v=> v==='אחר' ? ('אחר: '+($('#prioOther').value.trim()||'—')) : v).join(', '),
-    who:state.who.join(', '), mechinot:state.mechinot, goal:g('goal'),
+    who:state.who.join(', '),
+    /* mechinot — סיכום אחד לתצוגות הקיימות (דף הניהול, amit-pgishot) */
+    mechinot: state.mech_contact==='כן' ? ('יש קשר'+(g('mech_which')?(': '+g('mech_which')):''))
+            : state.mech_contact==='לא' ? ('אין קשר'+(state.mech_connect?(' · לחבר לחשיפה: '+state.mech_connect):''))
+            : '',
+    goal:g('goal'),
     why:g('why'), concern:g('concern'),
     meeting: $('#bookedLater').checked ? 'כבר תואם מול הופה'
       : [state.days.join(', '), state.times.join(', '), state.meet_how].filter(Boolean).join(' · ')
