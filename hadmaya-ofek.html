@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הדמיה · אמית האופק אור עקיבא · שלב ההכנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#E8348A; --pink-deep:#C2185B; --pink-soft:#FCE7F2; --yellow:#FFF200; --yellow-soft:#FFFBD1;
+  --ink:#1F1A24; --muted:#6B6475; --line:#ECE6EF; --bg:#FAF8FB; --ok:#1E8E5A; --warn:#C77700; --bad:#C62828;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--pink-deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 70px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header.top img{height:44px}
+h1{margin:0;font-size:clamp(23px,3.2vw,34px);font-weight:900;letter-spacing:-.3px}
+h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 4px}
+.lead{color:var(--muted);margin:6px 0 0;font-size:16px;max-width:780px}
+.note{margin-top:12px;background:var(--yellow-soft);border:1px solid #EEE39A;border-radius:12px;padding:9px 13px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{font-size:21px;margin:38px 0 12px;font-weight:800}
+
+/* מסלול 4 השלבים */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative}
+.st b{display:block;font-size:15px}
+.st small{color:var(--muted);font-size:12.5px;display:block;line-height:1.35}
+.st.done{border-color:#BFE3CF;background:#F1FAF5}
+.st.done b::before{content:"✓ ";color:var(--ok)}
+.st.now{border:2px solid var(--pink);box-shadow:0 0 0 4px var(--pink-soft)}
+.st.now b{color:var(--pink-deep)}
+
+/* קלף הקובץ */
+.filecard{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 30px rgba(40,10,60,.05)}
+.card h3{margin:0 0 10px;font-size:17px;display:flex;gap:8px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.kpi .v{font-size:28px;font-weight:900;line-height:1}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:#F1ECF4;border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--pink);border-radius:7px;width:0;transition:width 1s ease}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:12px;font-weight:800;margin-top:1px}
+.dot.ok{background:var(--ok)} .dot.w{background:var(--warn)} .dot.fix{background:#2E7FC1}
+
+/* נגן ההדמיה */
+.player{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 40px rgba(40,10,60,.06)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--pink);color:#fff;display:inline-flex;gap:7px;align-items:center;min-height:42px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.approve{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.prog{flex:1;min-width:120px;height:8px;background:#F1ECF4;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}
+.sim{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:640px;overflow:auto;padding-inline-end:4px}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:13.5px;cursor:pointer;background:#fff;opacity:.5;transition:.25s}
+.tl li .d{font-size:12px;font-weight:700;color:var(--muted);line-height:1.25}
+.tl li b{display:block;line-height:1.3}
+.tl li small{color:var(--muted);font-size:12px}
+.tl li .ag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;color:#fff;background:var(--c)}
+.tl li.seen{opacity:1}
+.tl li.cur{opacity:1;border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent)}
+.tl li.gate .ag{background:var(--ink);color:var(--yellow)}
+.view{border-radius:18px;background:var(--bg);border:1px solid var(--line);padding:16px;min-height:420px}
+.view .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.bot{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.bot svg{width:26px;height:26px}
+.view .who b{font-size:17px;display:block;line-height:1.2}
+.view .who small{color:var(--muted)}
+.view p{margin:6px 0}
+.mail{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px;animation:in .4s ease}
+.mail .hd{background:#F6F2F8;padding:9px 12px;font-size:13px;display:grid;gap:2px}
+.mail .hd span{color:var(--muted)}
+.mail .hd [dir=ltr]{unicode-bidi:isolate}
+.mail .bd{padding:12px 14px;font-size:14.5px}
+.mail .bd ul{margin:6px 0;padding-inline-start:20px}
+.gatebox{background:var(--yellow-soft);border:2px dashed #D9C400;border-radius:14px;padding:12px;margin-top:10px}
+.gatebox b{display:block;margin-bottom:4px}
+.ok-stamp{display:inline-flex;gap:6px;align-items:center;background:#E6F5EC;color:var(--ok);font-weight:700;border-radius:999px;padding:3px 12px;margin-top:8px;font-size:14px}
+.rem{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.rem div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 5px;text-align:center;font-size:12px;line-height:1.3}
+.rem div b{display:block;font-size:13px}
+.rem div.esc{background:var(--pink-soft);border-color:#F4B6D3}
+.rem div.stuck{background:#FDECEC;border-color:#F3B9B9}
+table.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;background:#fff;border-radius:10px;overflow:hidden}
+table.mini th,table.mini td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.mini th{background:#F6F2F8;font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:860px){
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .filecard,.sim{grid-template-columns:1fr}
+  .tl{max-height:300px}
+  .rem{grid-template-columns:repeat(3,1fr)}
+  .kpi .v{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>הדמיה: <span class="hl">אמית האופק, אור עקיבא</span></h1>
+      <p class="lead">מה צוות הסוכנים של הופה עושה מהרגע שהגיע קובץ הבוגרים, יום אחרי יום, עד שבית הספר מוכן לשלב ההצטרפות. את עוצרת רק בשלוש נקודות אישור.</p>
+    </div>
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה"></a>
+  </header>
+  <div class="note"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+    <span><b>זו הדמיה.</b> שום מייל לא נשלח ושום בוגר לא נקלט. המספרים אמיתיים, מתוך הקובץ שבית הספר שלח. שמות, תעודות זהות וטלפונים של בוגרים לא מוצגים כאן.</span></div>
+
+  <div class="stages">
+    <div class="st done"><b>התעניינות</b><small>טופס היכרות 2.12 · שיחת היכרות 14.12 · "מצטרפים"</small></div>
+    <div class="st now"><b>הכנה · עכשיו</b><small>קובץ הבוגרים התקבל 19.12</small></div>
+    <div class="st"><b>הצטרפות</b><small>ברוכים הבאים, תוכניות, שאלון מיפוי</small></div>
+    <div class="st"><b>בליווי</b><small>לפי הגאנט השנתי</small></div>
+  </div>
+
+  <h2>מה סוכן האימות מצא בקובץ</h2>
+  <div class="filecard">
+    <div class="card">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>קובץ בוגרים תשפ"ד–תשפ"ו</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="v">93</div><div class="l">בוגרים</div></div>
+        <div class="kpi"><div class="v">3</div><div class="l">מחזורים</div></div>
+        <div class="kpi"><div class="v" style="color:var(--ok)">100%</div><div class="l">ת"ז תקינה</div></div>
+      </div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="card">
+      <h3><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>בדיקות</h3>
+      <ul class="checks">
+        <li><span class="dot ok">✓</span><span>לכל 93 יש שם, ת"ז (ספרת ביקורת תקינה) ותאריך לידה. אין כפילויות.</span></li>
+        <li><span class="dot ok">✓</span><span>92 טלפונים ניידים תקינים, בלי כפילויות.</span></li>
+        <li><span class="dot w">!</span><span><b>חסר טלפון לבוגר/ת אחד/ת</b> (תשפ"ה).</span></li>
+                <li><span class="dot fix">↻</span><span>תאריכי הלידה כתובים יום/חודש/שנה. הסוכן הופך אותם ל-שנה-חודש-יום לפני הייבוא, כדי שלא יתהפכו.</span></li>
+        <li><span class="dot fix">↻</span><span>אין עמודת "שנת סיום". הסוכן לוקח אותה מכותרות המחזורים בקובץ.</span></li>
+        <li><span class="dot fix">↻</span><span>אין עמודת "עיר". הסוכן מוציא את העיר מהכתובת: 46 מאור עקיבא, 11 מפרדס חנה, והשאר מ-10 יישובים נוספים.</span></li>
+        <li><span class="dot w">!</span><span>אין בקובץ מגדר, שירות ו"מה עושה היום". את אלה ישלים שאלון המיפוי בשלב ההצטרפות.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>ההדמיה: שלב ההכנה, יום אחרי יום</h2>
+  <div class="player">
+    <div class="controls">
+      <button class="btn" id="play"><svg class="i" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg><span>הפעלה</span></button>
+      <button class="btn ghost" id="next">הצעד הבא</button>
+      <button class="btn ghost" id="reset">מההתחלה</button>
+      <div class="prog"><i id="progbar"></i></div>
+    </div>
+    <div class="sim">
+      <ol class="tl" id="tl"></ol>
+      <div class="view" id="view"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <h2>מה יקרה בכל מקרה, גם בלי שתיכנסי למערכת</h2>
+  <div class="card">
+    <ul class="checks">
+      <li><span class="dot ok">✓</span><span>אין מיילים משישי 12:00 עד ראשון 08:00. מה שנופל בזמן הזה יוצא ביום ראשון ב-08:00. "כל יומיים" נספר בימי עבודה.</span></li>
+      <li><span class="dot ok">✓</span><span>כל מייל לבית הספר יוצא מ-<span dir="ltr">meytal@hopa.org.il</span>, ותשובות מגיעות לתיבה שלך.</span></li>
+      <li><span class="dot ok">✓</span><span>אחרי 4 תזכורות בלי תשובה: בית הספר מסומן "תקוע" ונפתחת לך משימה "להתקשר". לא נשלחים יותר מיילים.</span></li>
+      <li><span class="dot ok">✓</span><span>מייל סיכום אחד בבוקר אלייך ואל לירון, במקום מייל נפרד לכל משימה.</span></li>
+    </ul>
+  </div>
+
+  <footer>הופה · הדמיה לצוות · 19.12.2026 · <a href="sochnim-klita.html">צוות הסוכנים</a> · <a href="kelita-bogrim.html">תרשים הקליטה</a></footer>
+</div>
+
+<script>
+const AG={
+  file:{n:'סוכן קובץ הבוגרים',c:'#2E7FC1',ic:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>'},
+  verify:{n:'סוכן האימות',c:'#7C5CBF',ic:'<path d="M9 11l3 3 8-8"/><circle cx="12" cy="12" r="9"/>'},
+  setup:{n:'סוכן ההקמה',c:'#E8348A',ic:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>'},
+  details:{n:'סוכן הפרטים',c:'#0E8C8C',ic:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'},
+  access:{n:'סוכן הגישה וההסבר',c:'#C77700',ic:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'},
+  wa:{n:'סוכן קבוצת הבוגרים',c:'#1E8E5A',ic:'<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/>'},
+  digest:{n:'סיכום הבוקר',c:'#6B6475',ic:'<path d="M4 6h16M4 12h16M4 18h10"/>'},
+  you:{n:'נקודת אישור שלך',c:'#1F1A24',ic:'<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/>'}
+};
+const MAILHD=(to,cc,subj)=>`<div class="hd"><div><span>מאת:</span> מיטל, הופה &lt;<span dir="ltr">meytal@hopa.org.il</span>&gt;</div><div><span>אל:</span> ${to}</div>${cc?`<div><span>עותק:</span> ${cc}</div>`:''}<div><span>נושא:</span> <b>${subj}</b></div></div>`;
+const STEPS=[
+ {d:'שבת 19.12',a:'file',t:'הקובץ התקבל',s:'המשימה "קבלת רשימת הבוגרים" מסומנת. התזכורות על הקובץ נעצרות.',
+  v:`<p>הקובץ <b>"<bdi>קובץ בוגרים תשפד-תשפו אמית האופק</bdi>"</b> (אקסל) נשמר בתיק של בית הספר. בשלב ההכנה, המשימה "קבלת רשימת הבוגרים" מסומנת עם תאריך 19.12.</p><p>מכאן הסוכן מעביר את הקובץ לסוכן האימות. התזכורות על הקובץ לא יישלחו יותר.</p><span class="ok-stamp">✓ קבלת רשימת הבוגרים · 19.12</span>`},
+ {d:'שבת 19.12',a:'verify',t:'בדיקת הקובץ',s:'93 בוגרים, 3 מחזורים. חסר טלפון אחד.',
+  v:`<p>הסוכן קורא את הקובץ, בודק כל שורה ומכין אותו לייבוא:</p><table class="mini"><tr><th>מה</th><th>תוצאה</th></tr><tr><td>בוגרים</td><td>93 (18 תשפ"ד · 35 תשפ"ה · 40 תשפ"ו)</td></tr><tr><td>ת"ז</td><td>93 תקינות, בלי כפילויות</td></tr><tr><td>טלפון</td><td>92 · <b>חסר 1</b></td></tr><tr><td>תאריכי לידה</td><td>הומרו לשנה-חודש-יום</td></tr><tr><td>שנת סיום, עיר</td><td>נוספו מהכותרות ומהכתובות</td></tr></table>`},
+ {d:'ראשון 20.12',a:'you',gate:1,t:'אישור 1: שם בית הספר בסקיור',s:'הסוכן מציע שם, ואת מאשרת או מתקנת.',
+  v:`<p>בית הספר עוד לא רשום בסקיור. השם שנקבע עכשיו הוא השם שכל הבוגרים יירשמו תחתיו, ולכן הוא לא נקבע בלי אישור שלך.</p><div class="gatebox"><b>השם המוצע: "אמית האופק אור עקיבא"</b>רשת: אמית · מנהלת: עינת רובין · רכזת: ספיר שמילוביץ (מטופס ההיכרות)</div>`,approve:'מאשרת את השם'},
+ {d:'ראשון 20.12',a:'setup',t:'הקמת בית הספר',s:'בית הספר נפתח בסקיור, ורשימת הקליטה מתעדכנת.',
+  v:`<p>הסוכן פותח את "אמית האופק אור עקיבא" בסקיור, ברשת אמית, וקושר אותו לתיק הקליטה.</p><span class="ok-stamp">✓ פתיחת בית הספר בסקיור · 20.12</span>`},
+ {d:'ראשון 20.12',a:'setup',t:'תצוגה מקדימה של הייבוא',s:'הרצת ניסיון, בלי לשמור כלום.',
+  v:`<p>הסוכן מריץ ייבוא ניסיון. המערכת מחזירה מה <b>היה</b> קורה, בלי לשמור:</p><table class="mini"><tr><th>ייווצרו</th><th>יעודכנו</th><th>לא ייקלטו</th><th>לבדיקה</th></tr><tr><td><b>93</b></td><td>0</td><td>0</td><td>1 (בלי טלפון)</td></tr></table><p style="font-size:13px;color:var(--muted)">הקובץ כולל את כל העמודות, אז הייבוא לא מוחק שום פרט קיים.</p>`},
+ {d:'ראשון 20.12',a:'you',gate:1,t:'אישור 2: הייבוא',s:'כלל ברזל: אין ייבוא אמיתי בלי שראית את התצוגה המקדימה.',
+  v:`<div class="gatebox"><b>לייבא 93 בוגרים ל"אמית האופק אור עקיבא"?</b>הסוכן מחכה ללחיצה שלך. בלי אישור, הייבוא לא יקרה, גם לא מחר.</div>`,approve:'מאשרת ייבוא'},
+ {d:'ראשון 20.12',a:'setup',t:'93 בוגרים נקלטו',s:'בוגר/ת אחד/ת מסומן/ת "דורש טיפול" (בלי טלפון).',
+  v:`<p>הייבוא האמיתי רץ. 93 בוגרים רשומים עכשיו תחת בית הספר. בוגר/ת אחד/ת בלי טלפון מסומן/ת "דורשי טיפול" במסך ניהול הבוגרים.</p><span class="ok-stamp">✓ ייבוא הבוגרים · 20.12</span>`},
+ {d:'ראשון 20.12',a:'verify',t:'מייל "מה חסר" + טופס החוסרים',s:'למנהלת ולרכזת, עותק אלייך ואל לירון.',
+  v:`<p>הסוכן ממלא את טופס "מה חסר" של בית הספר בסקיור, ושולח:</p><div class="mail">${MAILHD('עינת רובין, ספיר שמילוביץ','מיטל, לירון','אמית האופק: רשימת הבוגרים נקלטה, וחסר פרט אחד')}<div class="bd">שלום עינת וספיר,<br>תודה על קובץ הבוגרים! קלטנו את כל 93 הבוגרים של תשפ"ד–תשפ"ו בהופה.<br><br>כדי שנוכל ללוות את כולם, חסר לנו פרט אחד:<table class="mini"><tr><th>בוגר/ת</th><th>מחזור</th><th>מה חסר</th></tr><tr><td>(שם הבוגר/ת)</td><td>תשפ"ה</td><td>טלפון</td></tr></table>אפשר להשלים ישירות במערכת, תחת "דורשי טיפול", או להשיב למייל הזה.<br><br>תודה רבה,<br>מיטל, הופה</div></div>`},
+ {d:'ראשון 20.12',a:'details',t:'פרטי בית הספר',s:'מנהלת, רכזת, טלפונים וכתובת, מטופס ההיכרות.',
+  v:`<p>הסוכן מעביר מטופס ההיכרות לכרטיס בית הספר בסקיור את פרטי המנהלת, פרטי הרכזת, הטלפונים וכתובת בית הספר. פרט שחסר בטופס נכנס לרשימת "מה חסר".</p><table class="mini"><tr><th>תפקיד</th><th>שם</th><th>מייל בטופס</th></tr><tr><td>מנהלת</td><td>עינת רובין</td><td>✓</td></tr><tr><td>רכזת בוגרים</td><td>ספיר שמילוביץ</td><td>✓</td></tr></table><span class="ok-stamp">✓ מינוי רכז/ת · 20.12</span>`},
+ {d:'ראשון 20.12',a:'you',gate:1,t:'אישור 3: גישה למערכת',s:'שני משתמשים חדשים, כניסה עם Google.',
+  v:`<div class="gatebox"><b>ליצור גישה לסקיור?</b>עינת רובין: מנהלת · ספיר שמילוביץ: רכזת בוגרים. שתיהן נכנסות עם חשבון Google, בלי סיסמה.</div>`,approve:'מאשרת גישה'},
+ {d:'ראשון 20.12',a:'access',t:'מייל כניסה והסבר',s:'קישור, סרטון ההסבר, ומה רואים במערכת.',
+  v:`<div class="mail">${MAILHD('עינת רובין, ספיר שמילוביץ','','ברוכות הבאות להופה: הכניסה למערכת')}<div class="bd">שלום עינת וספיר,<br>פתחנו לכן גישה למערכת של הופה.<br><br><b>איך נכנסים:</b> <span dir="ltr">hopa.org.il/admin</span> ← "כניסה באמצעות Google", עם המייל שלכן.<br><b>סרטון של 3 דקות:</b> ▶ איך עובדים עם המערכת<br><br><b>מה תראו:</b><ul><li>את 93 הבוגרים שלכן, לפי מחזור</li><li>את מי שצריך להשלים לו פרטים</li><li>פניות של בוגרים, ומה הופה עשתה בשבילם</li></ul>מיטל, הופה</div></div><span class="ok-stamp">✓ שליחת גישה למערכת · 20.12</span>`},
+ {d:'ראשון 20.12',a:'wa',t:'בקשה: קבוצת וואטסאפ אחת לכל הבוגרים',s:'קישור לקבוצה הקיימת, או פתיחת קבוצה חדשה.',
+  v:`<div class="mail">${MAILHD('ספיר שמילוביץ','עינת רובין','אמית האופק: קבוצת וואטסאפ אחת לכל הבוגרים')}<div class="bd">שלום ספיר,<br>הצעד הבא הוא <b>קבוצת וואטסאפ אחת לכל הבוגרים</b>, מכל המחזורים יחד.<br><b>אם כבר יש קבוצה כזו</b>, מספיק להשיב עם קישור ההצטרפות.<br><b>אם עדיין אין</b>, נשמח לעזור: פותחים קבוצה בשם <b>"בוגרים תיכון אמית האופק"</b>, שולחים לנו במייל את קישור ההצטרפות, ואנחנו נעזור להפיץ אותו לבוגרים.<br><br>מיטל, הופה</div></div>`},
+ {d:'רביעי 23.12',a:'wa',t:'תזכורת 1 + עדכון אלייך',s:'3 ימים בלי קישור: תזכורת לבית הספר, ושורה במייל הבוקר שלך.',
+  v:`<p>עברו 3 ימי עבודה בלי קישור. הסוכן שולח תזכורת קצרה לספיר ולעינת, ובמייל הסיכום מופיעה לך וללירון שורה: "אמית האופק: מחכים לקישור לקבוצת הבוגרים".</p><div class="rem"><div><b>20.12</b>בקשה</div><div class="esc"><b>23.12</b>תזכורת 1<br>+ עדכון אלייך</div><div><b>27.12</b>תזכורת 2</div><div><b>29.12</b>תזכורת 3</div><div><b>31.12</b>תזכורת 4</div><div class="stuck"><b>3.1</b>"תקוע"<br>להתקשר</div></div>`},
+ {d:'חמישי 24.12',a:'digest',t:'מייל הבוקר שלך',s:'מייל אחד על כל בתי הספר בקליטה.',
+  v:`<div class="mail"><div class="hd"><div><span>אל:</span> מיטל, לירון</div><div><span>נושא:</span> <b>קליטת בתי ספר · בוקר 24.12</b></div></div><div class="bd"><b>מחכה לתשובה:</b><ul><li>אמית האופק: קישור לקבוצת בוגרים (תזכורת 1 נשלחה 23.12)</li><li>אמית האופק: טלפון לבוגר/ת אחד/ת</li></ul><b>מחכה לך:</b><ul><li>אין</li></ul><b>התקדם אתמול:</b><ul><li>אמית האופק: 93 בוגרים נקלטו, גישה נשלחה</li></ul></div></div>`},
+ {d:'ראשון 27.12',a:'wa',t:'הקישור התקבל',s:'ספיר ענתה עם קישור. הסוכן מסמן ונעצר.',
+  v:`<p>כשמגיע הקישור, מסמנים "קבוצת וואטסאפ" ברשימת המשימות (את או הסוכן, אם הקישור נכנס לטופס בסקיור). הסוכן מפסיק לשלוח תזכורות.</p><span class="ok-stamp">✓ קבוצת רכזים · 27.12</span><p style="margin-top:10px">אם לא הייתה תשובה עד 31.12, ב-3.1 בית הספר היה מסומן "תקוע" ונפתחת לך משימה "להתקשר לספיר".</p>`},
+ {d:'ראשון 27.12',a:'you',t:'ההכנה הושלמה ← הצטרפות',s:'כל משימות ההכנה סומנו. התיק עובר לשלב ההצטרפות.',
+  v:`<p>כל משימות ההכנה מסומנות, ותיק "אמית האופק" עובר לשלב <b>ההצטרפות</b>. שם מתחילים: מייל ברוכים הבאים, פגישת עבודה, התוכנית השנתית ותוכנית התקציב, ושאלון המיפוי לבוגרים. השאלון ישלים את מה שאין בקובץ: מגדר, שירות ומה הבוגר/ת עושה היום.</p><span class="ok-stamp">✓ שלב ההכנה הושלם · 8 ימי עבודה</span>`}
+];
+const tl=document.getElementById('tl'),view=document.getElementById('view'),bar=document.getElementById('progbar');
+const playBtn=document.getElementById('play'),nextBtn=document.getElementById('next');
+let cur=-1,timer=null,approved={};
+STEPS.forEach((s,i)=>{const a=AG[s.a];const li=document.createElement('li');li.style.setProperty('--c',a.c);if(s.gate)li.classList.add('gate');
+  li.innerHTML=`<div class="d">${s.d}</div><div><span class="ag">${a.n}</span><b>${s.t}</b><small>${s.s}</small></div>`;
+  li.onclick=()=>{stop();show(i)};tl.appendChild(li)});
+document.getElementById('legend').innerHTML=Object.values(AG).map(a=>`<span style="--c:${a.c}"><i></i>${a.n}</span>`).join('');
+function show(i){cur=i;const s=STEPS[i],a=AG[s.a];
+  [...tl.children].forEach((li,k)=>{li.classList.toggle('cur',k===i);li.classList.toggle('seen',k<=i)});
+  tl.children[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+  view.style.setProperty('--c',a.c);
+  const gate=s.gate&&!approved[i];
+  view.innerHTML=`<div class="who"><div class="bot"><svg class="i" viewBox="0 0 24 24">${a.ic}</svg></div><div><b>${a.n}</b><small>${s.d}</small></div></div><h3 style="margin:4px 0 6px">${s.t}</h3>${s.v}${s.gate?(approved[i]?'<span class="ok-stamp">✓ אישרת</span>':`<div style="margin-top:12px"><button class="btn approve" id="appr">${s.approve}</button></div>`):''}`;
+  if(gate){document.getElementById('appr').onclick=()=>{approved[i]=true;show(i);if(wasPlaying)play()};stop(true)}
+  bar.style.width=((i+1)/STEPS.length*100)+'%';
+  nextBtn.disabled=i>=STEPS.length-1||gate;
+}
+let wasPlaying=false;
+function step(){if(cur>=STEPS.length-1){stop();return}if(STEPS[cur]&&STEPS[cur].gate&&!approved[cur])return;show(cur+1)}
+function play(){wasPlaying=true;playBtn.querySelector('span').textContent='השהיה';if(cur<0)show(0);clearInterval(timer);timer=setInterval(step,3800)}
+function stop(keep){clearInterval(timer);timer=null;if(!keep)wasPlaying=false;playBtn.querySelector('span').textContent='הפעלה'}
+playBtn.onclick=()=>timer?stop():play();
+nextBtn.onclick=()=>{stop();step()};
+document.getElementById('reset').onclick=()=>{stop();approved={};show(0)};
+show(0);
+// עמודות המחזורים
+const Y=[['תשפ"ד',18],['תשפ"ה',35],['תשפ"ו',40]];
+document.getElementById('bars').innerHTML=Y.map(([y,n])=>`<div class="bar"><span>${y}</span><div class="t"><i data-w="${n/40*100}"></i></div><b>${n}</b></div>`).join('');
+setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),300);
+</script>
+</body>
+</html>

@@ -80,6 +80,11 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .entry.gate{background:#4A3B00;border-inline-start-color:var(--yellow)}
 .entry.wait{background:#24303D}
 .entry.done{background:#183A2A}
+.runbadge{display:inline-flex;gap:7px;align-items:center;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.runbadge .live{width:8px;height:8px;border-radius:50%;background:#3DDC84;animation:live 1.6s infinite}
+.gatebar{display:flex;gap:10px;align-items:flex-start;background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink);border-radius:14px;padding:11px 14px;margin-bottom:14px;font-size:15px;animation:in .4s ease}
+.gatebar svg{width:22px;height:22px;margin-top:2px}
+.sub.waiting{border-color:#D9C400;box-shadow:0 0 0 5px rgba(255,242,0,.55)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 
 /* ── ההצעה ── */
@@ -157,8 +162,8 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
     <div class="card"><h3>מקום אחד לכל המידע</h3><p>מסך "קליטת בתי ספר" באדמין של HOPA Secure. כל בית ספר, השלב שלו, הסימונים, ההערות והתאריכים נשמרים במערכת. הסוכנים קוראים משם וכותבים לשם, ואתן רואות הכל במקום אחד.</p></div>
     <div class="card"><h3>מנוע שרץ כל שעה</h3><p>תהליך רקע בשרת של Secure. כל שעה הוא בודק כל בית ספר: מה הצעד הבא, למה מחכים ומאיזה תאריך. לפי זה הוא שולח מייל, מזכיר או מעביר לשלב הבא. ל-Claude הוא פונה רק לשתי משימות: בדיקת קובץ הבוגרים וניסוח מייל "מה חסר".</p></div>
     <div class="card"><h3>שלוש נקודות שבהן אתן מאשרות</h3><ul><li><b>"מצטרפים"</b>: את לוחצת, והתיק עובר לשלב ההכנה.</li><li><b>ייבוא הבוגרים</b>: הסוכן מכין תצוגה מקדימה, ושום בוגר לא נכנס למערכת לפני שאישרת.</li><li><b>יצירת גישות</b>: את מאשרת את המיילים של המנהל/ת ושל הרכז/ת לפני שנפתחת להם כניסה.</li></ul></div>
-    <div class="card"><h3>תזכורות עם גבול</h3><p>הסוכן מחכה 3 ימים, ואז שולח לך וללירון. אחרי זה הוא מזכיר כל יומיים, ואחרי 5 תזכורות הוא עוצר ומסמן את בית הספר "תקוע" במסך. כך אף אחד לא מקבל עשרות מיילים.</p></div>
-    <div class="card"><h3>מיילים, לא וואטסאפ</h3><p>הסוכנים שולחים מייל מכתובת של הופה, ולכם בעותק. הודעות וואטסאפ אישיות נשארות כמו היום: מעתיקים ושולחים ביד. בחודש הראשון כל מייל מגיע אלייך קודם כטיוטה לאישור בלחיצה אחת.</p></div>
+    <div class="card"><h3>תזכורות עם גבול</h3><p>הסוכן מחכה 3 ימים, ואז שולח לך וללירון. אחרי זה הוא מזכיר כל יומיים (בימי עבודה; אין מיילים משישי 12:00 עד ראשון 08:00), ואחרי 4 תזכורות הוא עוצר, מסמן את בית הספר "תקוע" ופותח לך משימה "להתקשר". כל בוקר מגיע אלייך ואל לירון מייל סיכום אחד. ומה שממתין לאותו בית ספר יוצא כמייל אחד מרוכז, לא כמכה של מיילים.</p></div>
+    <div class="card"><h3>מיילים, לא וואטסאפ</h3><p>הסוכנים שולחים מייל ישירות מ-meytal@hopa.org.il, ותשובות מגיעות לתיבה שלך. הודעות וואטסאפ אישיות נשארות כמו היום: מעתיקים ושולחים ביד.</p></div>
     <div class="card"><h3>מה נכנס אוטומטית</h3><ul><li>תאריך פגישת ההיכרות: מהיומן, ברגע שהפגישה נקבעת.</li><li>הרכז/ת, המייל והטלפון: מטופס ההיכרות.</li><li>תוכנית שנתית, תוכנית תקציבית ושאלון מיפוי: מהטפסים ומ-Secure.</li></ul></div>
   </div>
 
@@ -209,6 +214,7 @@ const LANES=[
    {id:'a3',ic:'cal',t:'סוכן יומן',d:'כותב את מועד הפגישה כשהיא נקבעת'},
    {id:'a4',ic:'hand',t:'סוכן העברה',d:'"מצטרפים" ← התיק עובר להכנה',gate:true}]},
  {id:'L2',c:'var(--s2)',name:'סוכן הכנה',role:'שלב 2 · עד שבית הספר במערכת',subs:[
+   {id:'b7',ic:'form',t:'סוכן סיכום שאלון',d:'מסכם את טופס ההיכרות לפני הפגישה'},
    {id:'b1',ic:'file',t:'סוכן קובץ בוגרים',d:'מבקש, מחכה 3 ימים, מזכיר כל יומיים'},
    {id:'b2',ic:'build',t:'סוכן הקמה',d:'פותח את בית הספר ומכין ייבוא',gate:true},
    {id:'b3',ic:'check',t:'סוכן אימות',d:'בודק חוסרים ושולח "מה חסר"'},
@@ -236,6 +242,7 @@ const SCRIPT=[
  {a:'a3',day:'יום 5',k:'done',t:'ביומן נקבעה פגישת היכרות ל-23.12 בשעה 11:30. התאריך נכתב בתיק.'},
  {a:'a4',day:'יום 9',k:'gate',t:'הפגישה התקיימה. מחכים ללחיצה שלך על "מצטרפים".'},
  {a:'a4',day:'יום 9',k:'done',t:'מיטל לחצה "מצטרפים". כל התיק עבר לסוכן ההכנה.'},
+ {a:'b7',day:'יום 9',k:'mail',t:'יום לפני שיחת ההיכרות: סיכום טופס ההיכרות נשלח למיטל וללירון. נכללים בו מי בצוות, מצב רשימת הבוגרים, האתגרים, היעד ונקודות לשיחה.'},
  {a:'b1',day:'יום 9',k:'mail',t:'מייל למנהלת ולרכזת: בקשה לקובץ הבוגרים, עם הסבר אילו עמודות צריך.'},
  {a:'b1',day:'יום 12',k:'wait',t:'3 ימים בלי קובץ. נשלח מייל למיטל וללירון: "לא התקבל קובץ בוגרים".'},
  {a:'b1',day:'יום 14',k:'wait',t:'תזכורת 2 מתוך 5 למנהלת ולרכזת, ולכן בעותק.'},
@@ -302,9 +309,38 @@ document.getElementById('step').onclick=()=>{stop();next();};
 document.getElementById('reset').onclick=reset;
 document.getElementById('speed').onchange=()=>{if(timer){stop();play();}};
 window.addEventListener('resize',()=>{if(pos>0){const st=SCRIPT[pos-1];const lane=SUB2LANE[st.a];const inLane=SCRIPT.filter(s=>SUB2LANE[s.a]===lane);placeFolder(lane,(inLane.indexOf(st)+1)/inLane.length);}});
+/* ── מצב ריצה אמיתית: ?run=<שם> קורא את run-<שם>.json ומתעדכן כל 3 שניות ── */
+const RUN=new URLSearchParams(location.search).get('run');
+if(RUN&&/^[a-z0-9-]{1,30}$/.test(RUN)){
+  document.querySelector('.controls').innerHTML='<span class="runbadge"><span class="live"></span>ריצה אמיתית</span><b id="runschool" style="font-size:17px"></b><span id="runupd" style="margin-inline-start:auto;font-size:13px;color:var(--muted)"></span>';
+  document.querySelector('.stage-wrap').insertAdjacentHTML('afterbegin','<div id="gatebar" class="gatebar" hidden></div>');
+  let lastSig='';
+  async function pull(){
+    let s;try{const r=await fetch('run-'+RUN+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;s=await r.json();}catch(e){return;}
+    const sig=JSON.stringify(s);if(sig===lastSig)return;lastSig=sig;
+    document.getElementById('runschool').textContent=s.school||'';
+    document.getElementById('runupd').textContent='עודכן: '+(s.updated||'');
+    folder.querySelector('span').textContent=s.short||'בי"ס';
+    document.querySelectorAll('.sub').forEach(e=>e.classList.remove('active','done','waiting'));
+    (s.done||[]).forEach(id=>{const e=document.getElementById('s-'+id);if(e)e.classList.add('done');});
+    if(s.active){const e=document.getElementById('s-'+s.active);if(e){e.classList.add('active');if(s.gate)e.classList.add('waiting');}}
+    const lane=s.active?SUB2LANE[s.active]:0;const L=LANES[lane];
+    const subsDone=L.subs.filter(x=>(s.done||[]).includes(x.id)).length;const frac=Math.max(.08,subsDone/L.subs.length);
+    for(let k=0;k<4;k++)document.getElementById('seg'+k).style.width=(k<lane?100:k===lane?Math.round(frac*100):0)+'%';
+    placeFolder(lane,frac);
+    clock.textContent=s.now||'';
+    entries.innerHTML=(s.log||[]).slice().reverse().map(e=>{const ln=LANES[SUB2LANE[e.a]]||LANES[0];const sub=ln.subs.find(x=>x.id===e.a)||{t:''};
+      return `<div class="entry ${e.k}" style="--c:${ln.c}"><div class="who"><span>${sub.t}</span><span>${e.when} · ${KLBL[e.k]||''}</span></div>${e.t}</div>`}).join('');
+    const gb=document.getElementById('gatebar');
+    if(s.gate){gb.hidden=false;gb.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><div><b>מחכה לאישור שלך: ${s.gate.title}</b><div>${s.gate.text}</div></div>`;}
+    else gb.hidden=true;
+  }
+  pull();setInterval(pull,3000);
+}else{
 /* הפעלה אוטומטית כשהבמה נראית */
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&pos===0&&!timer){play();io.disconnect();}},{threshold:.4});
 io.observe(document.querySelector('.stage-wrap'));
+}
 </script>
 </body>
 </html>
