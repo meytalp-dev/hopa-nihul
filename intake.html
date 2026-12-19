@@ -488,6 +488,25 @@ const $ = s => document.querySelector(s);
 const toast = (m,k)=>{const t=$('#toast');t.textContent=m;t.className='toast show '+(k||'');setTimeout(()=>t.className='toast',2600);};
 const params = new URLSearchParams(location.search);
 
+/* HOPA Secure: הטוקן מגיע מהקישור האישי שמועתק מכרטיס בית הספר ב"קליטת בתי ספר".
+   הגוף נדחס (gzip) כשאפשר, כי חומת האש של האתר חוסמת בקשות מעל 8KB. */
+const intakeToken = (params.get('t') || '').trim();
+const SECURE_INTAKE_URL = 'https://hopa.org.il/api/public/school-intake/';
+async function gzipBase64(text){
+  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  let bin=''; for(let i=0;i<bytes.length;i+=0x8000){ bin += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); }
+  return btoa(bin);
+}
+async function sendToSecure(payload){
+  const json = JSON.stringify(payload);
+  let body = json;
+  if(typeof CompressionStream === 'function'){ try{ body = 'gz:' + await gzipBase64(json); }catch(_){ body = json; } }
+  await fetch(SECURE_INTAKE_URL + encodeURIComponent(intakeToken), {
+    method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body
+  });
+}
+
 /* בית ספר מה-URL (קישור קבוע לכל בי"ס) */
 const preSchool = params.get('school') || '';
 const preCity   = params.get('city') || '';
@@ -604,6 +623,8 @@ $('#form').addEventListener('submit',async e=>{
       headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
       body:new URLSearchParams({ action:'intakeSubmit', school:payload.school, json:JSON.stringify(payload) }).toString()
     });
+    /* קישור אישי מ"קליטת בתי ספר" ב-HOPA Secure (?t=): התשובות נכנסות גם לכרטיס של בית הספר שם */
+    if(intakeToken){ try{ await sendToSecure(payload); }catch(_){} }
     /* no-cors לא מחזיר תשובה — מניחים הצלחה ומשקפים תודה */
     try{ localStorage.setItem('hopa_intake_'+payload.school, JSON.stringify(payload)); }catch(_){}
     showThanks();
