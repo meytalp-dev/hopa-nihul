@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הופה · היכרות עם תוכנית הבוגרים</title>
+<meta name="description" content="מצגת היכרות: מה זו הופה ואיך העבודה נראית בפועל בבית הספר">
+<link rel="icon" href="hopa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#E8348A; --pinkd:#C2185B; --pinks:#FCE7F2;
+  --yel:#FFF200; --yeld:#FFD500; --yels:#FFFCE6;
+  --ink:#141414; --ink2:#4a4a4a; --line:#ececec; --bg:#ffffff;
+  --green:#3BA55C; --blue:#3D7DD8; --orange:#F5A623; --purple:#7E57C2; --gray:#9a9a9a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1b1b1b;color:var(--ink);font-family:Rubik,system-ui,sans-serif}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== במה ===== */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+.s{position:absolute;inset:0;background:var(--bg);padding:120px 150px 110px;display:none;flex-direction:column;overflow:hidden}
+.s.on{display:flex}
+.s:not(.cover):not(.end){justify-content:center}
+.s::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:linear-gradient(90deg,var(--yel),var(--pink))}
+.kick{position:absolute;top:44px;right:150px;font-size:20px;font-weight:600;color:var(--pink);letter-spacing:.5px}
+.num{position:absolute;top:44px;left:150px;font-size:20px;color:#999}
+.brand{position:absolute;bottom:34px;right:150px;display:flex;align-items:center;gap:12px;font-size:18px;color:#777}
+.brand img{height:40px}
+h1{font-size:104px;line-height:1.02;font-weight:900;margin:0}
+h2{font-size:70px;line-height:1.08;font-weight:800;margin:0 0 18px}
+.lead{font-size:34px;line-height:1.45;color:var(--ink2);margin:0 0 36px;max-width:1450px}
+.hl{background:linear-gradient(transparent 58%,var(--yel) 58%);padding:0 6px}
+.pk{color:var(--pink)}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* כרטיסים */
+.cards{display:grid;gap:28px}
+.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:0;left:0;height:9px;background:var(--bc,var(--pink))}
+.card h3{font-size:34px;margin:6px 0 12px;font-weight:800;display:flex;align-items:center;gap:14px}
+.card h3 svg.ic{font-size:44px;color:var(--bc,var(--pink))}
+.card p{font-size:27px;line-height:1.45;margin:0;color:var(--ink2)}
+.card ul{margin:0;padding:0 26px 0 0;font-size:26px;line-height:1.5;color:var(--ink2)}
+.pill{display:inline-block;padding:8px 20px;border-radius:99px;font-size:22px;font-weight:700;background:var(--pinks);color:var(--pinkd)}
+
+/* פתיחה */
+.cover{background:var(--yel);justify-content:center}
+.cover::before{display:none}
+.cover>.logo,.cover>h1,.cover>.sub,.cover>.who{position:relative;z-index:1}
+.cover .logo{height:150px;margin-bottom:50px;align-self:flex-start}
+.cover h1{font-size:120px}
+.cover .sub{font-size:42px;margin-top:28px;font-weight:500}
+.cover .who{margin-top:70px;font-size:30px;display:flex;gap:18px;align-items:center}
+.cover .who b{background:#141414;color:var(--yel);padding:10px 24px;border-radius:99px;font-weight:700}
+.sun{position:absolute;left:-160px;bottom:-200px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 31%),repeating-conic-gradient(var(--yeld) 0 8deg,transparent 8deg 18deg);opacity:.75;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* קלפים */
+.deckcards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;flex:1;margin-top:10px}
+.fc{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;font:inherit;text-align:inherit;min-height:300px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:30px}
+.fc .f{background:var(--pink);color:#fff;align-items:center;justify-content:center;gap:16px;box-shadow:0 10px 30px rgba(232,52,138,.25)}
+.fc:nth-child(even) .f{background:#141414;color:var(--yel)}
+.fc .f .n{font-size:110px;font-weight:900;line-height:1}
+.fc .f .t{font-size:24px;font-weight:600;opacity:.9}
+.fc .b{background:var(--yels);border:3px solid var(--yeld);transform:rotateY(180deg);justify-content:center}
+.fc .b .n{font-size:20px;font-weight:800;color:var(--pink);margin-bottom:10px}
+.fc .b p{font-size:29px;line-height:1.38;font-weight:600;margin:0}
+
+/* הבעיה */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:20px}
+.stat{border-radius:28px;padding:40px 38px;background:var(--pinks)}
+.stat:nth-child(2){background:var(--yels)}
+.stat:nth-child(3){background:#f3f3f3}
+.stat b{display:block;font-size:92px;font-weight:900;line-height:1;color:var(--pinkd)}
+.stat:nth-child(2) b{color:#141414}
+.stat span{display:block;font-size:28px;line-height:1.4;margin-top:14px;color:var(--ink2)}
+.src{font-size:20px;color:#888;margin-top:26px}
+
+/* הרצף */
+.rail{position:relative;margin:50px 0 40px;height:150px}
+.rail .seg{position:absolute;top:58px;height:34px;border-radius:99px}
+.rail .a{right:0;width:50%;background:var(--pink)}
+.rail .z{left:0;width:50%;background:var(--yel);border:2px solid var(--yeld)}
+.rail .tick{position:absolute;top:0;font-size:40px;font-weight:900;transform:translateX(50%)}
+.rail .tick.r{right:0;transform:none}.rail .tick.l{left:0;transform:none}.rail .tick.m{right:50%}
+.rail .hand{position:absolute;right:50%;top:44px;transform:translateX(50%);width:64px;height:64px;border-radius:50%;background:#141414;color:var(--yel);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 0 10px #fff}
+.rail .lbl{position:absolute;top:112px;font-size:28px;font-weight:700}
+.rail .lbl.r{right:0}.rail .lbl.l{left:0}
+.quote{font-size:44px;font-weight:800;line-height:1.3;border-right:12px solid var(--pink);padding:6px 34px 6px 0;margin-top:30px}
+
+/* מספרים */
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.big3 div{text-align:center;padding:50px 20px;border-radius:30px;background:#141414;color:#fff}
+.big3 div:nth-child(2){background:var(--pink)}
+.big3 div:nth-child(3){background:var(--yel);color:#141414}
+.big3 b{display:block;font-size:150px;font-weight:900;line-height:1}
+.big3 span{display:block;font-size:32px;margin-top:16px;font-weight:500}
+
+/* וידאו */
+.vid{flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px}
+.vid video{max-height:700px;width:auto;max-width:100%;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.25);background:#000;display:block}
+.vwrap{position:relative;display:inline-block;max-width:100%}
+.cap{position:absolute;right:50%;transform:translateX(50%);bottom:84px;max-width:88%;width:max-content;text-align:center;direction:rtl;font-size:36px;font-weight:700;line-height:1.35;color:#fff;background:rgba(20,20,20,.86);padding:10px 26px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .25s}
+.cap.on{opacity:1}
+
+/* רמזור */
+.flow{display:flex;align-items:stretch;gap:22px;margin:16px 0 26px}
+.flow .st2{flex:1;border-radius:24px;background:#f6f6f6;padding:28px 28px;font-size:26px;line-height:1.4}
+.flow .st2 b{display:flex;align-items:center;gap:12px;font-size:32px;margin-bottom:8px}
+.flow .st2 b svg{font-size:40px;color:var(--pink)}
+.flow .arr{display:flex;align-items:center;font-size:44px;color:var(--pink)}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.light{border-radius:22px;padding:24px 26px;border:3px solid var(--lc);background:#fff}
+.light h4{margin:0 0 8px;font-size:30px;display:flex;align-items:center;gap:12px}
+.light h4 i{width:30px;height:30px;border-radius:50%;background:var(--lc);display:inline-block}
+.light p{margin:0;font-size:23px;line-height:1.42;color:var(--ink2)}
+.note-line{margin-top:24px;font-size:25px;display:flex;align-items:center;gap:14px;color:var(--ink2)}
+.note-line svg{font-size:34px;color:var(--pink)}
+
+/* בוגרים */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.lv{border-radius:24px;padding:28px 30px;background:var(--lb)}
+.lv h4{margin:0 0 10px;font-size:31px;display:flex;align-items:center;gap:12px}
+.lv h4 i{width:24px;height:24px;border-radius:50%;background:var(--lc)}
+.lv p{margin:0;font-size:25px;line-height:1.42}
+.junc{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap}
+.junc span{display:flex;align-items:center;gap:12px;padding:16px 26px;border-radius:99px;background:#141414;color:#fff;font-size:26px;font-weight:600}
+.junc span svg{color:var(--yel);font-size:32px}
+
+/* מי מחזיק מה */
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1;margin-top:10px}
+.who3 .card{display:flex;flex-direction:column}
+.who3 .role{font-size:24px;font-weight:700;color:var(--bc);margin-bottom:6px}
+
+/* הוכחה */
+.proof{background:#141414;color:#fff}
+.proof h2{color:#fff}
+.proof .lead{color:#cfcfcf}
+.odo{display:flex;align-items:center;gap:70px;margin-top:30px}
+.odo .v{font-size:240px;font-weight:900;line-height:1}
+.odo .v.from{color:#777;text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:14px}
+.odo .v.to{color:var(--yel)}
+.odo .cap{font-size:28px;color:#cfcfcf;margin-top:10px}
+.odo .arr{font-size:90px;color:var(--pink)}
+.proof .num{color:#888}.proof .brand{display:none}
+
+/* דרישות */
+.asks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;margin:10px 0 30px;padding:0;list-style:none}
+.asks li{display:flex;gap:18px;align-items:flex-start;font-size:29px;line-height:1.4;padding:22px 26px;border-radius:22px;background:#f6f6f6}
+.asks li svg{font-size:40px;color:var(--pink);margin-top:2px}
+.backcard{display:flex;align-items:center;gap:26px;padding:28px 34px;border-radius:26px;background:var(--yels);border:3px dashed var(--yeld);font-size:31px;font-weight:600}
+.backcard svg{font-size:54px;color:var(--pink)}
+
+/* צעד הבא */
+.next{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;flex:1;align-items:center}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:24px;align-items:flex-start}
+.step .k{flex:none;width:70px;height:70px;border-radius:50%;background:var(--pink);color:#fff;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step h3{margin:4px 0 6px;font-size:34px}
+.step p{margin:0;font-size:26px;line-height:1.42;color:var(--ink2)}
+.qrbox{background:#fff;border:3px solid #141414;border-radius:30px;padding:34px;text-align:center}
+.qrbox svg{width:330px;height:330px;display:block;margin:0 auto 18px}
+.qrbox b{font-size:30px;display:block}
+.qrbox a{font-size:21px;color:var(--pinkd);word-break:break-all}
+
+/* סיום */
+.end{background:var(--pink);color:#fff;justify-content:center}
+.end::before{display:none}
+.end h1{font-size:110px}
+.end .tag{font-size:40px;margin:18px 0 60px;font-weight:500}
+.end .ppl{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:1400px}
+.end .p{background:#fff;color:#141414;border-radius:28px;padding:32px 36px}
+.end .p b{font-size:36px;display:block}
+.end .p span{display:block;font-size:24px;color:var(--ink2);margin:4px 0 14px}
+.end .p a{display:block;font-size:24px;color:var(--pinkd);text-decoration:none;margin-top:6px}
+.end .site{margin-top:30px;display:inline-flex;align-items:center;gap:34px;background:var(--yel);color:#141414;padding:34px 56px;border-radius:40px;font-size:44px;font-weight:800;text-decoration:none;align-self:flex-start}
+.end .site img{height:130px}
+.end .kick,.end .num,.end .brand{color:#fff}
+
+/* מערכת ואתר: צילום + רשימה */
+.shot2{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center;flex:1}
+.frame{border-radius:22px;overflow:hidden;border:3px solid #141414;box-shadow:0 18px 50px rgba(0,0,0,.16);background:#fff}
+.frame .bar{height:34px;background:#141414;display:flex;align-items:center;gap:8px;padding:0 16px}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#555}
+.frame .bar i:first-child{background:var(--pink)}.frame .bar i:nth-child(2){background:var(--yel)}
+.frame img{display:block;width:100%}
+.stack2{display:flex;flex-direction:column;gap:22px}
+.stack2 .frame{border-width:2px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.stack2 .frame img{max-height:300px;object-fit:cover;object-position:top}
+.nw{white-space:nowrap}
+.ticks{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:18px}
+.ticks li{font-size:29px;line-height:1.4;padding-right:46px;position:relative}
+.ticks li::before{content:"";position:absolute;right:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--yel);box-shadow:inset 0 0 0 7px var(--pink)}
+.ticks b{font-weight:800}
+.golink{display:inline-flex;align-items:center;gap:12px;background:#141414;color:var(--yel);text-decoration:none;font-size:26px;font-weight:800;padding:16px 30px;border-radius:99px;align-self:flex-start}
+.golink svg{font-size:30px}
+.mini{font-size:20px;color:#888;margin-top:14px}
+.sideqr{display:flex;gap:22px;align-items:center;margin-top:8px}
+.sideqr svg{width:150px;height:150px;flex:none;border:2px solid #141414;border-radius:14px;padding:6px;background:#fff}
+.sideqr span{font-size:22px;line-height:1.4;color:var(--ink2)}
+
+/* הכשרת רכזים */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:6px 0 30px}
+.mt{border-radius:26px;padding:28px 30px;background:#f6f6f6;position:relative}
+.mt .d{display:inline-block;font-size:20px;font-weight:800;background:#141414;color:var(--yel);padding:5px 16px;border-radius:99px;margin-bottom:12px}
+.mt h3{font-size:31px;margin:0 0 8px;font-weight:800}
+.mt p{font-size:23px;line-height:1.45;margin:0;color:var(--ink2)}
+.mt:nth-child(2){background:var(--pinks)}.mt:nth-child(2) .d{background:var(--pink);color:#fff}
+.kit{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:stretch}
+.chal{background:var(--pink);color:#fff;border-radius:26px;padding:28px 34px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-1.2deg);box-shadow:0 14px 34px rgba(232,52,138,.28)}
+.chal small{font-size:19px;font-weight:700;opacity:.85}
+.chal p{font-size:31px;font-weight:800;line-height:1.35;margin:8px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-content:center}
+.tools span{font-size:23px;font-weight:700;padding:12px 22px;border-radius:99px;background:var(--yels);border:2px solid var(--yeld)}
+
+/* 8 הרכיבים */
+.r8{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px}
+.r8 div{border-radius:24px;padding:24px 26px;background:#fff;border:3px solid var(--c);position:relative}
+.r8 b{display:block;font-size:54px;font-weight:900;color:var(--c);line-height:1}
+.r8 h3{font-size:29px;margin:8px 0 4px;font-weight:800}
+.r8 p{font-size:21px;margin:0;color:var(--ink2)}
+.game .brand{display:none}
+.r8 em{position:absolute;top:18px;right:22px;font-style:normal;font-size:17px;font-weight:800;background:var(--yel);padding:3px 12px;border-radius:99px}
+.r8note{margin-top:28px;font-size:28px;font-weight:600}
+
+/* המשחק בשקף */
+.s.game{padding:96px 70px 60px}
+.gwrap{display:grid;grid-template-columns:1fr 250px;gap:26px;flex:1;min-height:0}
+.gwrap iframe{width:100%;height:100%;border:3px solid #141414;border-radius:20px;background:#fff}
+.gside{display:flex;flex-direction:column;gap:18px;justify-content:center;text-align:center}
+.gside svg{width:220px;height:220px;margin:0 auto;border:2px solid #141414;border-radius:16px;padding:8px;background:#fff}
+.gside b{font-size:24px}
+.gside span{font-size:19px;color:var(--ink2);line-height:1.4}
+.gmob{display:none}
+
+/* מדידה */
+.m4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:6px 0 30px}
+.m4 div{border-radius:26px;padding:28px 26px;background:#141414;color:#fff}
+.m4 div:nth-child(2){background:var(--pink)}
+.m4 div:nth-child(3){background:var(--yel);color:#141414}
+.m4 div:nth-child(4){background:#f3f3f3;color:#141414}
+.m4 b{display:block;font-size:22px;font-weight:700;opacity:.8;margin-bottom:10px}
+.m4 p{font-size:29px;line-height:1.35;margin:0;font-weight:800}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.how div{font-size:25px;line-height:1.4;padding:22px 26px;border-radius:22px;border:2px solid var(--line)}
+.how div b{display:block;font-size:27px;margin-bottom:4px}
+
+
+/* מושן */
+.s.on .a1{animation:up .7s both cubic-bezier(.2,.8,.2,1)}
+.s.on .st{animation:up .7s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--b,.3s) + var(--d,0) * .12s)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on .a1,.s.on .st{animation:none}.sun{animation:none}.fc .in{transition:none}}
+
+/* פקדים */
+#ctl{position:fixed;bottom:16px;left:16px;display:flex;gap:8px;z-index:20;opacity:.35;transition:opacity .2s}
+#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{border:0;background:rgba(255,255,255,.92);color:#141414;border-radius:12px;height:42px;min-width:42px;padding:0 12px;font:600 15px Rubik,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;gap:6px}
+#ctl button svg{font-size:20px}
+#bar{position:fixed;top:0;right:0;left:0;height:4px;z-index:21}
+#bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s;margin-right:0}
+#notes{position:fixed;right:20px;left:20px;bottom:70px;max-height:42vh;overflow:auto;background:#fff;border:3px solid var(--pink);border-radius:20px;padding:18px 24px 18px 60px;box-shadow:0 16px 50px rgba(0,0,0,.3);z-index:22;display:none;font-size:19px;line-height:1.55}
+#notes.on{display:block}
+#notes h4{margin:0 0 6px;color:var(--pink);font-size:16px}
+#notes .x{position:absolute;left:14px;top:12px;border:0;background:var(--pinks);color:var(--pinkd);font-size:20px;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.who-say{display:inline-block;background:var(--yel);color:#141414;font-weight:700;padding:2px 12px;border-radius:99px;font-size:.85em;margin-bottom:6px}
+.nt{display:none}
+
+/* מסך מעביר/ה */
+body.pres #stage,body.pres #ctl,body.pres #bar{display:none}
+#pv{display:none}
+body.pres{background:#f4f4f4;overflow:auto;height:auto}
+body.pres #pv{display:block;padding:24px;direction:rtl;max-width:1000px;margin:0 auto}
+#pv .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:18px;color:#555}
+#pv .top b{font-size:28px;color:#141414}
+#pv .now{background:#fff;border-radius:18px;padding:22px 26px;border-top:8px solid var(--pink);font-size:21px;line-height:1.6}
+#pv .now h3{margin:0 0 10px;font-size:26px}
+#pv .nx{margin-top:14px;background:#fff;border-radius:14px;padding:14px 20px;color:#666;font-size:18px}
+#pv .btns{display:flex;gap:10px;margin-top:16px}
+#pv .btns button{flex:1;height:56px;border:0;border-radius:14px;font:700 20px Rubik,sans-serif;cursor:pointer;background:#141414;color:#fff}
+#pv .btns button+button{background:var(--pink)}
+
+/* ===== נייד / מסך צר: גלילה ===== */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  html,body{height:auto;background:#fff}
+  #stage{position:static;display:block;overflow:visible}
+  #deck{width:auto;height:auto;transform:none!important}
+  .s{position:relative;display:flex;inset:auto;padding:58px 16px 64px;min-height:0;border-bottom:10px solid #f1f1f1}
+  .s .a1,.s .st{animation:none!important}
+  .kick{top:24px;right:16px;font-size:14px}
+  .num{top:24px;left:16px;font-size:13px}
+  .brand{bottom:16px;right:16px;font-size:13px}.brand img{height:26px}
+  h1,.cover h1,.end h1{font-size:40px}
+  h2{font-size:30px}
+  .lead{font-size:18px;margin-bottom:20px}
+  .cover{padding-top:70px;padding-bottom:90px}.cover .logo{height:70px;margin-bottom:26px}.cover .sub{font-size:20px}.cover .who{font-size:16px;margin-top:30px;flex-wrap:wrap}
+  .sun{width:340px;height:340px;left:-120px;bottom:-140px}
+  .cards.c3,.cards.c4,.cards.c2,.stats,.big3,.lights,.levels,.who3,.asks,.next,.end .ppl{grid-template-columns:1fr;gap:14px}
+  .deckcards{grid-template-columns:1fr 1fr;gap:12px}
+  .fc{min-height:190px}
+  .fc .f .n{font-size:56px}.fc .f .t{font-size:14px}
+  .fc .b{padding:16px}.fc .b p{font-size:16px}.fc .b .n{font-size:13px}
+  .card{padding:22px 20px}.card h3{font-size:21px}.card h3 svg.ic{font-size:28px}.card p,.card ul{font-size:16px}
+  .stat{padding:22px}.stat b{font-size:48px}.stat span{font-size:16px}
+  .src{font-size:13px}
+  .rail{height:120px;margin:24px 0}.rail .tick{font-size:22px}.rail .seg{top:40px;height:22px}.rail .hand{top:30px;width:44px;height:44px;font-size:22px;box-shadow:0 0 0 6px #fff}.rail{height:auto;padding-top:82px}.rail .lbl{position:static;display:block;font-size:15px;margin-top:4px}.rail .lbl.r::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin-left:8px}.rail .lbl.l::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--yeld);margin-left:8px}
+  .quote{font-size:21px;border-right-width:6px;padding-right:16px}
+  .big3 div{padding:22px}.big3 b{font-size:64px}.big3 span{font-size:17px}
+  .vid video{max-height:none;width:100%}.vwrap{width:100%}
+  .cap{font-size:14px;bottom:52px;padding:5px 10px;border-radius:8px}
+  .flow{flex-direction:column;gap:10px}.flow .arr{justify-content:center;transform:rotate(-90deg);font-size:28px}
+  .flow .st2{font-size:16px;padding:18px}.flow .st2 b{font-size:20px}
+  .light{padding:16px}.light h4{font-size:20px}.light p{font-size:15px}
+  .note-line{font-size:15px}
+  .lv{padding:18px}.lv h4{font-size:20px}.lv p{font-size:16px}
+  .junc span{font-size:15px;padding:10px 16px}
+  .who3 .role{font-size:15px}
+  .odo{gap:8px;flex-direction:column;align-items:flex-start}.odo .arr{transform:rotate(-90deg)}.odo .v{font-size:96px}.odo .arr{font-size:44px}.odo .cap{font-size:15px}
+  .asks li{font-size:16px;padding:14px}.asks li svg{font-size:26px}
+  .backcard{font-size:17px;padding:18px}.backcard svg{font-size:34px}
+  .step .k{width:44px;height:44px;font-size:22px}.step h3{font-size:20px}.step p{font-size:16px}
+  .qrbox svg{width:200px;height:200px}.qrbox b{font-size:18px}.qrbox a{font-size:14px}
+  .end .tag{font-size:20px;margin-bottom:26px}.end .p{padding:20px}.end .p b{font-size:22px}.end .p span,.end .p a{font-size:16px}
+  .end .site{font-size:18px;padding:12px 22px}.end .site img{height:28px}
+  .shot2,.route,.kit,.r8,.m4,.how,.gwrap{grid-template-columns:1fr;gap:14px}
+  .ticks li{font-size:16px;padding-right:30px}.ticks li::before{width:18px;height:18px;top:3px;box-shadow:inset 0 0 0 5px var(--pink)}
+  .golink{font-size:16px;padding:12px 20px}.mini{font-size:13px}
+  .sideqr svg{width:100px;height:100px}.sideqr span{font-size:14px}
+  .mt{padding:18px}.mt .d{font-size:13px}.mt h3{font-size:20px}.mt p{font-size:15px}
+  .chal{padding:18px;transform:none}.chal small{font-size:13px}.chal p{font-size:18px}
+  .tools span{font-size:14px;padding:8px 14px}
+  .r8{grid-template-columns:1fr 1fr;gap:10px}.r8 div{padding:14px}.r8 b{font-size:30px}.r8 h3{font-size:17px}.r8 p{font-size:13px}.r8 em{font-size:11px;top:10px;left:10px}
+  .r8note{font-size:16px}
+  .s.game{padding:58px 16px 64px}
+  .gwrap iframe,.gside{display:none}
+  .gmob{display:inline-flex}
+  .m4 div{padding:18px}.m4 b{font-size:13px}.m4 p{font-size:18px}
+  .how div{font-size:15px;padding:14px}.how div b{font-size:17px}
+  #ctl,#bar,#notes{display:none!important}
+  .nt{display:block;margin-top:22px;background:var(--yels);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55;color:#141414}
+  .nt summary{cursor:pointer;font-weight:700;color:var(--pinkd)}
+  .end .nt,.proof .nt{background:#fff}
+}
+
+/* ===== מצב הדפסת קלפים (?print=cards) ===== */
+#printSheet{display:none}
+body.printmode{background:#eee;height:auto}
+body.printmode #stage,body.printmode #ctl,body.printmode #bar,body.printmode #notes{display:none!important}
+body.printmode #printSheet{display:block}
+.ph{max-width:210mm;margin:16px auto;padding:0 16px;font-size:16px;direction:rtl;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ph button{border:0;background:var(--pink);color:#fff;font:700 16px Rubik,sans-serif;padding:12px 22px;border-radius:12px;cursor:pointer}
+.sheet{width:210mm;height:297mm;margin:0 auto 16px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.pc{border:1px dashed #bbb;padding:9mm 9mm 7mm;display:flex;flex-direction:column;position:relative}
+.pc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}
+.pc .top b{width:11mm;height:11mm;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.pc:nth-child(even) .top b{background:#141414;color:var(--yel)}
+.pc .top img{height:8mm}
+.pc p{margin:0;font-size:21px;line-height:1.42;font-weight:600;flex:1;display:flex;align-items:center}
+.pc .bot{font-size:11px;color:#888}
+@media (max-width:860px){.sheet{width:100%;height:auto;grid-template-columns:1fr;grid-template-rows:none}.pc{min-height:150px}}
+@media print{
+  @page{size:A4;margin:0}
+  body.printmode{background:#fff}
+  .ph{display:none}
+  .sheet{box-shadow:none;margin:0;width:210mm;height:297mm;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"><i></i></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 פתיחה -->
+<section class="s cover" data-k="היכרות">
+  <div class="sun" aria-hidden="true"></div>
+  <img class="logo a1" src="hopa-logo.png" alt="Hopa!">
+  <h1 class="a1">תוכנית הבוגרים של הופה<br>מלווים את הצעירים <span class="pk">עד גיל 26</span></h1>
+  <div class="sub a1">מפגש היכרות עם מנהלות ומנהלי בתי ספר</div>
+  <template class="notes"><span class="who-say">לירון (הצעה)</span><br>פתיחה קצרה: תודה, מי אנחנו, ומה יהיה בשעה ורבע: היכרות, המערכת והכלים, משחק קצר שבו בונים תוכנית עבודה, ושאלות. "נתחיל דווקא מכם: יש לנו קלפים". עוד לא מסבירים מה זו הופה.</template>
+</section>
+
+<!-- 2 קלפים -->
+<section class="s" data-k="נתחיל מכם">
+  <h2 class="a1">שלפו קלף</h2>
+  <p class="lead a1">כל קלף הוא רגע שקורה בכל בית ספר. בחרו אחד, ואמרו בחצי דקה: <span class="hl">זה קורה אצלי?</span></p>
+  <div class="deckcards" id="flipCards"></div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>לוחצים על קלף כדי להפוך אותו. 3–4 מנהלים עונים, לא יותר מ-8 דקות. לא עונים להם עדיין. רושמים לעצמנו מה עלה, ובשקף "מה זה דורש מכם" חוזרים אליהם. אם יש קלפים מודפסים: כל מנהל/ת שולף/ת קלף מהערימה.</template>
+</section>
+
+<!-- 4 מה זו הופה -->
+<section class="s" data-k="מה זו הופה">
+  <h2 class="a1">ליווי בוגרים, מסוף י״ב ועד 26</h2>
+  <p class="lead a1">עמותת הופה בונה עם בית הספר ליווי לבוגרים שלו: קשר אישי, חיבור להזדמנויות ולמענים, ומעקב לאורך הצמתים, בשילוב של קשר אנושי ותשתית חכמה.</p>
+  <div class="rail a1" aria-hidden="true">
+    <div class="seg" style="left:0;right:0;background:linear-gradient(270deg,var(--pink),var(--yel))"></div>
+    <div class="tick r ltr">18</div><div class="tick m ltr">21</div><div class="tick l ltr">26</div>
+    <div class="lbl r">סוף י״ב · קליטת המחזור</div>
+    <div class="lbl l">שירות, לימודים, עבודה</div>
+  </div>
+  <div class="quote a1">רוב התוכניות נגמרות בסוף י״ב.<br>אצלנו זו <span class="hl">נקודת התחלה</span>.</div>
+  <template class="notes"><span class="who-say">לירון (הצעה)</span><br>המסר: בית הספר לא "משחרר" את הבוגרים בטקס. הרכז/ת ממשיך/ה להיות הכתובת שלהם עד גיל 26.</template>
+</section>
+
+<!-- 5 היקף -->
+<section class="s" data-k="איפה אנחנו היום">
+  <h2 class="a1">הופה היום</h2>
+  <div class="big3">
+    <div class="st"><b class="ltr">28</b><span>בתי ספר בפריסה ארצית</span></div>
+    <div class="st"><b class="ltr">3,000+</b><span>בוגרים</span></div>
+    <div class="st"><b class="ltr">600+</b><span>מענים במאגר הארצי</span></div>
+  </div>
+  <p class="lead a1" style="margin-top:44px">ובתהליכי קליטה של בתי ספר נוספים.</p>
+  <template class="notes"><span class="who-say">לירון (הצעה)</span><br>הנוסח המאושר: "28 בתי ספר בפריסה ארצית, מעל 3,000 בוגרים, ובתהליכי קליטה של בתי ספר נוספים". אם ישאלו: להופה יש גם תוכנית למניעת נשירה (14–18), אבל היא לא חלק מהמפגש הזה.</template>
+</section>
+
+<!-- 6 וידאו -->
+<section class="s" data-k="איך זה עובד">
+  <h2 class="a1">דקה וחצי: הסיפור של נועה</h2>
+  <div class="vid a1"><div class="vwrap"><video id="eich" controls controlsList="nofullscreen" disablePictureInPicture preload="metadata" playsinline src="video/hopa-noa.mp4"></video><div class="cap" id="cap" aria-live="polite"></div></div></div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>הסיפור של נועה, מסוף י״ב ועד 26, בדקה וחצי. מוזיקה וטקסט על המסך, בלי קריינות. נועה היא דמות להמחשה, וזה כתוב בסרטון. למסך מלא משתמשים במקש F של המצגת. אחרי הסרטון אפשר לשאול: "איפה בסיפור הזה בית הספר שלכם נמצא היום?"</template>
+</section>
+
+<!-- 8 18-26 -->
+<section class="s" data-k="ליווי בוגרים · 18–26">
+  <h2 class="a1">אחרי הטקס: לבוגר יש <span class="pk">כתובת קבועה</span></h2>
+  <p class="lead a1">רכז/ת הבוגרים של בית הספר הוא המבוגר המשמעותי שלא נעלם. הוא יוזם קשר, מחבר להזדמנויות ולא מוותר, מסוף י״ב ועד גיל 26.</p>
+  <div class="levels">
+    <div class="lv st" style="--lb:#eef8f1;--lc:var(--green)"><h4><i></i>מרחוק</h4><p>כל הבוגרים: 3 שיחות יזומות בשנה, ברכות וקבוצת מחזור.</p></div>
+    <div class="lv st" style="--lb:#fff5e6;--lc:var(--orange)"><h4><i></i>מקרוב</h4><p>לפני מעבר או כשמשהו עלה: שיחה אחת בחודש.</p></div>
+    <div class="lv st" style="--lb:#fdecec;--lc:#E53935"><h4><i></i>בפעולה</h4><p>צורך ממשי: ליווי צמוד, סנגור ומול גורמים, עד שהצורך נענה.</p></div>
+  </div>
+  <div class="junc">
+    <span class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg> סיום י״ב</span>
+    <span class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg> גיוס או שירות</span>
+    <span class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.88a.5.5 0 0 1-.6.49L5 20V5.6a1 1 0 0 1 .8-1l6.5-1.4a.5.5 0 0 1 .7.4z"/></svg> שחרור</span>
+    <span class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> לימודים ועבודה</span>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>הרמה נקבעת מחדש בכל מעבר. שיחת מעקב היא כ-15 דקות, ונפתחת ב"נוח לך לדבר עכשיו?". חיבור למענה בלי מעקב לא נחשב: סוגרים מעגל.</template>
+</section>
+
+<!-- 9 מי מחזיק מה -->
+<section class="s" data-k="מי מחזיק מה">
+  <h2 class="a1">שלושה שותפים, ותפקיד ברור לכל אחד</h2>
+  <div class="who3">
+    <div class="card st" style="--bc:var(--pink)"><div class="role">הרכז/ת בבית הספר</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg> הקשר האנושי</h3><ul><li>מכיר/ה את הבוגרים בשם, עוד מי״ב</li><li>מוביל/ה את שאלון המיפוי והשיחות</li><li>מחבר/ת למענים וסוגר/ת מעגל</li></ul></div>
+    <div class="card st" style="--bc:#141414"><div class="role">הנהלת בית הספר</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> הגיבוי</h3><ul><li>שעות לרכז/ת ומקום בתוכנית העבודה</li><li>זמן עם שכבת י״ב לפני היציאה</li><li>החלטה בצוות, לא רק של המנהל/ת</li></ul></div>
+    <div class="card st" style="--bc:var(--yeld)"><div class="role">מטה הופה</div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg> הכלים והעורף</h3><ul><li>הכשרה וזום רכזים חודשי</li><li>המערכת, השאלונים ומאגר המענים</li><li>רכז מענים במטה לשאלות קשות</li></ul></div>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>הכשל הנפוץ: כולם חושבים שמישהו אחר מטפל. המשפט למנהלים: "הרכז/ת לא צריך/ה לדעת הכול לבד, יש מאחוריו/ה מטה".</template>
+</section>
+
+<!-- 10 מה בית הספר מקבל -->
+<section class="s" data-k="מה בית הספר מקבל">
+  <h2 class="a1">מה מקבלים בית הספר והרכז/ת</h2>
+  <div class="cards c3" style="margin-top:20px">
+    <div class="card st" style="--bc:var(--pink)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> מערכת אחת</h3><p>תיק לכל בוגר, שאלון מיפוי ותזכורות. הכול במקום אחד, לא באקסלים.</p></div>
+    <div class="card st" style="--bc:var(--yeld)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> מאגר מענים</h3><p>יותר מ-600 מענים: מלגות, זכויות, תעסוקה, לימודים ושירות, לפי אזור וגיל.</p></div>
+    <div class="card st" style="--bc:var(--green)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-2-5-4.5-5.4"/></svg> הכשרה וקהילה</h3><p>הכשרת רכזים, מפגש זום חודשי וקהילה של רכזים מכל הארץ.</p></div>
+    <div class="card st" style="--bc:var(--blue)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> ברכות בצמתים</h3><p>יום הולדת, גיוס ושחרור. הבוגר מרגיש שזוכרים אותו, והברכה יוצאת לבד.</p></div>
+    <div class="card st" style="--bc:var(--purple)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 8h6M7 11h10"/></svg> כלים לכיתה</h3><p>חוברת 8 רכיבים בליווי בוגרים: 101 רעיונות מהרכזים, רכיב אחרי רכיב. ועוד מצגת לשכבת י״ב, כרטיס כיס לשיחת בוגר וטופסי הסכמה.</p></div>
+    <div class="card st" style="--bc:var(--orange)"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> עורף מקצועי</h3><p>רכז מענים במטה לשאלות על מלגות, השכלה ומקרים מורכבים.</p></div>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>אפשר להראות כאן מסך אמיתי מ-HOPA Secure או את מצגת י״ב (yb.html), אם יש זמן. לא להיכנס לפירוט טכני.</template>
+</section>
+
+<!-- Secure -->
+<section class="s" data-k="המערכת">
+  <h2 class="a1">HOPA Secure: <span class="pk">תיק לכל בוגר</span>, במקום אחד</h2>
+  <div class="shot2">
+    <div class="stack2 a1">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/tafkidim/2-attempt.jpg" alt="מסך פנייה של בוגר במערכת, עם כפתורי ניסיתי ליצור קשר ושינוי שלב (נתוני הדגמה)"></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/tafkidim/5-history.jpg" alt="היסטוריית הטיפול בפנייה: כל שלב מתועד עם תאריך (נתוני הדגמה)"></div>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li class="st"><b>תיק בוגר:</b> פרטים, שאלון מיפוי, שיחות והערות</li>
+        <li class="st"><b>פניות בוגרים</b> בשלבים, עם תזכורת כשמשהו ממתין</li>
+        <li class="st"><b>דורשי טיפול:</b> מי חסר טלפון, מי לא דיברו איתו מזמן</li>
+        <li class="st"><b>ברכות אוטומטיות</b> ביום הולדת, בגיוס ובשחרור</li>
+        <li class="st"><b>היסטוריה מלאה:</b> כשרכז/ת מתחלף/ת, שום דבר לא הולך לאיבוד</li>
+      </ul>
+      <a class="golink a1" href="https://hopa.org.il" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>הדגמה חיה במערכת</a>
+      <div class="mini a1">הצילומים: בית ספר להדגמה, בלי בוגרים אמיתיים</div>
+    </div>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה), 5 דק'</span><br>להדגמה חיה: להיכנס מראש ולפתוח <b>רק את בית הספר להדגמה</b>. חשבון אדמין על המקרן מראה בוגרים אמיתיים. אם אין אינטרנט, הצילומים מספיקים. המסר: הרכז/ת לא עובד/ת באקסלים, והכול נשאר בבית הספר גם כשמתחלפים אנשים.</template>
+</section>
+
+<!-- האתר -->
+<section class="s" data-k="האתר ומאגר המענים">
+  <h2 class="a1">האתר של הופה: <span class="pk">כל המענים</span> במקום אחד</h2>
+  <div class="shot2">
+    <div class="frame a1"><div class="bar"><i></i><i></i><i></i></div><img src="img/amit/site.jpg" alt="דף הבית של אתר הופה: כל המענים, המלגות וההזדמנויות לצעירים בגילאי 14–26"></div>
+    <div>
+      <ul class="ticks">
+        <li class="st"><b>מלגות, זכויות, תעסוקה, לימודים ושירות,</b> <span class="nw">לגילאי <span class="ltr">14–26</span></span></li>
+        <li class="st"><b>חיפוש לפי אזור וגיל:</b> הבוגר מוצא לבד, הרכז/ת שולח/ת קישור</li>
+        <li class="st"><b>מתעדכן כל הזמן,</b> עם תאריכי הרשמה</li>
+        <li class="st"><b>פתוח לכולם ובחינם,</b> גם לבוגרים ולהורים</li>
+      </ul>
+      <div class="sideqr a1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="QR לאתר הופה"><rect width="100%" height="100%" fill="#fff"/><path stroke="#141414" d="M2 2.5h7m2 0h2m1 0h1m1 0h1m3 0h7m-25 1h1m5 0h1m2 0h1m1 0h1m6 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h5m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h2m2 0h1m2 0h2m-16 1h2m3 0h1m2 0h3m1 0h4m1 0h2m1 0h1m-22 1h1m1 0h1m4 0h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h2m-23 1h1m3 0h1m3 0h1m1 0h5m2 0h4m1 0h1m-25 1h1m1 0h1m1 0h1m2 0h1m3 0h1m3 0h1m1 0h2m1 0h2m-22 1h2m1 0h1m1 0h3m3 0h1m1 0h3m2 0h2m4 0h1m-24 1h1m3 0h1m5 0h1m1 0h1m1 0h5m3 0h2m-25 1h2m2 0h4m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h1m-22 1h1m1 0h1m1 0h1m1 0h4m1 0h3m2 0h3m-22 1h3m3 0h1m1 0h2m3 0h2m1 0h5m2 0h1m-16 1h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m-25 1h7m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m2 0h1m5 0h2m3 0h1m2 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h6m2 0h2m-25 1h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h2m2 0h1m1 0h2m-24 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h2m-25 1h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m-21 1h7m4 0h3m1 0h2m1 0h1m2 0h1m2 0h1"/></svg><span>סרקו ונסו עכשיו:<br><a href="https://hopa.org.il" target="_blank" rel="noopener" class="ltr" style="color:var(--pinkd)">hopa.org.il</a></span></div>
+    </div>
+  </div>
+  <template class="notes"><span class="who-say">לירון (הצעה), 4 דק'</span><br>לבקש מהמנהלים לסרוק ולחפש מענה אחד לבוגר שהם מכירים. שימו לב: האתר כותב "יותר מ-1000 תוכניות", ובשקף "הופה היום" כתוב 600+ מענים במאגר. כדאי להחליט איזה מספר אומרים.</template>
+</section>
+
+<!-- הכשרת רכזים -->
+<section class="s" data-k="הכשרת רכזים">
+  <h2 class="a1">הכשרת רכזים: <span class="pk">ככה זה נראה</span></h2>
+  <p class="lead a1" style="margin-bottom:26px">מסלול של שלושה מפגשים, שבסופו כל רכז/ת יוצא/ת עם תוכנית עבודה שנתית לבית הספר.</p>
+  <div class="route">
+    <div class="mt st"><span class="d">מפגש 1 · זום</span><h3>מה עושים בליווי</h3><p>בוגר אמיתי מספר מה עזר לו. מכירים את 8 הרכיבים, ובונים יחד צ׳ק־ליסט לשכבת י״ב.</p></div>
+    <div class="mt st"><span class="d">מפגש 2 · פנים אל פנים</span><h3>שולחנות הרעיונות</h3><p>כל שולחן מקבל רכיב וקלפי אתגר, ויש 90 שניות לזרוק רעיונות. עלו 223 רעיונות, ומהם נבנתה החוברת.</p></div>
+    <div class="mt st"><span class="d">מפגש 3 · זום</span><h3>התוכנית המלאה</h3><p>כל שולחן מציג, כל אחד לוקח מה שמתאים לו, ומפיקים מסמך תוכנית עם שורת חתימה למנהל/ת.</p></div>
+  </div>
+  <div class="kit">
+    <div class="chal st"><small>דוגמה לקלף אתגר מהמפגש</small><p>יש לי 20 דקות מול שכבת י״ב, פעם אחת בשנה. מה אני עושה בהן?</p></div>
+    <div class="tools st"><span>חוברת 8 רכיבים · 101 רעיונות</span><span>מחברת מלווה</span><span>32 קלפי אתגר</span><span>זום רכזים חודשי</span><span>כרטיס כיס לשיחת בוגר</span><span>ליווי צמוד מהמטה</span></div>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה), 5 דק'</span><br>להראות שההכשרה מעשית: הרכזים לא מקבלים הרצאה, הם בונים בעצמם. אפשר להחזיק ביד את החוברת המודפסת. מכאן עוברים ישר לשאלה "איך בונים תוכנית עבודה".</template>
+</section>
+
+<!-- 8 הרכיבים -->
+<section class="s" data-k="איך בונים תוכנית עבודה">
+  <h2 class="a1">תוכנית עבודה = <span class="pk">8 רכיבים</span> לאורך השנה</h2>
+  <div class="r8">
+    <div class="st" style="--c:#E8348A"><b class="ltr">1</b><h3>השותפים</h3><p>מי בבית הספר איתי</p></div>
+    <div class="st" style="--c:#f0a500"><b class="ltr">2</b><h3>שכבת י״ב</h3><p>לפני שהם הולכים</p></div>
+    <div class="st" style="--c:#22b573"><em>שוטף</em><b class="ltr">3</b><h3>המאגר</h3><p>רשימה שלא מתפוררת</p></div>
+    <div class="st" style="--c:#4a9fe0"><em>שוטף</em><b class="ltr">4</b><h3>הקשר השוטף</h3><p>מתי, לכמה, באיזה ערוץ</p></div>
+    <div class="st" style="--c:#9b6fd4"><b class="ltr">5</b><h3>מענים וזכויות</h3><p>מה עושים עם מה ששמענו</p></div>
+    <div class="st" style="--c:#e07a5f"><b class="ltr">6</b><h3>קהילה ואירועים</h3><p>יום בוגרים, מחזור, חוזרים</p></div>
+    <div class="st" style="--c:#2a9d8f"><em>שוטף</em><b class="ltr">7</b><h3>תיעוד ומדידה</h3><p>איך יודעים שזה עובד</p></div>
+    <div class="st" style="--c:#6a4c93"><b class="ltr">8</b><h3>מול ההנהלה</h3><p>גיבוי, תקציב ומקום בתוכנית</p></div>
+  </div>
+  <p class="r8note a1">לא עושים הכול בבת אחת: <span class="hl">בכל חודש בוחרים רכיב</span>, וחלק מהרכיבים רצים לאורך כל השנה.</p>
+  <template class="notes"><span class="who-say">מיטל (הצעה), 2 דק'</span><br>סקירה מהירה בלבד, בלי להיכנס לכל רכיב. "בואו ננסה לבנות שנה ביחד" ועוברים למשחק.</template>
+</section>
+
+<!-- המשחק -->
+<section class="s game" data-k="בונים תוכנית · משחק">
+  <div class="gwrap">
+    <iframe src="bonim-tochnit.html?embed=1" title="משחק: בונים תוכנית עבודה שנתית" loading="lazy" allow="clipboard-write"></iframe>
+    <div class="gside">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR למשחק בניית התוכנית"><rect width="100%" height="100%" fill="#fff"/><path stroke="#141414" d="M2 2.5h7m6 0h7m1 0h3m2 0h7m-33 1h1m5 0h1m6 0h3m1 0h1m2 0h5m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h2m3 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m3 0h1m3 0h4m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h2m1 0h1m1 0h9m1 0h1m-25 1h1m2 0h1m1 0h2m1 0h2m1 0h4m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m-27 1h1m1 0h3m3 0h1m2 0h2m2 0h3m1 0h1m1 0h1m1 0h4m3 0h2m-33 1h3m2 0h3m1 0h1m2 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-31 1h2m1 0h1m4 0h4m1 0h1m5 0h2m1 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m1 0h3m3 0h1m1 0h1m1 0h9m1 0h4m1 0h1m2 0h1m-33 1h1m1 0h3m2 0h3m1 0h2m1 0h4m1 0h4m1 0h1m1 0h1m1 0h2m1 0h2m-33 1h5m1 0h1m1 0h1m1 0h3m1 0h1m1 0h2m4 0h2m1 0h2m1 0h1m1 0h2m-32 1h4m5 0h3m1 0h5m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-32 1h3m2 0h3m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m-32 1h2m1 0h1m3 0h2m1 0h1m1 0h3m1 0h2m2 0h1m2 0h3m1 0h1m1 0h1m-30 1h1m2 0h1m2 0h1m1 0h4m4 0h2m2 0h1m4 0h1m4 0h3m-33 1h1m4 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m3 0h2m-33 1h1m1 0h2m1 0h2m2 0h2m1 0h1m1 0h3m4 0h1m2 0h1m6 0h2m-30 1h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m3 0h3m-33 1h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m3 0h4m2 0h4m-30 1h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h4m3 0h1m2 0h5m-21 1h3m2 0h2m1 0h1m1 0h5m1 0h1m3 0h2m2 0h1m-33 1h7m3 0h2m2 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h4m-32 1h1m5 0h1m1 0h1m3 0h2m3 0h1m1 0h3m2 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m3 0h5m2 0h1m1 0h4m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-31 1h1m1 0h3m1 0h1m3 0h2m4 0h1m6 0h2m3 0h1m3 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h10m-27 1h7m1 0h1m3 0h2m2 0h1m2 0h1m1 0h1m2 0h3m1 0h2m1 0h1"/></svg>
+      <b>בנו תוכנית לבית הספר שלכם</b>
+      <span>סרקו, גררו רעיונות לחודשים, ובסוף לחצו "הפקת התוכנית"</span>
+    </div>
+    <a class="golink gmob" href="bonim-tochnit.html">פתיחת המשחק</a>
+  </div>
+  <template class="notes"><span class="who-say">מיטל (הצעה), 15 דק'</span><br><b>2 דק':</b> מדגימים על המסך עם הקבוצה: ספטמבר, איזה רכיב? גוררים רעיון אחד. מה רץ כל השנה? (המאגר, הקשר השוטף, תיעוד)<br><b>10 דק':</b> כל מנהל/ת סורק/ת ובונה שנה לבית הספר שלו/ה. בטלפון: מקישים על רעיון ואז על חודש.<br><b>3 דק':</b> 2–3 מנהלים מראים את התוכנית: באיזה חודש מה, ומה חסר להם. התוכנית נשמרת רק בטלפון שלהם, ואפשר להדפיס או להעתיק אותה.</template>
+</section>
+
+<!-- תיעוד ומדידה -->
+<section class="s" data-k="תיעוד ומדידה">
+  <h2 class="a1">איך יודעים <span class="pk">שזה עובד</span></h2>
+  <p class="lead a1" style="margin-bottom:26px">ארבעה מדדים פשוטים, שבית הספר יכול לענות עליהם בסוף כל שנה:</p>
+  <div class="m4">
+    <div class="st"><b>קשר</b><p>כמה מהבוגרים היה איתם קשר בשנה האחרונה</p></div>
+    <div class="st"><b>מאגר חי</b><p>כמה מספרי טלפון במאגר עדיין תקינים</p></div>
+    <div class="st"><b>בדרך</b><p>כמה מהבוגרים לומדים, עובדים או משרתים</p></div>
+    <div class="st"><b>מבוגר משמעותי</b><p>"יש לי מבוגר שאכפת לו ממני": שאלה אחת בסקר השנתי</p></div>
+  </div>
+  <div class="how">
+    <div class="st"><b>כל שיחה, בקצרה</b>תאריך, מה עלה ומה סוכם. כשמתקשרים שוב, זוכרים הכול.</div>
+    <div class="st"><b>עדכון חודשי למנהל/ת</b>כמה שיחות, מה עלה ובמה צריך עזרה.</div>
+    <div class="st"><b>פעם ברבעון</b>בודקים שמי שהכי צריך באמת קיבל הכי הרבה זמן.</div>
+  </div>
+  <template class="notes"><span class="who-say">לירון (הצעה), 5 דק'</span><br>התיעוד נעשה בתוך HOPA Secure, והמספרים יוצאים ממנו. לשאול את המנהלים: "איזה מהמדדים הייתם רוצים לראות בישיבת הנהלה?"</template>
+</section>
+
+<!-- 12 מה זה דורש -->
+<section class="s" data-k="מה זה דורש מכם">
+  <h2 class="a1">מה זה דורש מבית הספר</h2>
+  <ul class="asks">
+    <li class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>רכז/ת עם שעות מוגדרות לתפקיד, וכפיפות ישירה למנהל/ת</span></li>
+    <li class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>זמן עם שכבת י״ב לפני היציאה: שיעור הכנה ושיחה עם המחנכים</span></li>
+    <li class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>ישיבת הנהלה בפתיחת השנה: תמונת הבוגרים, ההצלחות והפערים</span></li>
+    <li class="st"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>קליטת מחזור י״ב לפני הפיזור: טלפון אישי והסכמה מכל תלמיד</span></li>
+  </ul>
+  <div class="backcard a1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" transform="rotate(-8 12 12)"/><path d="M10 9h5M10 13h4"/></svg><span>חוזרים לקלף ששלפתם בהתחלה: מה מכל זה היה משנה אותו?</span></div>
+  <template class="notes"><span class="who-say">מיטל (הצעה)</span><br>לא מדברים על תקציב במפגש הזה. לחזור ל-2–3 מנהלים שענו בקלפים, ולשאול מה מכל זה היה עוזר להם.</template>
+</section>
+
+<!-- 13 צעד הבא -->
+<section class="s" data-k="הצעד הבא">
+  <h2 class="a1">איך מתחילים</h2>
+  <div class="next">
+    <div class="steps">
+      <div class="step st"><div class="k">1</div><div><h3>היכרות והחלטה</h3><p>המפגש הזה, ואחריו שיחה עם הנהלת בית הספר. ההחלטה מתקבלת בצוות.</p></div></div>
+      <div class="step st"><div class="k">2</div><div><h3>תיאום ציפיות</h3><p>מה בית הספר מספק ומה הופה מספקת, ומי הרכז/ת.</p></div></div>
+      <div class="step st"><div class="k">3</div><div><h3>הפעלה</h3><p>הסכמות, טעינת הבוגרים למערכת, שאלון מיפוי פתיחה ותוכנית עבודה שנתית.</p></div></div>
+    </div>
+    <div class="qrbox st"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR לשאלון ההיכרות" class="segno"><rect width="100%" height="100%" fill="#fff"/><path class="qrline" stroke="#141414" d="M2 2.5h7m2 0h1m8 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m6 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h6m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m2 0h2m3 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m1 0h1m1 0h1m3 0h2m-22 1h1m1 0h5m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m-30 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h1m2 0h1m1 0h4m1 0h1m1 0h6m6 0h2m2 0h1m1 0h2m-32 1h1m2 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h6m2 0h1m2 0h3m-30 1h3m2 0h4m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m2 0h2m-27 1h3m3 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m3 0h3m-33 1h1m1 0h1m2 0h4m3 0h2m1 0h2m3 0h2m2 0h4m1 0h3m-31 1h5m4 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m-30 1h1m1 0h6m2 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m3 0h1m-32 1h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h4m-32 1h3m1 0h3m6 0h2m2 0h1m2 0h2m2 0h4m1 0h2m-30 1h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h4m1 0h1m2 0h6m-33 1h4m2 0h2m2 0h5m3 0h1m4 0h2m2 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m2 0h2m3 0h5m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m2 0h4m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m2 0h2m2 0h3m-32 1h1m1 0h3m9 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m-31 1h1m1 0h1m1 0h1m1 0h4m2 0h3m2 0h1m2 0h1m1 0h7m2 0h1m-24 1h1m2 0h3m3 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h3m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h2m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m2 0h4m1 0h3m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m4 0h4m1 0h2m-28 1h1m5 0h1m3 0h1m2 0h1m1 0h1m5 0h1m3 0h2m1 0h3m-31 1h7m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h6m3 0h1"/></svg>
+<b>שאלון היכרות קצר</b><a href="https://meytalp-dev.github.io/hopa-nihul/intake.html" target="_blank" rel="noopener" class="ltr">meytalp-dev.github.io/hopa-nihul/intake.html</a></div>
+  </div>
+  <template class="notes"><span class="who-say">לירון (הצעה)</span><br>לבקש מכל מי שמעוניין/ת לסרוק ולמלא עכשיו, 5 דקות. השאלון כולל פרטים, מצב קיים ומה חשוב לבית הספר. צוות הופה יוצר קשר לתיאום.</template>
+</section>
+
+<!-- 14 סיום -->
+<section class="s end" data-k="תודה">
+  <h1 class="a1">תודה!</h1>
+  <div class="tag a1">תשתית חברתית טכנולוגית לליווי בוגרים</div>
+  <a class="site a1" href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="Hopa!"><span class="ltr">hopa.org.il</span></a>
+  <template class="notes"><span class="who-say">שתינו</span><br>סבב שאלות פתוח. להשאיר את השקף הזה על המסך.</template>
+</section>
+
+</div></div>
+
+<div id="ctl">
+  <button id="bPrev" aria-label="הקודם"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button id="bNext" aria-label="הבא"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button id="bNotes" title="הערות (N)">הערות</button>
+  <button id="bPres" title="מסך מעביר/ה (P)">מעביר/ה</button>
+  <button id="bFull" title="מסך מלא (F)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button id="bPrint" title="קלפים להדפסה"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> קלפים</button>
+</div>
+<div id="notes"><button class="x" aria-label="סגירה">×</button><h4 id="nH"></h4><div id="nT"></div></div>
+
+<div id="pv">
+  <div class="top"><b id="pvH"></b><span id="pvC"></span><span id="pvT" class="ltr"></span></div>
+  <div class="now"><div id="pvN"></div></div>
+  <div class="nx" id="pvX"></div>
+  <div class="btns"><button id="pvPrev">הקודם</button><button id="pvNext">הבא</button></div>
+</div>
+
+<div id="printSheet">
+  <div class="ph"><span><b>קלפי פתיחה למנהלים</b> · 8 קלפים בדף A4, לגזור לאורך הקווים</span><span><button id="doPrint">הדפסה</button> <a href="?" style="color:#C2185B">חזרה למצגת</a></span></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* קלפי הפתיחה למנהלים: מקור אחד לשקף ולהדפסה */
+const CARDS = [
+  'כמה מבוגרי המחזור הקודם את/ה יודע/ת היום איפה הם?',
+  'בוגר עזב את השירות אחרי חצי שנה. מישהו בבית הספר יודע על זה?',
+  'בוגרת אחרי שחרור: "אני לא יודעת מה מגיע לי". מי אצלך יודע/ת לענות לה?',
+  'בוגר מלפני שנתיים מתקשר לבית הספר: "אין לי כסף ללימודים". למי השיחה מגיעה אצלך?',
+  'טקס הסיום נגמר. מה נשאר בין בית הספר לבוגרים אחרי הערב הזה?',
+  'אנחנו מכירים את הזכויות שמגיעות לאוכלוסיות שונות ויכולים להציע לבוגרים שלנו',
+  'אנחנו יודעים איפה הבוגרים שלנו היום',
+  'סוף השנה הבאה. איך תדע/י שהליווי באמת עבד?'
+];
+
+const params = new URLSearchParams(location.search);
+const PRINT = params.get('print') === 'cards';
+const PRESENTER = params.get('presenter') === '1';
+
+/* בניית הקלפים בשקף */
+$('#flipCards').innerHTML = CARDS.map((t, i) =>
+  '<button type="button" class="fc st" style="--d:' + i + '" aria-label="קלף ' + (i+1) + '"><div class="in">' +
+  '<div class="f"><span class="n ltr">' + (i+1) + '</span><span class="t">לחצו להפוך</span></div>' +
+  '<div class="b"><span class="n">קלף ' + (i+1) + '</span><p>' + esc(t) + '</p></div></div></button>').join('');
+document.querySelectorAll('.fc').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); b.classList.toggle('flip'); }));
+
+/* דף ההדפסה */
+$('#sheet').innerHTML = CARDS.map((t, i) =>
+  '<div class="pc"><div class="top"><b class="ltr">' + (i+1) + '</b><img src="hopa-logo.png" alt="Hopa!"></div><p>' + esc(t) + '</p><div class="bot">זה קורה אצלי? · hopa.org.il</div></div>').join('');
+$('#doPrint').onclick = () => window.print();
+if (PRINT) document.body.classList.add('printmode');
+
+/* כתוביות לסרטון (מתוזמנות לפי הקריינות המקורית) */
+const CAPS = [];
+(function(){
+  const v = $('#eich'), c = $('#cap'); if (!v || !c) return;
+  let last = null;
+  const upd = () => {
+    const t = v.currentTime; let hit = null;
+    for (const x of CAPS) if (t >= x[0] && t < x[1]) hit = x;
+    if (hit !== last){ last = hit; if (hit){ c.textContent = hit[2]; c.classList.add('on'); } else c.classList.remove('on'); }
+  };
+  v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd);
+  v.addEventListener('ended', () => { last = null; c.classList.remove('on'); });
+})();
+
+/* כרום והערות */
+const slides = [...document.querySelectorAll('.s')];
+const TOTAL = slides.length;
+slides.forEach((s, i) => {
+  s.insertAdjacentHTML('afterbegin', '<div class="kick">' + esc(s.dataset.k || '') + '</div>');
+  s.insertAdjacentHTML('beforeend', '<div class="num"><span class="ltr">' + (i+1) + ' / ' + TOTAL + '</span></div>');
+  if (!s.classList.contains('cover') && !s.classList.contains('end'))
+    s.insertAdjacentHTML('beforeend', '<div class="brand"><img src="hopa-logo.png" alt="Hopa!"></div>');
+  const t = s.querySelector('template.notes');
+  if (t) s.insertAdjacentHTML('beforeend', '<details class="nt"><summary>הערות למעבירות</summary><div>' + t.innerHTML + '</div></details>');
+});
+slides.forEach(s => s.querySelectorAll('.st').forEach((el, k) => { if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', k); }));
+
+const noteOf = i => { const t = slides[i].querySelector('template.notes'); return t ? t.innerHTML : ''; };
+const titleOf = i => { const h = slides[i].querySelector('h1,h2'); return (i+1) + '. ' + (h ? h.textContent.replace(/\s+/g, ' ').trim() : slides[i].dataset.k); };
+
+/* ניווט */
+let cur = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), TOTAL - 1);
+let bc = null; try { bc = new BroadcastChannel('hopa-amit'); } catch(e) {}
+const isStack = () => matchMedia('(max-width:860px), (max-aspect-ratio:1/1)').matches;
+function go(i, fromRemote){
+  cur = Math.min(Math.max(i, 0), TOTAL - 1);
+  slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+  slides.forEach((s, k) => { if (k !== cur) s.querySelectorAll('video').forEach(v => { try { v.pause(); } catch(e) {} }); });
+  $('#bar i').style.width = ((cur + 1) / TOTAL * 100) + '%';
+  $('#nH').textContent = 'הערות · ' + titleOf(cur);
+  $('#nT').innerHTML = noteOf(cur);
+  try { history.replaceState(null, '', location.search + '#' + (cur + 1)); } catch(e) {}
+  if (PRESENTER) renderPv();
+  if (bc && !fromRemote) bc.postMessage({ i: cur });
+}
+addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n - 1 !== cur) go(n - 1); });
+if (bc) bc.onmessage = ev => { if (ev.data && typeof ev.data.i === 'number' && ev.data.i !== cur) go(ev.data.i, true); };
+
+function fit(){ $('#deck').style.transform = isStack() ? 'none' : 'scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; }
+addEventListener('resize', fit); fit();
+
+const next = () => go(cur + 1), prev = () => go(cur - 1);
+addEventListener('keydown', e => {
+  if (PRINT) return;
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'PageDown' || k === ' ') { e.preventDefault(); next(); }
+  else if (k === 'ArrowRight' || k === 'PageUp') { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(TOTAL - 1);
+  else if (k === 'n' || k === 'N' || k === 'מ') $('#notes').classList.toggle('on');
+  else if (k === 'f' || k === 'F' || k === 'כ') toggleFull();
+  else if (k === 'p' || k === 'P' || k === 'פ') openPresenter();
+});
+$('#stage').addEventListener('click', e => {
+  if (isStack() || e.target.closest('a,button,video,details')) return;
+  (e.clientX < innerWidth / 2 ? next : prev)();
+});
+$('#bNext').onclick = next; $('#bPrev').onclick = prev;
+$('#bNotes').onclick = () => $('#notes').classList.toggle('on');
+$('#notes .x').onclick = () => $('#notes').classList.remove('on');
+$('#bFull').onclick = toggleFull; $('#bPres').onclick = openPresenter;
+$('#bPrint').onclick = () => { location.href = '?print=cards'; };
+function toggleFull(){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch(e) {} }
+function openPresenter(){ window.open('?presenter=1#' + (cur + 1), 'hopa-amit-presenter', 'width=1000,height=760'); }
+
+/* מסך מעבירות */
+const t0 = Date.now();
+function renderPv(){
+  $('#pvH').textContent = titleOf(cur);
+  $('#pvC').textContent = 'שקף ' + (cur + 1) + ' מתוך ' + TOTAL;
+  $('#pvN').innerHTML = noteOf(cur) || '<i>אין הערות לשקף הזה</i>';
+  $('#pvX').textContent = cur < TOTAL - 1 ? 'הבא: ' + titleOf(cur + 1) : 'זה השקף האחרון';
+}
+if (PRESENTER){
+  document.body.classList.add('pres');
+  $('#pvPrev').onclick = prev; $('#pvNext').onclick = next;
+  setInterval(() => { const m = Math.floor((Date.now() - t0) / 60000), s = Math.floor((Date.now() - t0) / 1000) % 60; $('#pvT').textContent = m + ':' + String(s).padStart(2, '0'); }, 1000);
+}
+go(cur, true);
+</script>
+</body>
+</html>
