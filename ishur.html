@@ -45,8 +45,13 @@ if(done)showDone();
 btn.onclick=async()=>{
   btn.disabled=true;btn.textContent='שולח…';
   try{
-    await fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-      body:new URLSearchParams({action:'storeSet',key:'intake_ishur_'+k,json:JSON.stringify({approved:true,what:what,at:new Date().toISOString()})}).toString()});
+    if(q.get('src')==='secure'){
+      /* אישור שנוצר ב-HOPA Secure: נרשם ישירות שם, לפי הטוקן בלבד */
+      await fetch('https://hopa.org.il/api/public/onboarding-approval/'+encodeURIComponent(k),{method:'POST',mode:'no-cors'});
+    }else{
+      await fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:new URLSearchParams({action:'storeSet',key:'intake_ishur_'+k,json:JSON.stringify({approved:true,what:what,at:new Date().toISOString()})}).toString()});
+    }
     try{localStorage.setItem('hopa_ishur_'+k,'1');}catch(e){}
     showDone();
   }catch(e){btn.disabled=false;btn.textContent='מאשרת ✓';document.getElementById('err').style.display='block';}
