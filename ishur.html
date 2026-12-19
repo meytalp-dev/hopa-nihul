@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הופה · אישור לצוות הסוכנים</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Rubik,system-ui,sans-serif;background:#FAF8FB;color:#1F1A24;padding:20px}
+.box{background:#fff;border:1px solid #ECE6EF;border-radius:22px;padding:26px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(40,10,60,.08)}
+img{height:40px}
+h1{font-size:22px;margin:16px 0 6px;font-weight:900}
+p{margin:6px 0;color:#6B6475;font-size:15.5px;line-height:1.5}
+.what{background:#FFFBD1;border:1px solid #EEE39A;border-radius:14px;padding:12px;margin:14px 0;font-weight:600;color:#1F1A24}
+button{font:inherit;font-weight:800;font-size:20px;width:100%;min-height:58px;border-radius:16px;border:2px solid #1F1A24;background:#FFF200;box-shadow:3px 4px 0 #1F1A24;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.done{display:none;font-size:20px;font-weight:800;color:#1E8E5A;margin-top:6px}
+.done svg{width:54px;height:54px;display:block;margin:0 auto 6px}
+.err{color:#C62828;display:none;margin-top:10px}
+</style>
+</head>
+<body>
+<main class="box">
+  <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה"></a>
+  <h1>אישור לצוות הסוכנים</h1>
+  <div class="what" id="what"></div>
+  <button id="ok">מאשרת ✓</button>
+  <div class="done" id="done"><svg viewBox="0 0 24 24" fill="none" stroke="#1E8E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>אושר. הסוכן ממשיך.</div>
+  <p class="err" id="err">האישור לא נשלח. נסי שוב, או השיבי "מאשרת" למייל.</p>
+  <p style="font-size:13px;margin-top:16px">האישור נרשם רק אחרי לחיצה על הכפתור.</p>
+</main>
+<script>
+const EXEC='https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
+const q=new URLSearchParams(location.search);
+const k=(q.get('k')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);
+const what=(q.get('g')||'').slice(0,200);
+document.getElementById('what').textContent=what||'אישור';
+const btn=document.getElementById('ok');
+if(k.length<16){btn.disabled=true;document.getElementById('what').textContent='קישור לא תקין';}
+let done=false;try{done=localStorage.getItem('hopa_ishur_'+k)==='1';}catch(e){}
+function showDone(){btn.style.display='none';document.getElementById('done').style.display='block';}
+if(done)showDone();
+btn.onclick=async()=>{
+  btn.disabled=true;btn.textContent='שולח…';
+  try{
+    await fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body:new URLSearchParams({action:'storeSet',key:'intake_ishur_'+k,json:JSON.stringify({approved:true,what:what,at:new Date().toISOString()})}).toString()});
+    try{localStorage.setItem('hopa_ishur_'+k,'1');}catch(e){}
+    showDone();
+  }catch(e){btn.disabled=false;btn.textContent='מאשרת ✓';document.getElementById('err').style.display='block';}
+};
+</script>
+</body>
+</html>
