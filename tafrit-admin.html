@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תפריט האדמין החדש · תצוגה מקדימה · הופה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root{--pink:#E8348A;--yellow:#FFF200;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e6e6e6;--bg:#f6f6f4;--soft:#fafafa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Rubik,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header.top img{height:40px}
+  header.top h1{font-size:20px;margin:0}
+  header.top p{margin:0;color:var(--muted);font-size:14px}
+  header.top a{margin-inline-start:auto;color:var(--pink);font-size:14px}
+  .wrap{max-width:1300px;margin:0 auto;padding:18px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:14px;align-items:center}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .t-new{background:var(--pink);color:#fff}
+  .t-merge{background:#1a1a1a;color:var(--yellow)}
+  .t-move{background:#e9e9e9;color:#333}
+  .switch{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+  .switch button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+  .switch button.on{background:var(--yellow)}
+  .grid{display:grid;grid-template-columns:260px 280px 1fr;gap:16px;align-items:start}
+  .col-title{font-size:13px;font-weight:700;color:var(--muted);margin:0 4px 8px}
+  /* sidebar */
+  .side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px}
+  .side .brand{font-weight:700;font-size:16px;padding:0 8px 10px}
+  .scope{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;margin:0 4px 10px;display:flex;justify-content:space-between;color:#333}
+  .search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0 4px 6px;background:var(--soft)}
+  .search input{border:0;background:transparent;font:inherit;font-size:14px;width:100%;outline:none}
+  .grp{margin-top:10px}
+  .grp-h{font-size:12px;color:var(--muted);font-weight:600;padding:4px 10px;display:flex;justify-content:space-between;align-items:center}
+  .grp-h.toggle{cursor:pointer;user-select:none}
+  .item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:14px;cursor:pointer;color:#222;border:0;background:transparent;width:100%;text-align:right;font-family:inherit}
+  .item:hover{background:#f3f3f3}
+  .item.on{background:var(--yellow);font-weight:600}
+  .item svg{width:17px;height:17px;flex-shrink:0}
+  .item .ext{margin-inline-start:auto;opacity:.5;width:13px;height:13px}
+  .item.static{cursor:default}
+  .item.static:hover{background:transparent}
+  .item.dup{background:#fff4f9;outline:1px dashed var(--pink)}
+  .hidden{display:none!important}
+  .noresult{font-size:13px;color:var(--muted);padding:8px 12px}
+  .note-old{font-size:12px;color:var(--muted);padding:8px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+  /* main */
+  .main{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:520px}
+  .main h2{margin:0 0 4px;font-size:22px}
+  .main .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  .why{background:#fffde0;border-right:4px solid var(--yellow);padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;font:inherit;font-size:14px;padding:8px 14px;cursor:pointer;border-bottom:3px solid transparent;color:#444}
+  .tabs button.on{border-color:var(--pink);font-weight:600;color:#000}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi b{display:block;font-size:24px}
+  .kpi span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+  th{color:var(--muted);font-weight:600}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stage{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stage h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between}
+  .stage h3 small{color:var(--muted);font-weight:400}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+  .card b{display:block;font-size:14px;margin-bottom:4px}
+  .intake{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .intake .lbl{font-weight:600;font-size:12px;color:var(--pink);display:block;margin-bottom:4px}
+  .btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #222;background:#fff;border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer}
+  .btn.y{background:var(--yellow);border-color:var(--yellow)}
+  .chk{display:flex;gap:6px;align-items:center;color:#444}
+  .chk input{accent-color:var(--pink)}
+  .placeholder{border:2px dashed var(--line);border-radius:12px;padding:30px;text-align:center;color:var(--muted)}
+  .changes{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:16px}
+  .changes h2{font-size:18px;margin:0 0 8px}
+  .changes ol{margin:0;padding-inline-start:20px}
+  .changes li{margin-bottom:6px;font-size:14px}
+  footer{text-align:center;font-size:13px;color:var(--muted);padding:20px}
+  footer a{color:var(--pink)}
+  .demo{font-size:11px;color:var(--muted);background:#f0f0f0;border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+  @media (max-width:1000px){
+    .grid{grid-template-columns:1fr}
+    .switch{display:flex}
+    .col-old.mob-hide,.col-new.mob-hide{display:none}
+    .stages{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){.stages{grid-template-columns:1fr}.main{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="hopa-logo.png" alt="הופה">
+  <div>
+    <h1>תפריט האדמין ב-Secure · תצוגה מקדימה</h1>
+    <p>הדמיה בלבד. שום דבר לא השתנה במערכת. אפשר ללחוץ על הפריטים ולחפש.</p>
+  </div>
+  <a href="https://hopa.org.il" target="_blank" dir="ltr">hopa.org.il</a>
+</header>
+
+<div class="wrap">
+  <div class="legend">
+    <span>מקרא:</span>
+    <span><span class="tag t-new">חדש</span> פריט חדש</span>
+    <span><span class="tag t-merge">אוחד</span> כמה פריטים הפכו לאחד</span>
+    <span><span class="tag t-move">הועבר</span> אותו מסך, מקום אחר בתפריט</span>
+  </div>
+
+  <div class="switch" role="tablist">
+    <button id="swNew" class="on" type="button">התפריט המוצע</button>
+    <button id="swOld" type="button">התפריט היום</button>
+  </div>
+
+  <div class="grid">
+    <!-- ===== היום ===== -->
+    <div class="col-old mob-hide">
+      <div class="col-title">היום (ניהול כללי)</div>
+      <nav class="side" aria-label="התפריט היום">
+        <div class="brand">ניהול הופה</div>
+        <div class="scope"><span>ניהול כללי</span><span>▾</span></div>
+        <div class="grp">
+          <div class="grp-h">ניהול בתי ספר</div>
+          <div class="item static dup"><i data-lucide="layout-dashboard"></i>תמונת מצב בתי ספר</div>
+          <div class="item static dup"><i data-lucide="clipboard-list"></i>מעקב בתי ספר</div>
+          <div class="item static dup"><i data-lucide="list-checks"></i>מה חסר בבתי הספר</div>
+          <div class="item static"><i data-lucide="school"></i>ניהול בתי ספר</div>
+          <div class="item static"><i data-lucide="inbox"></i>הפניות שלך</div>
+          <div class="item static"><i data-lucide="clipboard-list"></i>תשובות לשאלונים</div>
+        </div>
+        <div class="grp">
+          <div class="grp-h">כללי</div>
+          <div class="item static"><i data-lucide="workflow"></i>אוטומציות</div>
+          <div class="item static"><i data-lucide="link-2"></i>לינקים לבוגרים</div>
+          <div class="item static"><i data-lucide="newspaper"></i>עדכונים וחדשות</div>
+          <div class="item static"><i data-lucide="calendar-days"></i>ישיבות מטה</div>
+          <div class="item static"><i data-lucide="list-todo"></i>תוכנית עבודה 2027</div>
+          <div class="item static"><i data-lucide="network"></i>שיתופי פעולה</div>
+          <div class="item static"><i data-lucide="clock"></i>דיווח שעות</div>
+          <div class="item static"><i data-lucide="library"></i>ספריית החומרים</div>
+          <div class="item static"><i data-lucide="users"></i>משתמשים</div>
+          <div class="item static"><i data-lucide="shield-check"></i>מדיניות פרטיות</div>
+          <div class="item static"><i data-lucide="settings"></i>הגדרות</div>
+        </div>
+        <div class="note-old">מסומן בוורוד: שלושה מסכים שמציגים את אותו נושא בשלוש זוויות.</div>
+      </nav>
+    </div>
+
+    <!-- ===== המוצע ===== -->
+    <div class="col-new">
+      <div class="col-title">המוצע</div>
+      <nav class="side" aria-label="התפריט המוצע" id="newNav">
+        <div class="brand">ניהול הופה</div>
+        <div class="scope"><span>ניהול כללי</span><span>▾</span></div>
+        <label class="search"><i data-lucide="search" style="width:16px;height:16px;opacity:.5"></i><input id="q" type="search" placeholder="חפש מסך…" aria-label="חיפוש מסך"></label>
+        <div class="noresult hidden" id="noRes">לא נמצא מסך בשם הזה</div>
+
+        <div class="grp" data-grp>
+          <div class="grp-h">🏫 בתי ספר</div>
+          <button class="item" data-k="kelita"><i data-lucide="door-open"></i>קליטת בתי ספר<span class="tag t-new">חדש</span></button>
+          <button class="item on" data-k="matzav"><i data-lucide="layout-dashboard"></i>מצב בתי הספר<span class="tag t-merge">אוחד</span></button>
+        </div>
+        <div class="grp" data-grp>
+          <div class="grp-h">🎓 בוגרים</div>
+          <button class="item" data-k="pniyot"><i data-lucide="inbox"></i>הפניות שלך</button>
+          <button class="item" data-k="tshuvot"><i data-lucide="clipboard-list"></i>תשובות לשאלונים</button>
+          <button class="item" data-k="links"><i data-lucide="link-2"></i>לינקים לבוגרים<span class="tag t-move">הועבר</span></button>
+        </div>
+        <div class="grp" data-grp>
+          <div class="grp-h">📋 עבודת המטה</div>
+          <button class="item" data-k="plan"><i data-lucide="list-todo"></i>תוכנית עבודה 2027</button>
+          <button class="item" data-k="partners"><i data-lucide="network"></i>שיתופי פעולה</button>
+          <button class="item" data-k="meetings"><i data-lucide="calendar-days"></i>ישיבות מטה</button>
+          <button class="item" data-k="updates"><i data-lucide="newspaper"></i>עדכונים וחדשות</button>
+        </div>
+        <div class="grp" data-grp>
+          <div class="grp-h">🔗 כלים</div>
+          <button class="item" data-k="hours"><i data-lucide="clock"></i>דיווח שעות<i data-lucide="external-link" class="ext"></i></button>
+          <button class="item" data-k="library"><i data-lucide="library"></i>ספריית החומרים<i data-lucide="external-link" class="ext"></i></button>
+        </div>
+        <div class="grp" data-grp id="settingsGrp">
+          <div class="grp-h toggle" id="setToggle" role="button" tabindex="0" aria-expanded="false">⚙️ הגדרות <span id="setArrow">▸</span></div>
+          <div id="setItems" class="hidden">
+            <button class="item" data-k="schoolset"><i data-lucide="school"></i>הגדרות בתי ספר<span class="tag t-move">הועבר</span></button>
+            <button class="item" data-k="users"><i data-lucide="users"></i>משתמשים</button>
+            <button class="item" data-k="auto"><i data-lucide="workflow"></i>אוטומציות<span class="tag t-move">הועבר</span></button>
+            <button class="item" data-k="privacy"><i data-lucide="shield-check"></i>מדיניות פרטיות</button>
+            <button class="item" data-k="mine"><i data-lucide="settings"></i>הגדרות אישיות</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ===== המסך ===== -->
+    <main class="main col-new" id="main"></main>
+  </div>
+
+  <section class="changes">
+    <h2>מה משתנה</h2>
+    <ol>
+      <li><b>קליטת בתי ספר</b>: פריט חדש עם ארבעה שלבים: התעניינות ← הכנה ← הצטרפות ← בליווי. רק לבתי ספר חדשים.</li>
+      <li><b>שאלון ההיכרות למנהלים</b> לא מקבל פריט משלו. הוא יושב בכרטיס של בית הספר בשלב "התעניינות": קישור להעתקה, והתשובות מופיעות באותו כרטיס.</li>
+      <li><b>מצב בתי הספר</b>: תמונת מצב, מעקב בתי ספר ומה חסר הופכים לפריט אחד עם שלוש לשוניות.</li>
+      <li><b>ניהול בתי ספר</b> נקרא "הגדרות בתי ספר" ועובר לקבוצת ההגדרות המקופלת. אלה פעולות רגישות שלא עושים כל יום.</li>
+      <li>קבוצת "כללי" (12 פריטים) מתפצלת לפי סוג העבודה: בוגרים, עבודת המטה, כלים והגדרות.</li>
+      <li><b>חיפוש</b> בראש התפריט: מסנן את הפריטים תוך כדי הקלדה, וגם מוצא פריטים שבתוך קבוצת ההגדרות.</li>
+      <li>בתוך בית ספר (כשבוחרים בית ספר בראש התפריט) לא משתנה כלום.</li>
+    </ol>
+  </section>
+</div>
+
+<footer>
+  הופה · <a href="https://hopa.org.il" target="_blank" dir="ltr">hopa.org.il</a> · תצוגה מקדימה, 19.12.2026
+</footer>
+
+<script>
+const D = '<span class="demo">נתוני דוגמה</span>';
+const ext = (name) => `<h2>${name}</h2><p class="sub">נפתח בלשונית חדשה, כמו היום.</p><div class="placeholder">המסך הקיים, ללא שינוי</div>`;
+const same = (name, note) => `<h2>${name}</h2><p class="sub">${note || 'המסך הקיים, רק במקום אחר בתפריט.'}</p><div class="placeholder">המסך הקיים, ללא שינוי</div>`;
+
+const matzavTabs = {
+  sum: `<div class="kpis">
+      <div class="kpi"><b>26</b><span>בתי ספר בליווי</span></div>
+      <div class="kpi"><b>—</b><span>בוגרים במערכת</span></div>
+      <div class="kpi"><b>20</b><span>שאלון מיפוי נשלח</span></div>
+      <div class="kpi"><b>—</b><span>פניות פתוחות</span></div>
+    </div>
+    <p class="sub">מה שמופיע היום ב"תמונת מצב בתי ספר", בלשונית הראשונה. ${D}</p>`,
+  track: `<table><thead><tr><th>בית ספר</th><th>רשימה</th><th>רכז/ת</th><th>תוכנית עבודה</th><th>שאלון מיפוי</th><th>הערה אחרונה</th></tr></thead><tbody>
+      <tr><td>בית ספר א'</td><td><span class="dot" style="background:#2e9e5b"></span>מלאה</td><td>✓</td><td>הוגשה</td><td>נשלח · ענו 14</td><td>…</td></tr>
+      <tr><td>בית ספר ב'</td><td><span class="dot" style="background:#e8a400"></span>חלקית</td><td>✓</td><td>—</td><td>נשלח · ענו 3</td><td>…</td></tr>
+      <tr><td>בית ספר ג'</td><td><span class="dot" style="background:#d33"></span>אין</td><td>✗</td><td>—</td><td>לא נשלח</td><td>…</td></tr>
+    </tbody></table><p class="sub" style="margin-top:10px">טבלת "מעקב בתי ספר" כמו היום, כולל תיבת תקווה בראש המסך. ${D}</p>`,
+  gaps: `<div class="tabs" style="border:0;margin-bottom:8px"><button class="btn y" type="button">מיטב</button><button class="btn" type="button">אסמאא</button></div>
+    <table><thead><tr><th>בית ספר</th><th>חסרה ת"ז</th><th>חסר טלפון</th><th>חסרה שנה</th><th>הערה</th></tr></thead><tbody>
+      <tr><td>בית ספר א'</td><td>12</td><td>4</td><td>0</td><td>…</td></tr>
+      <tr><td>בית ספר ב'</td><td>31</td><td>9</td><td>2</td><td>…</td></tr>
+    </tbody></table><p class="sub" style="margin-top:10px">"מה חסר בבתי הספר" כמו היום. ההערות עדיין נשמרות במעקב. ${D}</p>`
+};
+
+function intakeBlock(state){
+  if (state === 'done') return `<div class="intake"><span class="lbl">📋 שאלון היכרות למנהל/ת</span><span class="chk">✓ התקבל 15.12</span> <button class="btn" type="button">הצג תשובות</button></div>`;
+  return `<div class="intake"><span class="lbl">📋 שאלון היכרות למנהל/ת</span><span style="color:#888">טרם התקבל</span> <button class="btn y" type="button" onclick="this.textContent='✓ הקישור הועתק'">העתק קישור</button></div>`;
+}
+function card(name, tasks, intake){
+  return `<div class="card"><b>${name}</b>${tasks.map(t=>`<label class="chk"><input type="checkbox" ${t[1]?'checked':''}> ${t[0]}</label>`).join('')}${intake?intakeBlock(intake):''}</div>`;
+}
+
+const views = {
+  kelita: () => `<h2>קליטת בתי ספר <span class="tag t-new">חדש</span></h2>
+    <p class="sub">כל בית ספר חדש עובר בין ארבעה שלבים. ליד כל משימה תיבת סימון והערה. ${D}</p>
+    <div class="why">שאלון ההיכרות למנהלים לא מקבל פריט משלו בתפריט. הוא יושב בכרטיס של בית הספר בשלב "התעניינות": מעתיקים קישור ושולחים, והתשובות מופיעות באותו כרטיס.</div>
+    <div class="stages">
+      <div class="stage"><h3>התעניינות <small>2</small></h3>
+        ${card("בית ספר לדוגמה א'", [["פגישת היכרות",true],["מצגת היכרות נשלחה",false]], 'wait')}
+        ${card("בית ספר לדוגמה ב'", [["פגישת היכרות",true],["מצגת היכרות נשלחה",true]], 'done')}
+      </div>
+      <div class="stage"><h3>הכנה <small>1</small></h3>
+        ${card("בית ספר לדוגמה ג'", [["רכז/ת מונה/תה",true],["רשימת בוגרים התקבלה",false],["תוכנית עבודה",false]], 'done')}
+      </div>
+      <div class="stage"><h3>הצטרפות <small>1</small></h3>
+        ${card("בית ספר לדוגמה ד'", [["הרשאות ל-Secure",true],["ייבוא בוגרים",true],["שאלון מיפוי נשלח",false]])}
+      </div>
+      <div class="stage"><h3>בליווי <small>1</small></h3>
+        ${card("בית ספר לדוגמה ה'", [["תאריכי מפגשי רכזים נשלחו",true],["מעקב לפי הגאנט",false]])}
+      </div>
+    </div>`,
+  matzav: () => `<h2>מצב בתי הספר <span class="tag t-merge">אוחד</span></h2>
+    <p class="sub">שלושה מסכים קיימים, עכשיו כשלוש לשוניות באותו מקום.</p>
+    <div class="tabs" id="mTabs">
+      <button type="button" class="on" data-t="sum">סיכום<br><small style="color:#888">(תמונת מצב)</small></button>
+      <button type="button" data-t="track">טבלת מעקב<br><small style="color:#888">(מעקב בתי ספר)</small></button>
+      <button type="button" data-t="gaps">מה חסר<br><small style="color:#888">(מיטב / אסמאא)</small></button>
+    </div>
+    <div id="mBody">${matzavTabs.sum}</div>`,
+  pniyot: () => same('הפניות שלך', 'המסך הקיים. עבר לקבוצת "בוגרים".'),
+  tshuvot: () => same('תשובות לשאלונים', 'המסך הקיים. עבר לקבוצת "בוגרים".'),
+  links: () => same('לינקים לבוגרים', 'היה תחת "כללי". עבר לקבוצת "בוגרים", כי הוא משמש לפנייה לבוגרים.'),
+  plan: () => same('תוכנית עבודה 2027', 'היה תחת "כללי". עבר לקבוצת "עבודת המטה".'),
+  partners: () => same('שיתופי פעולה', 'היה תחת "כללי". עבר לקבוצת "עבודת המטה".'),
+  meetings: () => same('ישיבות מטה', 'היה תחת "כללי". עבר לקבוצת "עבודת המטה".'),
+  updates: () => same('עדכונים וחדשות', 'היה תחת "כללי". עבר לקבוצת "עבודת המטה".'),
+  hours: () => ext('דיווח שעות'),
+  library: () => ext('ספריית החומרים'),
+  schoolset: () => same('הגדרות בתי ספר', 'זה "ניהול בתי ספר" של היום, בשם חדש: שם, אופן הפעלה, טלפון רכז/ת. עבר להגדרות כי אלה פעולות רגישות ולא עבודה יומיומית.'),
+  users: () => same('משתמשים', 'היה תחת "כללי". עבר לקבוצת "הגדרות".'),
+  auto: () => same('אוטומציות', 'היה תחת "כללי". עבר לקבוצת "הגדרות", כי מגדירים אותן פעם אחת ואז הן רצות לבד.'),
+  privacy: () => same('מדיניות פרטיות', 'עבר לקבוצת "הגדרות".'),
+  mine: () => same('הגדרות אישיות', 'זה "הגדרות" של היום. השם השתנה כדי שלא יתבלבל עם קבוצת ההגדרות.')
+};
+
+const main = document.getElementById('main');
+function show(k){
+  main.innerHTML = views[k]();
+  document.querySelectorAll('#newNav .item').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  const t = document.getElementById('mTabs');
+  if (t) t.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    t.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('mBody').innerHTML = matzavTabs[b.dataset.t];
+  });
+  if (window.lucide) lucide.createIcons();
+  if (window.innerWidth <= 1000) main.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('#newNav .item').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+
+/* הגדרות מקופלות */
+const setItems = document.getElementById('setItems'), setToggle = document.getElementById('setToggle');
+function setOpen(open){ setItems.classList.toggle('hidden', !open); document.getElementById('setArrow').textContent = open ? '▾' : '▸'; setToggle.setAttribute('aria-expanded', open); }
+setToggle.addEventListener('click', () => setOpen(setItems.classList.contains('hidden')));
+setToggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setToggle.click(); } });
+
+/* חיפוש */
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim();
+  let any = false;
+  document.querySelectorAll('#newNav [data-grp]').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('.item').forEach(b => { const hit = !q || b.textContent.includes(q); b.classList.toggle('hidden', !hit); if (hit) n++; });
+    g.classList.toggle('hidden', n === 0);
+    if (n) any = true;
+  });
+  if (q) setOpen(true); else setOpen(false);
+  document.getElementById('noRes').classList.toggle('hidden', any);
+});
+
+/* מתג נייד */
+const swNew = document.getElementById('swNew'), swOld = document.getElementById('swOld');
+function sw(isNew){
+  swNew.classList.toggle('on', isNew); swOld.classList.toggle('on', !isNew);
+  document.querySelectorAll('.col-new').forEach(el => el.classList.toggle('mob-hide', !isNew));
+  document.querySelector('.col-old').classList.toggle('mob-hide', isNew);
+}
+swNew.addEventListener('click', () => sw(true));
+swOld.addEventListener('click', () => sw(false));
+document.querySelectorAll('.col-new').forEach(el => el.classList.remove('mob-hide'));
+/* במחשב שני הטורים גלויים */
+if (window.innerWidth > 1000) document.querySelector('.col-old').classList.remove('mob-hide');
+window.addEventListener('resize', () => { if (window.innerWidth > 1000) document.querySelectorAll('.mob-hide').forEach(el => el.classList.remove('mob-hide')); });
+
+show('matzav');
+</script>
+</body>
+</html>
