@@ -8,7 +8,6 @@
 <meta property="og:description" content="הרשמה לוובינר ההיכרות עם מכינות קדם־צבאיות של הופה, לתלמידי ותלמידות י״ב ולצוותי החינוך">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="staff-code.js"></script>
 <style>
 :root{--pink:#E8348A;--pink-d:#c4206f;--y:#FFF200;--ink:#1d1b20;--muted:#6b6670;--line:#e8e2ea;--bg:#faf6f8;--card:#fff;--soft:#fde9f2;--red:#c0392b}
 *{box-sizing:border-box}
@@ -187,54 +186,7 @@ function showDone(){
 }
 function again(){ ANS={}; TRIED=false; SENDING=false; LS.del(SENT_KEY); LS.del(DRAFT_KEY); render(); window.scrollTo({top:0}); }
 
-/* ---------- תצוגת ניהול (?admin), רק עם קוד צוות הופה ---------- */
-let RESP = [];
-const fmt = iso => { if(!iso) return '—'; const d=new Date(iso); return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); };
-async function loadAdmin(){
-  document.getElementById('wrap').classList.add('wide');
-  app.innerHTML = '<p class="qh" style="margin-top:20px">טוען מהגיליון…</p>';
-  try{
-    const secret = GS_SECRET;
-    if(!secret) throw new Error('unauthorized');
-    const r = await jsonp({action:'storeAll', secret}, i=>{ app.innerHTML = `<p class="qh" style="margin-top:20px">גוגל מתעכב, מנסה שוב (${i}/4)…</p>`; });
-    if(!r || !r.ok) throw new Error((r&&r.error)||'err');
-    const st = r.store||{};
-    const all = Object.keys(st).filter(k=>k.indexOf('intake_'+RESP_PREFIX)===0 && st[k] && st[k].email).map(k=>st[k])
-      .sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
-    // הרשמה אחרונה לכל מייל נחשבת
-    const seen = {}; RESP = all.filter(x=>{ const k=String(x.email).toLowerCase(); if(seen[k]) return false; seen[k]=1; return true; });
-    renderAdmin();
-  }catch(e){
-    if(staffCodeFail(e, app)) return;
-    app.innerHTML = '<p class="err">לא הצלחתי לטעון מהגיליון. רעננו את הדף.</p>';
-  }
-}
-function renderAdmin(){
-  const st = RESP.filter(x=>x.type==='תלמיד/ה').length;
-  let h = `<h1>פותחים דלת למכינות: מי נרשם</h1><span class="uline"></span>
-    <div class="kpis"><div class="kpi"><b>${RESP.length}</b><span>נרשמו</span></div>
-      <div class="kpi"><b>${st}</b><span>תלמידים/ות</span></div>
-      <div class="kpi"><b>${RESP.length-st}</b><span>צוות</span></div></div>`;
-  if(!RESP.length) h += '<p class="qh" style="margin-top:20px">עוד אין הרשמות.</p>';
-  else {
-    h += `<div class="btns"><button class="btn" onclick="exportCSV()">ייצוא לאקסל</button></div><div class="scroll"><table class="tbl"><thead><tr><th>שם</th><th>בית ספר</th><th>תלמיד/ה או צוות</th><th class="hide-m">מייל</th><th class="hide-m">תאריך</th></tr></thead><tbody>`;
-    RESP.forEach(x=>{ h += `<tr><td>${esc(x.name)}</td><td>${esc(x.school)}</td><td>${esc(x.type)}</td><td class="hide-m" dir="ltr">${esc(x.email)}</td><td class="hide-m">${fmt(x.ts)}</td></tr>`; });
-    h += `</tbody></table></div>`;
-  }
-  app.innerHTML = h;
-}
-function exportCSV(){
-  if(!RESP.length){ toast('עוד אין הרשמות לייצוא'); return; }
-  const cell = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  const rows = [['תאריך','שם מלא','בית ספר','תלמיד/ה או צוות','מייל'].map(cell).join(',')];
-  RESP.forEach(x=>rows.push([fmt(x.ts), x.name, x.school, x.type, x.email].map(cell).join(',')));
-  const blob = new Blob(['﻿'+rows.join('\r\n')], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = 'פותחים-דלת-הרשמות-'+new Date().toISOString().slice(0,10)+'.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
-if(ADMIN) loadAdmin();
+if(ADMIN) location.replace('petichim-delet-maakav.html');   // המעקב עבר לדף פתוח נפרד (19.12)
 else if(LS.get(SENT_KEY) && !Object.keys(ANS).length) showDone();
 else render();
 </script>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פותחים דלת למכינות · מי נרשם | הופה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E8348A;--pink-d:#c4206f;--y:#FFF200;--ink:#1d1b20;--muted:#6b6670;--line:#e8e2ea;--bg:#faf6f8;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.stripe{display:flex;height:5px}.stripe i{flex:1}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+header.top img{height:40px;display:block}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:10px 0 4px;font-weight:800}
+h2{font-size:19px;margin:22px 0 10px;color:var(--pink-d);border-inline-start:4px solid var(--pink);padding-inline-start:10px}
+.uline{display:block;width:90px;height:5px;border-radius:5px;background:var(--y);margin:0 0 12px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 6px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:30px;font-weight:800;color:var(--pink-d);line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;color:var(--ink);text-decoration:none;min-height:40px}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:500}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:#f3eff4;font-weight:500;font-size:13.5px;white-space:nowrap}
+.tbl td.n{font-weight:700;text-align:center}
+.tag{display:inline-block;font-size:12.5px;border-radius:999px;padding:2px 10px;background:#f3eff4}
+.tag.st{background:var(--soft,#fde9f2);color:var(--pink-d)}
+.zero{color:#b8b2bb}
+.msg{color:var(--muted);margin-top:20px}
+.err{color:var(--red)}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 16px 22px}
+footer a{color:var(--pink-d)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+@media (max-width:560px){ .tbl .hide-m{display:none} .kpi b{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#E8348A"></i><i style="background:#FFF200"></i><i style="background:#E8348A"></i></div>
+<div class="wrap">
+  <header class="top">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="עמותת הופה"></a>
+  </header>
+  <h1>פותחים דלת למכינות: מי נרשם</h1><span class="uline"></span>
+  <p class="sub">וובינר היכרות עם מכינות קדם־צבאיות · יום שני 28.12.2026 · 14:30 · בזום</p>
+  <div id="app"><p class="msg">טוען…</p></div>
+</div>
+<footer>עמותת הופה · <a href="https://hopa.org.il" target="_blank" rel="noopener" dir="ltr">hopa.org.il</a></footer>
+<div id="toast" class="toast"></div>
+
+<script>
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
+const FORM_URL = new URL('petichim-delet.html', location.href).href;
+// בתי הספר של הופה (כמו בטופס ההרשמה)
+const SCHOOLS = ["אורט אדיבי אשקלון","אורט כרמל חיפה","אורט מגשימים בית שאן","אורט מרום עכו","אורט צור ברק","דרור גליל","דרור נווה מדבר","חושן","טכנולוגי לקייה","מבואות חרמון שבילי הצפון","מנאראת טורעאן","סחנין אלאמאני","עמל אשדוד","עמל טכנולוגי רהט","עמל רמת דוד","עתיד אבדאע ביר אלמכסור","עתיד מגשימים כרמיאל","עתיד קריית מוצקין","תיכון אורט בית הערבה ירושלים","תיכון חברתי חיפה","תיכון חברתי מצפה רמון","תיכון חברתי תל אביב דרור","תיכון חטוואת ירכא אבו סנאן","תיכון יוצר עתיד בנות ג׳וליס","תיכון יוצר עתיד פלמחים","תיכון נחלים","תיכון שיח"];
+const app = document.getElementById('app');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => { if(!iso) return '—'; const d=new Date(iso); return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' · '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); };
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400);}
+function copy(txt, ok){
+  const done = () => toast(ok);
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  function fallback(){ const a=document.createElement('textarea'); a.value=txt; document.body.appendChild(a); a.select(); try{document.execCommand('copy'); done();}catch(e){prompt('העתיקו:', txt);} a.remove(); }
+}
+
+function jsonpOnce(params, tmo){
+  return new Promise((res,rej)=>{
+    const cb='cb'+Math.random().toString(36).slice(2);
+    const s=document.createElement('script');
+    const timer=setTimeout(()=>{ window[cb]=()=>{}; s.remove(); rej(new Error('timeout')); }, tmo);
+    window[cb]=d=>{clearTimeout(timer); delete window[cb]; s.remove(); res(d);};
+    s.src=EXEC_URL+'?'+new URLSearchParams(Object.assign({callback:cb},params)).toString();
+    s.onerror=()=>{clearTimeout(timer); delete window[cb]; s.remove(); rej(new Error('network'));};
+    document.head.appendChild(s);
+  });
+}
+async function fetchOnce(params, tmo){
+  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), tmo);
+  try{
+    const r = await fetch(EXEC_URL+'?'+new URLSearchParams(params).toString(), {credentials:'omit', cache:'no-store', redirect:'follow', signal:ctl.signal});
+    const txt = await r.text();
+    try{ return JSON.parse(txt); }catch(e){ throw new Error('bad response '+r.status); }
+  } finally { clearTimeout(timer); }
+}
+async function jsonp(params, onRetry){
+  let err;
+  for (let i=1;i<=4;i++){
+    try{ return await fetchOnce(params, 25000); } catch(e){ err=e; }
+    try{ return await jsonpOnce(params, 25000); } catch(e){ err=e; if(onRetry) onRetry(i+1); }
+  }
+  throw err;
+}
+
+let LIST = [];
+async function load(){
+  try{
+    const r = await jsonp({action:'pdeletList'}, i=>{ app.innerHTML = `<p class="msg">גוגל מתעכב, מנסה שוב (${i}/4)…</p>`; });
+    if(!r || !r.ok) throw new Error('err');
+    // הרשמה אחרונה לכל מייל נחשבת (הרשמה חוזרת = עדכון)
+    const all = (r.list||[]).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    const seen = {}; LIST = all.filter(x=>{ const k=String(x.email).trim().toLowerCase(); if(seen[k]) return false; seen[k]=1; return true; });
+    render();
+  }catch(e){
+    app.innerHTML = '<p class="msg err">לא הצלחתי לטעון את הנתונים. רעננו את הדף.</p>';
+  }
+}
+const isSt = x => x.type==='תלמיד/ה';
+function render(){
+  const st = LIST.filter(isSt).length;
+  // לפי בית ספר: כל בתי הספר של הופה, גם מי שעוד לא נרשם, ועוד "אחר" אם יש
+  const by = {}; SCHOOLS.forEach(s=>by[s]={st:0,staff:0});
+  LIST.forEach(x=>{ const s=x.school||'לא צוין'; if(!by[s]) by[s]={st:0,staff:0}; isSt(x)?by[s].st++:by[s].staff++; });
+  const rows = Object.keys(by).sort((a,b)=>(by[b].st+by[b].staff)-(by[a].st+by[a].staff) || a.localeCompare(b,'he'));
+  const none = rows.filter(s=>!(by[s].st+by[s].staff));
+  let h = `<div class="kpis"><div class="kpi"><b>${LIST.length}</b><span>נרשמו</span></div>
+      <div class="kpi"><b>${st}</b><span>תלמידים/ות</span></div>
+      <div class="kpi"><b>${LIST.length-st}</b><span>צוות</span></div></div>
+    <div class="btns"><button class="btn primary" onclick="copy(FORM_URL,'הקישור להרשמה הועתק')">העתקת קישור ההרשמה</button>
+      <button class="btn" onclick="exportCSV()">ייצוא לאקסל</button>
+      <button class="btn" onclick="load()">רענון</button></div>
+    <h2>לפי בית ספר</h2>
+    <div class="scroll"><table class="tbl"><thead><tr><th>בית ספר</th><th>תלמידים/ות</th><th>צוות</th><th>סה״כ</th></tr></thead><tbody>
+    ${rows.map(s=>{ const t=by[s].st+by[s].staff; return `<tr${t?'':' class="zero"'}><td>${esc(s)}</td><td class="n">${by[s].st}</td><td class="n">${by[s].staff}</td><td class="n">${t}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+  if(none.length) h += `<div class="btns"><button class="btn" onclick="copy(${esc(JSON.stringify(none.join('\n')))},'הרשימה הועתקה')">העתקת בתי הספר שעוד לא נרשמו (${none.length})</button></div>`;
+  h += `<h2>הנרשמים (${LIST.length})</h2>`;
+  if(!LIST.length) h += '<p class="msg">עוד אין הרשמות.</p>';
+  else {
+    h += `<div class="scroll"><table class="tbl"><thead><tr><th>שם מלא</th><th>בית ספר</th><th>תלמיד/ה או צוות</th><th class="hide-m">מייל</th><th class="hide-m">נרשם/ה</th></tr></thead><tbody>
+      ${LIST.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.school)}</td><td><span class="tag${isSt(x)?' st':''}">${esc(x.type)}</span></td><td class="hide-m" dir="ltr">${esc(x.email)}</td><td class="hide-m">${fmt(x.ts)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+  app.innerHTML = h;
+}
+function exportCSV(){
+  if(!LIST.length){ toast('עוד אין הרשמות לייצוא'); return; }
+  const cell = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows = [['נרשם/ה','שם מלא','בית ספר','תלמיד/ה או צוות','מייל'].map(cell).join(',')];
+  LIST.forEach(x=>rows.push([fmt(x.ts), x.name, x.school, x.type, x.email].map(cell).join(',')));
+  const blob = new Blob(['﻿'+rows.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'פותחים-דלת-הרשמות-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+load();
+</script>
+</body>
+</html>
