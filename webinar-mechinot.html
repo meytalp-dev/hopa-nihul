@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>וובינר חשיפה למכינות | הופה</title>
 <meta property="og:title" content="הרשמה להצגת מכינה בוובינר של הופה · 28.12 בשעה 14:30">
-<meta property="og:description" content="עמותת הופה מזמינה מכינות להציג את עצמן לצוותי בתי הספר. הרשמה עד 23.12">
+<meta property="og:description" content="עמותת הופה מזמינה מכינות להציג את עצמן לצוותי בתי הספר. הרשמה עד 25.12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="staff-code.js"></script>
@@ -147,7 +147,7 @@ function render(){
     <p>עמותת הופה מלווה בני נוער וצעירים במצבי סיכון מגיל 14 ועד 26. הליווי מתחיל במניעת נשירה בתוך בית הספר וממשיך גם אחרי י"ב, בדרך לשירות, ללימודים, לתעסוקה ולחיים עצמאיים. הופה פועלת ביותר מ-30 בתי ספר ברחבי הארץ, מלווה כ-5,000 בוגרים ונמצאת בתהליכי קליטה של בתי ספר נוספים.</p>
     <p>הרבה מהתלמידים שלנו לא שמעו על מכינות, או בטוחים שזה לא מתאים להם. בוובינר הקרוב צוותי בתי הספר של הופה יכירו את עולם המכינות ויקבלו כלים לזהות את התלמידים שמכינה יכולה להתאים להם.</p>
     <p><b>אנחנו מזמינים את המכינה שלכם להציג:</b> מי אתם, למי המכינה מתאימה, איך נראית שנה אצלכם ואיך נרשמים.</p>
-    <div class="when"><div><b>שני, 28.12.2026</b>בשעה 14:30 · בזום</div><div class="dl"><b>הרשמה עד 23.12</b>יום רביעי</div></div>
+    <div class="when"><div><b>שני, 28.12.2026</b>בשעה 14:30 · בזום</div><div class="dl"><b>הרשמה עד 25.12</b>יום שישי</div></div>
     <div class="note">כל מכינה תקבל כ-10 דקות להציג. צפויים להשתתף רכזי הופה מכ-40 בתי ספר. אחרי ההרשמה נחזור אליכם עם פרטי התיאום ונבקש פלייר של המכינה.</div></div>
     <section class="sec"><h2>פרטי ההרשמה</h2>`;
   QS.forEach(q=>h += qHTML(q));
@@ -217,7 +217,7 @@ async function submit(){
   showDone();
 }
 function showDone(){
-  app.innerHTML = `<div class="done"><div class="ok">✓</div><h2>נרשמתם, תודה!</h2><p>ההרשמה נשמרה. אחרי 23.12 נחזור אליכם עם פרטי התיאום לוובינר.</p>
+  app.innerHTML = `<div class="done"><div class="ok">✓</div><h2>נרשמתם, תודה!</h2><p>ההרשמה נשמרה. אחרי 25.12 נחזור אליכם עם פרטי התיאום לוובינר.</p>
     <button class="again" onclick="again()">הרשמה נוספת מהמכשיר הזה</button></div>`;
   window.scrollTo({top:0});
 }
@@ -228,7 +228,7 @@ const FORM_URL = new URL('webinar-mechinot.html', location.href).href;
 const MSG_HE = `שלום רב,
 עמותת הופה מקיימת ביום שני, 28.12 בשעה 14:30, וובינר בזום לצוותי בתי הספר שלנו: "חשיפה למכינות".
 נשמח שהמכינה שלכם תציג בו (כ-10 דקות): מי אתם, למי המכינה מתאימה, איך נראית שנה אצלכם ואיך נרשמים.
-הרשמה עד 23.12 כאן:
+הרשמה עד 25.12 כאן:
 ${FORM_URL}`;
 let RESP = [];
 function copy(txt, ok){
