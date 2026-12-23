@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נפגשים · מדברים שייכות | הרשמת בתי ספר | הופה</title>
+<meta property="og:title" content="נפגשים · מדברים שייכות — הרשמת עניין לבתי ספר">
+<meta property="og:description" content="תוכנית מפגשים לתלמידי י׳ מבתי ספר ומגזרים שונים. בתי ספר של הופה מוזמנים להירשם כמעוניינים">
+<meta property="og:image" content="https://meytalp-dev.github.io/hopa-nihul/posters/medabrim-shayachut.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E8348A;--pink-d:#c4206f;--y:#FFF200;--ink:#1d1b20;--muted:#6b6670;--line:#e8e2ea;--bg:#faf6f8;--card:#fff;--red:#c0392b;--green:#6f8a6c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.stripe{display:flex;height:5px}.stripe i{flex:1}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.wrap.wide{max-width:1000px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+header.top img{height:40px;display:block}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.2;margin:10px 0 4px;font-weight:800}
+.uline{display:block;width:90px;height:5px;border-radius:5px;background:var(--y);margin:0 0 14px}
+.poster{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 6px;background:#fff}
+.src{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.intro p{margin:0 0 10px;font-size:16.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fact{background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:10px 8px;text-align:center;font-size:14px;line-height:1.35}
+.fact b{display:block;font-size:19px;font-weight:800}
+.note{background:#fffde0;border:1px solid #efe58a;border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0 4px}
+h2.formh{font-size:22px;margin:26px 0 10px;font-weight:800}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.q.miss{border-color:var(--red);box-shadow:0 0 0 2px #f6d5d1}
+.qt{font-size:17px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.qh{font-size:13.5px;color:var(--muted);font-weight:400}
+.req{color:var(--pink)}
+.field,select,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.field:focus,select:focus,textarea:focus{outline:2px solid #f5b3d2;border-color:var(--pink)}
+.field.other{margin-top:8px}
+.ltr{direction:ltr;text-align:left}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{flex:1 1 40%;font:inherit;font-size:15.5px;font-weight:500;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink);cursor:pointer;min-height:46px}
+.opt.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.cta{display:flex;align-items:center;justify-content:center;font:inherit;font-size:18px;font-weight:700;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:13px 40px;cursor:pointer;min-height:52px;width:100%;margin-top:10px}
+.cta:disabled{opacity:.6;cursor:default}
+.err{color:var(--red);font-size:14.5px;margin-top:10px;text-align:center;min-height:1em}
+.done{text-align:center;padding:40px 6px}
+.done .ok{width:74px;height:74px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:38px}
+.done h2{font-size:28px;margin:0 0 8px}
+.again{font:inherit;font-size:14px;background:none;border:0;color:var(--pink-d);text-decoration:underline;cursor:pointer;margin-top:14px;padding:8px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 16px 22px}
+footer a{color:var(--pink-d)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+/* תצוגת ניהול */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0 12px}
+.kpi b{font-size:28px;font-weight:800;color:var(--pink-d);margin-left:6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14.5px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th{background:#f3eff4;font-weight:500;font-size:13.5px}
+.scroll{overflow-x:auto}
+@media (max-width:420px){ .facts{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="stripe"><i style="background:#E8348A"></i><i style="background:#FFF200"></i><i style="background:#E8348A"></i></div>
+<div class="wrap" id="wrap">
+  <header class="top">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="עמותת הופה"></a>
+  </header>
+  <div id="app"></div>
+</div>
+<footer>עמותת הופה · <a href="https://hopa.org.il" target="_blank" rel="noopener" dir="ltr">hopa.org.il</a></footer>
+<div id="toast" class="toast"></div>
+
+<script src="staff-code.js"></script>
+<script>
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec';
+const RESP_PREFIX = 'shayachut-';          // נשמר כ-intake_shayachut-<id> (קריאה רק עם קוד צוות)
+const DRAFT_KEY = 'shayachut_draft', SENT_KEY = 'shayachut_sent';
+const LS = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ADMIN = new URLSearchParams(location.search).has('admin');
+
+// בתי הספר של הופה (מ-Secure, 19.12.2026)
+const SCHOOLS = ["אורט אדיבי אשקלון","אורט כרמל חיפה","אורט מגשימים בית שאן","אורט מרום עכו","אורט צור ברק","דרור גליל","דרור נווה מדבר","חושן","טכנולוגי לקייה","מבואות חרמון שבילי הצפון","מנאראת טורעאן","סחנין אלאמאני","עמל אשדוד","עמל טכנולוגי רהט","עמל רמת דוד","עתיד אבדאע ביר אלמכסור","עתיד מגשימים כרמיאל","עתיד קריית מוצקין","תיכון אורט בית הערבה ירושלים","תיכון חברתי חיפה","תיכון חברתי מצפה רמון","תיכון חברתי תל אביב דרור","תיכון חטוואת ירכא אבו סנאן","תיכון יוצר עתיד בנות ג׳וליס","תיכון יוצר עתיד פלמחים","תיכון נחלים","תיכון שיח"];
+const ROLES = ['מנהל/ת','רכז/ת','מחנך/ת','אחר'];
+
+let ANS = {};
+try{ ANS = JSON.parse(LS.get(DRAFT_KEY)||'{}') || {}; }catch(e){ ANS = {}; }
+let SENDING = false, TRIED = false;
+const app = document.getElementById('app');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400);}
+function save(){ LS.set(DRAFT_KEY, JSON.stringify(ANS)); }
+const str = k => String(ANS[k]||'').trim();
+const mailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const phoneOk = v => v.replace(/\D/g,'').length >= 9;
+const school = () => ANS.school==='other' ? str('schoolOther') : str('school');
+const role = () => ANS.role==='אחר' ? (str('roleOther') || 'אחר') : str('role');
+const ok = {
+  school: () => !!school(),
+  name: () => str('name').length >= 2,
+  role: () => ROLES.includes(ANS.role),
+  phone: () => phoneOk(str('phone')),
+  email: () => mailOk(str('email'))
+};
+
+function intro(){
+  return `<div class="intro"><h1>נפגשים · מדברים שייכות</h1><span class="uline"></span>
+    <img class="poster" src="posters/medabrim-shayachut.jpg" alt="נפגשים – מדברים שייכות: תוכנית לתלמידי כיתות י׳ של האגף הביטחוני-חברתי במשרד הביטחון">
+    <p class="src">מתוך קטלוג התוכניות של האגף הביטחוני-חברתי, משרד הביטחון</p>
+    <p>תוכנית שמפגישה תלמידי כיתות י׳ מבתי ספר שונים וממגזרים שונים. התלמידים מקשיבים זה לזה, מדברים בפתיחות ובכבוד, מגלים מה משותף להם ומה שונה, ויוצרים קשר אמיתי פנים אל פנים.</p>
+    <div class="facts">
+      <div class="fact"><b>כיתות י׳</b>קהל היעד</div>
+      <div class="fact"><b>4 מפגשים</b>הכנה, שני מפגשי אירוח הדדי ומפגש שיא בחוץ</div>
+      <div class="fact"><b>בי״ס שותף</b>ממגזר אחר</div>
+    </div>
+    <div class="note">ההרשמה כאן היא הבעת עניין. הופה תעביר את בתי הספר המעוניינים לאגף, ו<b>האגף הביטחוני-חברתי הוא שבוחר את המסגרות המשתתפות</b>, לפי שיקולים מקצועיים ולפי צורכי התוכנית.</div>
+  </div>`;
+}
+
+function render(){
+  const m = k => TRIED && !ok[k]() ? ' miss' : '';
+  const s = ANS.school||'';
+  app.innerHTML = intro() + `
+    <h2 class="formh">בית הספר שלנו מעוניין להצטרף</h2>
+    <section>
+      <div class="q${m('school')}" id="q_school"><div class="qt">בית ספר <span class="req">*</span></div>
+        <select onchange="setV('school',this.value)"><option value="">בחרו בית ספר</option>${SCHOOLS.map(x=>`<option${s===x?' selected':''}>${esc(x)}</option>`).join('')}<option value="other"${s==='other'?' selected':''}>בית ספר אחר</option></select>
+        ${s==='other'?`<input class="field other" placeholder="שם בית הספר" value="${esc(ANS.schoolOther||'')}" oninput="setT('schoolOther',this.value)">`:''}</div>
+      <div class="q${m('name')}" id="q_name"><div class="qt">שם איש/אשת הקשר <span class="req">*</span></div>
+        <input class="field" autocomplete="name" value="${esc(ANS.name||'')}" oninput="setT('name',this.value)"></div>
+      <div class="q${m('role')}" id="q_role"><div class="qt">תפקיד <span class="req">*</span></div>
+        <div class="opts">${ROLES.map(t=>`<button type="button" class="opt${ANS.role===t?' on':''}" onclick="setV('role','${t}')">${t}</button>`).join('')}</div>
+        ${ANS.role==='אחר'?`<input class="field other" placeholder="מה התפקיד?" value="${esc(ANS.roleOther||'')}" oninput="setT('roleOther',this.value)">`:''}</div>
+      <div class="q${m('phone')}" id="q_phone"><div class="qt">טלפון <span class="req">*</span></div>
+        <input class="field ltr" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" value="${esc(ANS.phone||'')}" oninput="setT('phone',this.value)"></div>
+      <div class="q${m('email')}" id="q_email"><div class="qt">מייל <span class="req">*</span></div>
+        <input class="field ltr" dir="ltr" type="email" inputmode="email" autocomplete="email" value="${esc(ANS.email||'')}" oninput="setT('email',this.value)"></div>
+      <div class="q" id="q_classes"><div class="qt">כמה כיתות י׳ יש בבית הספר? <span class="qh">(לא חובה)</span></div>
+        <input class="field" inputmode="numeric" value="${esc(ANS.classes||'')}" oninput="setT('classes',this.value)"></div>
+      <div class="q" id="q_notes"><div class="qt">משהו שחשוב לנו שתדעו <span class="qh">(לא חובה)</span></div>
+        <textarea oninput="setT('notes',this.value)">${esc(ANS.notes||'')}</textarea></div>
+    </section>
+    <button class="cta" id="sendBtn" onclick="submit()">אנחנו מעוניינים להצטרף</button><div class="err" id="err"></div>`;
+}
+const rerender = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
+function setT(k, v){ ANS[k] = v; save(); }
+function setV(k, v){ ANS[k] = v; save(); rerender(); }
+
+/* ---------- גיליון ---------- */
+function jsonpOnce(params, tmo){
+  return new Promise((res,rej)=>{
+    const cb='cb'+Math.random().toString(36).slice(2);
+    const s=document.createElement('script');
+    const timer=setTimeout(()=>{ window[cb]=()=>{}; s.remove(); rej(new Error('timeout')); }, tmo);
+    window[cb]=d=>{clearTimeout(timer); delete window[cb]; s.remove(); res(d);};
+    s.src=EXEC_URL+'?'+new URLSearchParams(Object.assign({callback:cb},params)).toString();
+    s.onerror=()=>{clearTimeout(timer); delete window[cb]; s.remove(); rej(new Error('network'));};
+    document.head.appendChild(s);
+  });
+}
+async function fetchOnce(params, tmo){
+  const ctl = new AbortController(); const timer = setTimeout(()=>ctl.abort(), tmo);
+  try{
+    const r = await fetch(EXEC_URL+'?'+new URLSearchParams(params).toString(), {credentials:'omit', cache:'no-store', redirect:'follow', signal:ctl.signal});
+    const txt = await r.text();
+    try{ return JSON.parse(txt); }catch(e){ throw new Error('bad response '+r.status); }
+  } finally { clearTimeout(timer); }
+}
+async function jsonp(params, onRetry){
+  let err;
+  for (let i=1;i<=4;i++){
+    try{ return await fetchOnce(params, 25000); } catch(e){ err=e; }
+    try{ return await jsonpOnce(params, 25000); } catch(e){ err=e; if(onRetry) onRetry(i+1); }
+  }
+  throw err;
+}
+
+async function submit(){
+  if(SENDING) return;
+  TRIED = true;
+  const missing = Object.keys(ok).filter(k=>!ok[k]());
+  if(missing.length){
+    render();
+    document.getElementById('err').textContent = 'יש שדות חובה חסרים או לא תקינים (מסומנים באדום)';
+    document.getElementById('q_'+missing[0]).scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  const err = document.getElementById('err'); err.textContent = '';
+  SENDING = true; const btn = document.getElementById('sendBtn'); btn.disabled = true; btn.textContent = 'שולח…';
+  const payload = {v:1, ts:new Date().toISOString(), program:'מדברים שייכות', school:school(), name:str('name'), role:role(), phone:str('phone'), email:str('email'), classes:str('classes'), notes:str('notes')};
+  const params = {action:'intakeSubmit', school:RESP_PREFIX+Date.now().toString(36)+Math.random().toString(36).slice(2,6), json:JSON.stringify(payload)};
+  const fail = () => { SENDING=false; btn.disabled=false; btn.textContent='אנחנו מעוניינים להצטרף'; err.textContent='השליחה לא הצליחה. בדקו שיש אינטרנט ולחצו שוב, הפרטים שמורים במכשיר.'; };
+  try{
+    const r = await jsonp(params, ()=>{ btn.textContent = 'גוגל מתעכב, מנסה שוב…'; });
+    if(!r || !r.ok) return fail();
+  }catch(e){ return fail(); }
+  LS.del(DRAFT_KEY); LS.set(SENT_KEY, payload.ts);
+  showDone();
+}
+function showDone(){
+  app.innerHTML = `<div class="done"><div class="ok">✓</div><h2>קיבלנו, תודה!</h2>
+    <p>בית הספר נרשם כמעוניין בתוכנית "נפגשים · מדברים שייכות".<br>נעביר את הפרטים לאגף הביטחוני-חברתי וניצור קשר.</p>
+    <div><button class="again" onclick="again()">הרשמה של בית ספר נוסף מהמכשיר הזה</button></div></div>`;
+  window.scrollTo({top:0});
+}
+function again(){ ANS={}; TRIED=false; SENDING=false; LS.del(SENT_KEY); LS.del(DRAFT_KEY); render(); window.scrollTo({top:0}); }
+
+/* ---------- תצוגת ניהול (?admin) — קוד צוות ---------- */
+let ROWS = [];
+async function loadAdmin(){
+  document.getElementById('wrap').classList.add('wide');
+  app.innerHTML = '<h1>מדברים שייכות · בתי ספר מעוניינים</h1><span class="uline"></span><div class="card">טוען מהגיליון…</div>';
+  try{
+    const r = await jsonp({action:'storeAll', secret:GS_SECRET});
+    if(!r || !r.ok) throw new Error((r&&r.error)||'err');
+    const st = r.store||{};
+    ROWS = Object.keys(st).filter(k=>k.indexOf('intake_'+RESP_PREFIX)===0 && st[k] && st[k].school && !st[k]._test)
+      .map(k=>Object.assign({id:k}, st[k])).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    renderAdmin();
+  }catch(e){
+    if(window.staffCodeFail && staffCodeFail(e, app)) return;
+    app.innerHTML = '<div class="card">לא הצלחתי לטעון מהגיליון. <button class="btn" onclick="loadAdmin()">לנסות שוב</button></div>';
+  }
+}
+const fmtDate = ts => { try{ return new Date(ts).toLocaleDateString('he-IL'); }catch(e){ return ''; } };
+function renderAdmin(){
+  app.innerHTML = `<h1>מדברים שייכות · בתי ספר מעוניינים</h1><span class="uline"></span>
+    <div class="kpi"><b>${ROWS.length}</b>בתי ספר נרשמו</div>
+    <div style="margin-bottom:10px"><button class="btn" onclick="copyTsv()">העתקה לאקסל</button> <button class="btn" onclick="loadAdmin()">רענון</button></div>
+    ${ROWS.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>בית ספר</th><th>איש/אשת קשר</th><th>תפקיד</th><th>טלפון</th><th>מייל</th><th>כיתות י׳</th><th>הערות</th><th>תאריך</th></tr></thead><tbody>
+    ${ROWS.map(p=>`<tr><td><b>${esc(p.school)}</b></td><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td dir="ltr"><a href="tel:${esc(p.phone)}">${esc(p.phone)}</a></td><td dir="ltr"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></td><td>${esc(p.classes)}</td><td>${esc(p.notes)}</td><td>${fmtDate(p.ts)}</td></tr>`).join('')}
+    </tbody></table></div>` : '<div class="card">עדיין אין הרשמות.</div>'}`;
+}
+function copyTsv(){
+  const head = ['בית ספר','איש/אשת קשר','תפקיד','טלפון','מייל','כיתות י׳','הערות','תאריך'];
+  const clean = v => String(v==null?'':v).replace(/[\t\r\n]+/g,' ');
+  const lines = [head.join('\t')].concat(ROWS.map(p=>[p.school,p.name,p.role,p.phone,p.email,p.classes,p.notes,fmtDate(p.ts)].map(clean).join('\t')));
+  const t = lines.join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast('הועתק. אפשר להדביק באקסל'), ()=>{ prompt('העתיקו:', t); });
+}
+
+if(ADMIN) loadAdmin();
+else if(LS.get(SENT_KEY) && !Object.keys(ANS).length) showDone();
+else render();
+</script>
+</body>
+</html>
