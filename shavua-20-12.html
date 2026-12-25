@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיכום שבועי למטה · 20.12–24.12 · הופה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E8348A;--pink-d:#C2185B;--pink-s:#FCE7F2;--yellow:#FFF200;--yellow-d:#FFD500;--yellow-s:#FFFCE6;--ink:#141414;--mute:#6b6b6b;--green:#3BA55C;--blue:#3D7DD8;--line:#ececec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.bar{height:6px;background:linear-gradient(90deg,var(--yellow),var(--pink))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+header.top img{height:46px}
+header.top .kick{font-size:14px;color:var(--mute);font-weight:500;text-align:right}
+
+.hero{background:var(--ink);color:#fff;border-radius:28px;padding:34px 26px 30px;margin:14px 0 26px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(30px,6.4vw,52px);font-weight:900;line-height:1.1;margin:16px 0 10px}
+.hero h1 .n{color:var(--yellow)}
+.hero p{font-size:17px;color:#d8d8d8;max-width:600px}
+.hero .glow{position:absolute;inset:auto -80px -120px auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,52,138,.55),transparent 65%);pointer-events:none}
+
+h2{font-size:clamp(22px,4.4vw,30px);font-weight:900;margin:34px 0 6px}
+.sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mem{border:2px solid var(--line);border-radius:20px;padding:20px 18px}
+.mem.wide{grid-column:1/-1}
+.mem .top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.mem h3{font-size:22px;font-weight:900}
+.mem h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.mem .big{margin-inline-start:auto;font-size:30px;font-weight:900;color:var(--pink);text-align:left}
+.mem .big small{font-size:13px;color:var(--mute);font-weight:500;display:block;line-height:1}
+.mem ul{list-style:none;font-size:15px}
+.mem li{padding:5px 0;border-top:1px dashed var(--line)}
+.mem li:first-child{border-top:0}
+.mem.quiet{background:#fafafa}
+
+.strip{display:flex;height:30px;border-radius:10px;overflow:hidden;margin:6px 0 10px}
+.strip div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;min-width:0}
+.s1{background:var(--green)}.s2{background:var(--blue)}.s3{background:#9e9e9e}.s4{background:#d9d9d9;color:var(--ink)!important}.s5{background:var(--yellow-d);color:var(--ink)!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block;flex:none}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--yellow-s);border-radius:18px;padding:16px}
+.kpi b{display:block;font-size:34px;font-weight:900;color:var(--pink);line-height:1.1}
+.kpi span{font-size:14px;font-weight:500}
+.rows{display:grid;gap:8px;margin:6px 0 8px}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;align-items:center;gap:10px;font-size:15px}
+.row .lab{font-weight:500}
+.row .trk{height:16px;background:#f2f2f2;border-radius:99px;overflow:hidden;display:flex}
+.row .f{height:100%;background:var(--pink)}
+.row .f.g{background:var(--green)}.row .f.b{background:var(--blue)}.row .f.y{background:var(--yellow-d)}.row .f.k{background:#9e9e9e}.row .f.l{background:#d9d9d9}
+.row .num{font-weight:900;text-align:left}
+.note{font-size:13px;color:var(--mute);margin-top:4px}
+.box{border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.box h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.box ul{list-style:none;font-size:15px}
+.box li{padding:5px 0;border-top:1px dashed var(--line)}
+.box li:first-child{border-top:0}
+table.sch{width:100%;border-collapse:collapse;font-size:15px}
+table.sch th{text-align:right;font-size:13px;color:var(--mute);font-weight:500;padding:6px 4px;border-bottom:2px solid var(--line)}
+table.sch td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.sch td.n{font-weight:900;text-align:center;width:70px}
+table.sch td.z{color:#bdbdbd}
+table.sch td.hot{color:var(--pink-d)}
+@media (max-width:520px){.row{grid-template-columns:110px 1fr 30px;font-size:14px}}
+
+.next{background:var(--pink-s);border-radius:24px;padding:22px 20px;margin:34px 0 10px}
+.next h2{margin-top:0}
+.next ol{padding-inline-start:22px;font-size:16px}
+.next li{margin:8px 0}
+.next b{color:var(--pink-d)}
+
+footer{padding:26px 0 36px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+footer a{color:var(--pink-d);font-weight:700}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+@media (max-width:520px){.hero{padding:28px 20px 26px}.strip div{font-size:12px}}
+.was{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap">
+  <header class="top">
+    <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה"></a>
+    <span class="kick">סיכום למטה · צוות הבוגרים · <span class="ltr">20.12–24.12.2026</span></span>
+  </header>
+
+  <section class="hero">
+    <span class="tag">השבוע בצוות הבוגרים</span>
+    <h1>טיפלנו בפניות של<br><span class="n">104</span> בוגרים</h1>
+    <p>לעומת 69 בשבוע שעבר. בנוסף מולאו לפחות 86 שאלוני מיפוי, ו‑4 בתי ספר נוספים כבר קיבלו את השאלון.</p>
+    <div class="glow"></div>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><b>104</b><span>פניות שטיפלנו בהן השבוע<br>33 מהן נסגרו</span><em class="was" style="font-style:normal">שבוע שעבר: 69, מהן 22 נסגרו</em></div>
+    <div class="kpi"><b>139</b><span>פניות פתוחות כרגע</span><em class="was" style="font-style:normal">שבוע שעבר: 114</em></div>
+    <div class="kpi" style="background:var(--pink-s)"><b>41</b><span>פניות חדשות שעוד לא שויכו</span><em class="was" style="font-style:normal">שבוע שעבר: 16</em></div>
+    <div class="kpi" style="background:var(--pink-s)"><b>68</b><span>פניות שמסומנות "עוד לא חזרו אליהם"<br>(כולל 41 החדשות)</span><em class="was" style="font-style:normal">שבוע שעבר: 50</em></div>
+    <div class="kpi" style="background:#eef4fd"><b style="color:var(--blue)">71</b><span>פניות במעקב: כבר דיברנו או ניסינו</span><em class="was" style="font-style:normal">שבוע שעבר: 64</em></div>
+  </div>
+  <p class="note" style="margin-top:-6px">הפניות נספרו לפי בוגר, כמו ב‑HOPA Secure. בשבוע שעבר הכותרת הייתה "יצרנו קשר עם 84 בוגרים", וכללה 41 בוגרים שהמלגאים דיברו איתם. השבוע תוצאות השיחות של המלגאים כמעט לא תועדו, ולכן אי אפשר להשוות למספר הזה.</p>
+
+  <h2>המלגאים</h2>
+  <p class="sub">שיחות לבוגרים שעוד לא מילאו את שאלון המיפוי, לפי דיווחי השעות והמשימות.</p>
+  <div class="team">
+    <div class="mem">
+      <div class="top"><h3>גיאן <small>· כרמל חיפה, סח'נין ועוד</small></h3><div class="big">10<small>שיחות</small></div></div>
+      <ul>
+        <li>התחילה לעבוד השבוע, אחרי הדרכה עם אסמאא</li>
+        <li>6 שיחות לבוגרי אורט כרמל חיפה ו‑4 לבוגרי אל אמאני סח'נין</li>
+        <li>מה יצא מהשיחות עוד לא נרשם</li>
+      </ul>
+    </div>
+    <div class="mem">
+      <div class="top"><h3>רותם <small>· מוצקין</small></h3><div class="big">2<small>בוגרים שטיפלה בהם</small></div></div>
+      <ul>
+        <li>הצליחה להשיג בוגר/ת שלא ענו לאף שיחה קודמת, והם הסכימו למלא יחד את השאלון</li>
+        <li>דיווח אחד השבוע, ביום ראשון</li>
+      </ul>
+    </div>
+    <div class="mem quiet">
+      <div class="top"><h3>ליאל <small>· דרור גליל, שיח, חברתי חיפה</small></h3></div>
+      <ul>
+        <li>דיווח שעות ראשון שנכנס לסיכום: יומיים, 22.12 ו‑23.12, בלי פירוט של מה נעשה</li>
+      </ul>
+    </div>
+    <div class="mem quiet">
+      <div class="top"><h3>נועם <small>· בית הערבה, ת"א דרור, חושן</small></h3></div>
+      <ul>
+        <li>אין דיווח לשבוע הזה. הדיווח האחרון הוא מ‑17.12 (בשבוע שעבר: 52 שיחות)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>הצוות</h2>
+  <div class="team">
+    <div class="mem">
+      <div class="top"><h3>מיטב</h3><div class="big">89<small>בוגרים שטיפלה בהם</small></div></div>
+      <div class="rows">
+        <div class="row"><span class="lab">נסגרו</span><span class="trk"><span class="f g" style="width:91%"></span></span><span class="num">29</span></div>
+        <div class="row"><span class="lab">הופנו, ועוד במעקב</span><span class="trk"><span class="f b" style="width:31%"></span></span><span class="num">10</span></div>
+        <div class="row"><span class="lab">בבירור</span><span class="trk"><span class="f y" style="width:38%"></span></span><span class="num">12</span></div>
+        <div class="row"><span class="lab">לחזור אליהם</span><span class="trk"><span class="f y" style="width:19%"></span></span><span class="num">6</span></div>
+        <div class="row"><span class="lab">עוד לא הושגו</span><span class="trk"><span class="f l" style="width:100%"></span></span><span class="num">32</span></div>
+      </div>
+      <p class="note" style="margin-bottom:8px">שבוע שעבר: 64 בוגרים. 79 בוגרים משויכים אליה כרגע.</p>
+      <ul>
+        <li>חזרה לכל הפניות הפתוחות ולכל מי שלא ענו</li>
+        <li>פנתה ל‑14 בוגרים של התיכון החברתי חיפה, יום אחרי שמילאו את השאלון</li>
+        <li>ענתה לבוגרים מעכו ומנחלים</li>
+        <li>קשרים עם גופים: העובדת הסוציאלית של תוכנית ניצוץ גדעון, מט"י</li>
+        <li>ניסתה להשיג את תוכנית דוד, עוד בלי הצלחה</li>
+      </ul>
+    </div>
+    <div class="mem">
+      <div class="top"><h3>אסמאא</h3><div class="big">13<small>בוגרים שטיפלה בהם</small></div></div>
+      <div class="rows">
+        <div class="row"><span class="lab">נסגרו</span><span class="trk"><span class="f g" style="width:67%"></span></span><span class="num">4</span></div>
+        <div class="row"><span class="lab">בבירור</span><span class="trk"><span class="f y" style="width:50%"></span></span><span class="num">3</span></div>
+        <div class="row"><span class="lab">עוד לא הושגו</span><span class="trk"><span class="f l" style="width:100%"></span></span><span class="num">6</span></div>
+      </div>
+      <p class="note" style="margin-bottom:8px">שבוע שעבר: 5 בוגרים. 16 בוגרים משויכים אליה כרגע.</p>
+      <ul>
+        <li>מודל עבודה חדש לביר אלמכסור: ההורים כשותפים. שיחות עם הורים, הצגת הליווי, והם יעזרו לבוגרים למלא את השאלון</li>
+        <li>הכינה הודעות וואטסאפ מותאמות למי שלא ענו</li>
+        <li>פנתה לכל רכזי הבוגרים להשלמת פרטים חסרים, ושלחה לכל אחד קישור למלגות</li>
+        <li>ריכזה קובץ אנשי קשר של מרכזי ריאן בצפון, ושוחחה עם מנהל/ת ההכשרות בריאן אלפנאן</li>
+        <li>שותפויות: מרכז הזדמנות חיפה (נקבעת פגישה עם ההנהלה), יתד בדרום, ושותפות לאזור ביר אלמכסור ולחברה הבדואית בצפון</li>
+        <li>הדריכה את גיאן</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>שאלוני מיפוי</h2>
+  <p class="sub">4 בתי ספר נוספו השבוע לרשימת מי שקיבלו את השאלון, לפי מעקב בתי הספר ב‑HOPA Secure.</p>
+  <div class="box" style="margin-top:0">
+    <table class="sch">
+      <thead><tr><th>בית הספר</th><th style="text-align:center">נשלח</th><th style="text-align:center">בוגרים</th><th style="text-align:center">ענו עד עכשיו</th></tr></thead>
+      <tbody>
+        <tr><td>תיכון חברתי חיפה</td><td class="n"><span class="ltr">23.12</span></td><td class="n">216</td><td class="n hot">38</td></tr>
+        <tr><td>אורט אדיבי אשקלון</td><td class="n z" style="font-weight:400;font-size:13px">לא רשום</td><td class="n">323</td><td class="n hot">30</td></tr>
+        <tr><td>עמל טכנולוגי רהט</td><td class="n z" style="font-weight:400;font-size:13px">לא רשום</td><td class="n">266</td><td class="n hot">8</td></tr>
+        <tr><td>דרור נווה מדבר</td><td class="n z" style="font-weight:400;font-size:13px">לא רשום</td><td class="n">18</td><td class="n z">0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">התשובות הראשונות הגיעו מרהט ב‑20.12 ומאשקלון ב‑21.12. ברהט חסר מספר טלפון ל‑100 בוגרים.</p>
+    <p class="note">השבוע מולאו לפחות 86 שאלונים, רובם בחברתי חיפה (38), באשקלון (25), ברהט (8) ובדרור גליל (5). לא ספרנו כ‑44 שאלונים שרשומים כולם בתאריך 22.12, כי נראה שהם תשובות ישנות שהוזנו למערכת באותו יום.</p>
+    <p class="note">בסך הכול השאלון נשלח עד היום ל‑24 בתי ספר (בשבוע שעבר 20). עוד לא נשלח ל‑5: מבואות חרמון, חטוואת ירכא אבו סנאן, עתיד בנות ג׳וליס, ושני בתי ספר חדשים: אמית טכנולוגי רמלה ואמית האופק אור עקיבא.</p>
+  </div>
+
+  <h2>פניות הבוגרים השבוע</h2>
+  <p class="sub">פניות שהגיעו מבוגרים דרך שאלון המיפוי. ספרנו בוגרים ולא פניות, כי לבוגר אחד יכולות להיות כמה פניות.</p>
+  <div class="kpis">
+    <div class="kpi"><b>60</b><span>בוגרים פתחו פנייה חדשה</span><em class="was" style="font-style:normal">שבוע שעבר: 67</em></div>
+    <div class="kpi"><b>104</b><span>בוגרים שהצוות טיפל בהם</span><em class="was" style="font-style:normal">שבוע שעבר: 69</em></div>
+    <div class="kpi"><b>23</b><span>הופנו לגורם מתאים</span><em class="was" style="font-style:normal">שבוע שעבר: 15</em></div>
+  </div>
+  <div class="rows" role="list" aria-label="מה יצא מ-104 הבוגרים שטופלו השבוע">
+        <div class="row" role="listitem"><span class="lab">קיבלו מענה ישיר</span><span class="trk"><span class="f g" style="width:5%"></span></span><span class="num">2</span></div>
+        <div class="row" role="listitem"><span class="lab">הופנו לגורם מתאים</span><span class="trk"><span class="f b" style="width:57%"></span></span><span class="num">23</span></div>
+        <div class="row" role="listitem"><span class="lab">בבירור: מחפשים מענה</span><span class="trk"><span class="f y" style="width:42%"></span></span><span class="num">17</span></div>
+        <div class="row" role="listitem"><span class="lab">ביקשו שנחזור אליהם</span><span class="trk"><span class="f y" style="width:15%"></span></span><span class="num">6</span></div>
+        <div class="row" role="listitem"><span class="lab">לא רלוונטי כרגע</span><span class="trk"><span class="f k" style="width:40%"></span></span><span class="num">16</span></div>
+        <div class="row" role="listitem"><span class="lab">עוד לא הושגו</span><span class="trk"><span class="f l" style="width:100%"></span></span><span class="num">40</span></div>
+      </div>
+  <p class="note">הפניות החדשות הגיעו בעיקר מהתיכון החברתי חיפה (24 בוגרים), מאשקלון (22) ומרהט (8). "עוד לא הושגו" = אין מענה, טלפון מנותק או נשלחה הודעה. הספירה היא לפי ההערה האחרונה בכל כרטיס.</p>
+
+  <div class="team">
+    <div class="box">
+      <h3>איך נסגרו 33 הפניות</h3>
+      <ul>
+        <li>16 סומנו "לא רלוונטי": כרגע אין צורך בעזרה</li>
+        <li>13 הופנו לגורם מתאים</li>
+        <li>2 קיבלו מענה ישיר</li>
+        <li>2 נסגרו כי לא היה מענה מהבוגרים</li>
+      </ul>
+      <p class="note">הכי הרבה סגירות: נחלים (7) וכרמיאל (5, דרך רכז/ת הבוגרים של בית הספר).</p>
+    </div>
+    <div class="box">
+      <h3>לאן הפנינו</h3>
+      <ul>
+        <li>תעסוקה לחיילים ולצעירים: תעסוקחיל, מרכז הזדמנות</li>
+        <li>השלמת בגרויות: רכזי הבוגרים בבתי הספר ואנשי קשר להשלמה</li>
+        <li>הכשרה מקצועית: ריאן וקורסים מקצועיים</li>
+        <li>ליווי אישי: יתד, ניצוץ גדעון</li>
+        <li>מכינות והכוונה: מלגה למכינה, גורמי הכוונה לימודית</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>הפניות הפתוחות עכשיו</h2>
+  <p class="sub">כל הפניות שעוד לא נסגרו ב‑HOPA Secure, נכון ל‑25.12.</p>
+  <div class="kpis">
+    <div class="kpi"><b>139</b><span>פניות פתוחות</span><em class="was" style="font-style:normal">שבוע שעבר: 114</em></div>
+    <div class="kpi"><b>23</b><span>בתי ספר</span><em class="was" style="font-style:normal">שבוע שעבר: 20</em></div>
+    <div class="kpi"><b>68</b><span>עוד לא חזרו אליהם</span><em class="was" style="font-style:normal">שבוע שעבר: 50</em></div>
+    <div class="kpi"><b>13</b><span>פתוחות יותר מחודש</span><em class="was" style="font-style:normal">שבוע שעבר: 24</em></div>
+  </div>
+  <p class="note" style="margin-top:-6px">מתוך ה‑68, ב‑22 כרטיסים כבר יש הערה של הצוות, והמערכת עדיין סופרת אותם כממתינים. ב‑46 אין שום הערה או ניסיון קשר.</p>
+
+  <div class="box">
+    <h3>לפי בית ספר</h3>
+    <table class="sch">
+      <thead><tr><th>בית הספר</th><th style="text-align:center">שבוע שעבר</th><th style="text-align:center">פתוחות עכשיו</th><th style="text-align:center">עוד לא חזרו אליהם</th></tr></thead>
+      <tbody>
+        <tr><td>אורט אדיבי אשקלון</td><td class="n" style="font-weight:500">1</td><td class="n">22</td><td class="n hot">22</td></tr>
+        <tr><td>תיכון חברתי חיפה</td><td class="n z" style="font-weight:500">0</td><td class="n">21</td><td class="n hot">13</td></tr>
+        <tr><td>אורט מרום עכו</td><td class="n" style="font-weight:500">17</td><td class="n">15</td><td class="n hot">6</td></tr>
+        <tr><td>תיכון נחלים</td><td class="n" style="font-weight:500">18</td><td class="n">11</td><td class="n z">0</td></tr>
+        <tr><td>אורט מגשימים בית שאן</td><td class="n" style="font-weight:500">10</td><td class="n">9</td><td class="n">1</td></tr>
+        <tr><td>עמל טכנולוגי רהט</td><td class="n z" style="font-weight:500">0</td><td class="n">7</td><td class="n hot">6</td></tr>
+        <tr><td>אורט בית הערבה</td><td class="n" style="font-weight:500">8</td><td class="n">6</td><td class="n z">0</td></tr>
+        <tr><td>תיכון חברתי מצפה רמון</td><td class="n" style="font-weight:500">8</td><td class="n">6</td><td class="n z">0</td></tr>
+        <tr><td>אל אמאני סח'נין</td><td class="n" style="font-weight:500">5</td><td class="n">5</td><td class="n">2</td></tr>
+        <tr><td>מנאראת טורעאן</td><td class="n" style="font-weight:500">5</td><td class="n">4</td><td class="n hot">4</td></tr>
+        <tr><td>דרור גליל</td><td class="n" style="font-weight:500">2</td><td class="n">4</td><td class="n hot">4</td></tr>
+        <tr><td>עתיד קריית מוצקין</td><td class="n" style="font-weight:500">2</td><td class="n">4</td><td class="n">2</td></tr>
+        <tr><td>תיכון חברתי ת"א דרור</td><td class="n" style="font-weight:500">4</td><td class="n">4</td><td class="n z">0</td></tr>
+        <tr><td>אורט כרמל חיפה</td><td class="n" style="font-weight:500">5</td><td class="n">3</td><td class="n">2</td></tr>
+        <tr><td>עמל אשדוד</td><td class="n" style="font-weight:500">4</td><td class="n">3</td><td class="n">2</td></tr>
+        <tr><td>עתיד מגשימים כרמיאל</td><td class="n" style="font-weight:500">8</td><td class="n">3</td><td class="n z">0</td></tr>
+        <tr><td>אורט צור ברק</td><td class="n" style="font-weight:500">4</td><td class="n">3</td><td class="n z">0</td></tr>
+        <tr><td>חושן</td><td class="n" style="font-weight:500">3</td><td class="n">2</td><td class="n">1</td></tr>
+        <tr><td>טכנולוגי לקייה</td><td class="n" style="font-weight:500">2</td><td class="n">2</td><td class="n">1</td></tr>
+        <tr><td>עתיד אבדאע ביר אלמכסור</td><td class="n" style="font-weight:500">4</td><td class="n">2</td><td class="n">1</td></tr>
+        <tr><td>תיכון שיח</td><td class="n z" style="font-weight:500">0</td><td class="n">1</td><td class="n">1</td></tr>
+        <tr><td>עמל רמת דוד</td><td class="n" style="font-weight:500">3</td><td class="n">1</td><td class="n z">0</td></tr>
+        <tr><td>עתיד פלמחים</td><td class="n" style="font-weight:500">1</td><td class="n">1</td><td class="n z">0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">במוצקין נספרת גם פניית בדיקה אחת של הצוות.</p>
+  </div>
+
+  <div class="team">
+    <div class="box">
+      <h3>מה הבוגרים מבקשים</h3>
+      <div class="rows">
+        <div class="row"><span class="lab">תעסוקה וקריירה</span><span class="trk"><span class="f " style="width:100%"></span></span><span class="num">45</span></div>
+        <div class="row"><span class="lab">הכוונה לימודית</span><span class="trk"><span class="f " style="width:76%"></span></span><span class="num">34</span></div>
+        <div class="row"><span class="lab">הכשרה מקצועית</span><span class="trk"><span class="f " style="width:56%"></span></span><span class="num">25</span></div>
+        <div class="row"><span class="lab">השלמת בגרויות</span><span class="trk"><span class="f " style="width:42%"></span></span><span class="num">19</span></div>
+        <div class="row"><span class="lab">ענייני צבא</span><span class="trk"><span class="f " style="width:33%"></span></span><span class="num">15</span></div>
+        <div class="row"><span class="lab">מלגות</span><span class="trk"><span class="f " style="width:29%"></span></span><span class="num">13</span></div>
+      </div>
+      <p class="note">שבוע שעבר: תעסוקה 35, הכוונה לימודית 18, הכשרה מקצועית 20, בגרויות 17, צבא 13, מלגות 10. ועוד 63 בקשות בנושאים אחרים, כמו בשבוע שעבר. בוגר יכול לבקש כמה נושאים.</p>
+    </div>
+    <div class="box">
+      <h3>אצל מי הפניות</h3>
+      <div class="rows">
+        <div class="row"><span class="lab">מיטב</span><span class="trk"><span class="f b" style="width:100%"></span></span><span class="num">79</span></div>
+        <div class="row"><span class="lab">אסמאא</span><span class="trk"><span class="f b" style="width:20%"></span></span><span class="num">16</span></div>
+        <div class="row"><span class="lab">לא משויכות</span><span class="trk"><span class="f l" style="width:56%"></span></span><span class="num">44</span></div>
+      </div>
+      <p class="note">שבוע שעבר: מיטב 74, אסמאא 19, רכזת בית ספר 3, לא משויכות 18. כמה זמן הפנייה פתוחה: 57 בוגרים עד שבוע, 69 בין שבוע לחודש, 13 יותר מחודש.</p>
+    </div>
+  </div>
+
+  <section class="next">
+    <h2>לטיפול</h2>
+    <ol>
+      <li><b>44 פניות בלי אחראי/ת</b>, לעומת 18 בשבוע שעבר. 41 מהן חדשות, בעיקר מאשקלון (22), מהתיכון החברתי חיפה (7) ומרהט (6). צריך לשייך אותן.</li>
+      <li><b>לחזור לבוגרים:</b> 40 שניסינו להשיג השבוע ולא הצלחנו, ועוד 6 שביקשו שנחזור אליהם.</li>
+      <li><b>תיעוד של המלגאים:</b> רוב תוצאות השיחות לא נרשמו גם השבוע. חסרים דיווח של נועם ופירוט של ליאל, ותוצאות השיחות של גיאן.</li>
+      <li><b>22 כרטיסים שכבר טופלו ועדיין נספרים כממתינים</b> ב‑HOPA Secure. כדאי לבדוק איך המערכת סופרת אותם.</li>
+      <li><b>מעקב בתי הספר:</b> ל‑10 בתי ספר עוד אין קבוצת וואטסאפ לבוגרים, ולירכא אין עדיין רשימת בוגרים.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>מקור: דיווח השעות של הצוות, כרטיסי הבוגרים, תיבת הפניות ומעקב בתי הספר ב‑HOPA Secure, 20.12–24.12.2026. פניות פתוחות נכון ל‑25.12.</span>
+    <a href="https://hopa.org.il" target="_blank" rel="noopener" class="ltr">hopa.org.il</a>
+  </footer>
+</div>
+</body>
+</html>
