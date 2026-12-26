@@ -136,6 +136,10 @@
         <input type="text" id="school" name="school" placeholder="למשל: אורט מרום, עכו">
       </div>
       <div class="q">
+        <label class="lbl">עיר / יישוב</label>
+        <input type="text" name="city" placeholder="למשל: רמלה">
+      </div>
+      <div class="q">
         <div class="row2">
           <div><label class="lbl">שם מלא</label><input type="text" name="fullname" placeholder="השם שלך"></div>
           <div><label class="lbl">תפקיד</label><input type="text" name="role" placeholder="מנהל/ת, סגן/ית…"></div>
@@ -512,6 +516,7 @@ const preSchool = params.get('school') || '';
 const preCity   = params.get('city') || '';
 if(preSchool){ $('#school').value = preSchool; $('#schoolTag').textContent = preSchool; }
 else { $('#schoolTag').textContent = 'שאלון היכרות'; }
+if(preCity) $('#form [name="city"]').value = preCity;
 
 /* מצב התשובות (שאלות לחיצה) */
 const state = { keepcontact:'', info:'', how:[], who:[], prio:[],
@@ -552,7 +557,7 @@ document.querySelectorAll('[data-multi]').forEach(box=>{
 });
 
 /* התקדמות */
-const REQUIRED = ['school','fullname','coord_chosen','hours','list_has','share','keepcontact','info','challenge','prio','why','concern','days'];
+const REQUIRED = ['school','city','fullname','coord_chosen','hours','list_has','share','keepcontact','info','challenge','prio','why','concern','days'];
 function isRequired(name){ return name!=='days' || !$('#bookedLater').checked; }
 function fieldFilled(name){
   if(name in state) return Array.isArray(state[name]) ? state[name].length>0 : !!state[name];
@@ -585,7 +590,7 @@ $('#form').addEventListener('submit',async e=>{
   const g = n => ($('#form [name="'+n+'"]')?.value || '').trim();
   const payload = {
     school: g('school') || preSchool,
-    city: preCity,
+    city: g('city'),
     submittedAt: new Date().toISOString(),
     fullname:g('fullname'), role:g('role'), phone:g('phone'), email:g('email'),
     manager_email:g('manager_email'), symbol:g('symbol'), network: state.network==='אחר' ? ('אחר: '+($('#networkOther').value.trim()||'—')) : state.network, lang:state.lang,
