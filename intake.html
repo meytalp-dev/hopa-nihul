@@ -475,6 +475,8 @@
     <h2>קיבלנו, תודה רבה!</h2>
     <p>התשובות שלכם הגיעו לצוות הופה. נגיע לפגישה מוכנים — עם מה שבאמת חשוב לכם.</p>
     <p id="thanksBook" style="font-weight:600;color:var(--pink-dark)">נחזור אליכם בקרוב עם הצעה למועד הפגישה, לפי הימים והשעות שסימנתם.</p>
+    <a id="bookBtn" class="submit" style="display:none;text-decoration:none;margin-top:14px" target="_blank" rel="noopener">לבחירת מועד לפגישה</a>
+    <p id="bookNote" style="display:none;margin-top:12px">כדאי להירשם עם אותו מייל שכתבתם בשאלון. אם אף מועד לא מתאים, נחזור אליכם לפי הימים והשעות שסימנתם.</p>
   </div>
 </div>
 
@@ -484,7 +486,9 @@
 /* ===================== הגדרות — למלא פעם אחת ===================== */
 const CONFIG = {
   /* כתובת ה-Web App של Apps Script (אותה כתובת EXEC_URL של דף הניהול) */
-  EXEC_URL: 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec'
+  EXEC_URL: 'https://script.google.com/macros/s/AKfycby7ilGQKB0eypgYMJ0-F4PDgRUlhs12wB5NQVV3_gsm4U1iWec4aNzmeQ8qi7dFFBUoGw/exec',
+  /* דף קביעת הפגישות של מיטל ב-Google Calendar. ריק = הכפתור לא מופיע */
+  BOOKING_URL: ''
 };
 /* =============================================================== */
 
@@ -643,6 +647,11 @@ function showThanks(){
   $('#form').style.display='none';
   $('#thanks').classList.add('show');
   if($('#bookedLater').checked) $('#thanksBook').textContent='נתראה בפגישה שתיאמנו.';
+  /* היומן הוא לפגישות זום. מי שביקשו להיפגש בבית הספר מתואמים מולנו */
+  else if(/^https:\/\/calendar\.(app\.google|google\.com)\//.test(CONFIG.BOOKING_URL) && !state.meet_how.startsWith('פרונטלי')){
+    $('#thanksBook').textContent='אפשר לבחור כבר עכשיו מועד לפגישת ההיכרות בזום:';
+    $('#bookBtn').href=CONFIG.BOOKING_URL; $('#bookBtn').style.display='inline-block'; $('#bookNote').style.display='block';
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
