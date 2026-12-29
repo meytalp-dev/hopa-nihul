@@ -270,6 +270,7 @@
           <div class="opt-chip multi" data-v="תאריך לידה">תאריך לידה</div>
           <div class="opt-chip multi" data-v="מגמה">מגמה</div>
           <div class="opt-chip multi" data-v="שנת סיום">שנת סיום</div>
+          <div class="opt-chip multi" data-v="עיר מגורים">עיר מגורים</div>
         </div>
       </div>
       <div class="q" data-q="list_where">
@@ -388,6 +389,20 @@
           <div class="opt-chip multi" data-v="אין בכלל">אין בכלל</div>
         </div>
         <input type="text" id="armyOther" placeholder="איזו תוכנית?" style="display:none;margin-top:10px">
+      </div>
+
+      <div class="q">
+        <label class="lbl">באיזו עיר נמצאת לשכת הגיוס של התלמידים שלכם? <span class="opt">· לא חובה</span></label>
+        <input type="text" name="draft_office" placeholder="שם העיר">
+      </div>
+
+      <div class="q" data-q="draft_contact_has">
+        <label class="lbl">האם יש לכם איש קשר בלשכת הגיוס? <span class="opt">· לא חובה</span></label>
+        <div class="opts" data-single="draft_contact_has">
+          <div class="opt-chip" data-v="כן">כן</div>
+          <div class="opt-chip" data-v="לא">לא</div>
+        </div>
+        <input type="text" id="draftContact" name="draft_contact" placeholder="שם, תפקיד וטלפון" style="display:none;margin-top:10px">
       </div>
 
       <div class="q" data-q="mech_contact">
@@ -526,7 +541,7 @@ if(preCity) $('#form [name="city"]').value = preCity;
 const state = { keepcontact:'', info:'', how:[], who:[], prio:[],
   network:'', lang:'', coord_chosen:'', hours:'', commit:'',
   list_has:'', list_fields:[], list_where:[], share:'', wa_groups:'',
-  persist_known:'', army_prep:[], mech_contact:'', mech_connect:'',
+  persist_known:'', army_prep:[], draft_contact_has:'', mech_contact:'', mech_connect:'',
   days:[], times:[], meet_how:'' };
 
 /* בחירה יחידה */
@@ -538,6 +553,7 @@ document.querySelectorAll('[data-single]').forEach(box=>{
     c.classList.add('on'); state[key]=c.dataset.v; clearMiss(box); updateProgress();
     if(key==='network'){ const o=state.network==='אחר'; $('#networkOther').style.display=o?'block':'none'; if(o) $('#networkOther').focus(); }
     if(key==='persist_known'){ const y=state.persist_known==='כן'; $('#persistVal').style.display=y?'block':'none'; if(y) $('#persistVal').focus(); }
+    if(key==='draft_contact_has'){ const y=state.draft_contact_has==='כן'; $('#draftContact').style.display=y?'block':'none'; if(y) $('#draftContact').focus(); }
     if(key==='mech_contact'){ const y=state.mech_contact==='כן';
       $('#mechWhich').style.display=y?'block':'none'; $('#mechConnectBox').style.display=y?'none':'block';
       if(y) $('#mechWhich').focus(); }
@@ -605,6 +621,8 @@ $('#form').addEventListener('submit',async e=>{
     persist_known:state.persist_known, persist_val: state.persist_known==='כן' ? g('persist_val') : '',
     yg_count:g('yg_count'),
     army_prep:state.army_prep.map(v=> v==='אחר' ? ('אחר: '+($('#armyOther').value.trim()||'—')) : v).join(', '),
+    draft_office:g('draft_office'), draft_contact_has:state.draft_contact_has,
+    draft_contact: state.draft_contact_has==='כן' ? g('draft_contact') : '',
     mech_contact:state.mech_contact,
     mech_which: state.mech_contact==='כן' ? g('mech_which') : '',
     mech_connect: state.mech_contact==='לא' ? state.mech_connect : '',
