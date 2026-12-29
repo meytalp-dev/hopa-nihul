@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* הופה · סיכום שנה 2026. התוכן לפי שמונת הפרקים של לירון (26.12.26).
+/* הופה · סיכום שנה 2026. המבנה לפי חמשת הפרקים של המטה (29.12.26).
    כל פרק הוא במה בצבע משלו, עם מספר ענק ושרשרת דגלונים ביניהם. */
 :root{--yellow:#FFF200;--pink:#E8348A;--pink-deep:#C2185B;--blush:#FDEAF3;--ink:#231F20;--ink-2:#4A4446;--sand:#FFFBE0;--g:20px}
 *,*::before,*::after{box-sizing:border-box}
@@ -58,6 +58,11 @@ ul,ol{list-style:none}
 .pink{background:var(--pink);color:#fff}
 .pink .num{color:var(--yellow)}
 .yellow .num{color:var(--ink)}
+
+/* תוכנית בתוך פרק */
+.prog{font-weight:900;font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.025em;color:var(--pink-deep)}
+.prog:not(:first-child){margin-top:44px}
+.prog-sub{font-size:19px;font-weight:500;margin-top:-14px}
 
 /* שורות פעילות */
 .rows{display:grid}
@@ -173,61 +178,31 @@ footer a{color:inherit}
 
 <main>
 <section class="ch pink" data-party aria-labelledby="c1"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">1</span><h2 id="c1">השנה במספרים</h2><p class="sub">מ-6 בתי ספר ליותר מ-30, ובתי ספר נוספים בתהליכי קליטה.</p></div>
+  <div class="ch-head"><span class="num" aria-hidden="true">1</span><h2 id="c1">הופה במספרים</h2><p class="sub">מ-6 בתי ספר ליותר מ-30, ובתי ספר נוספים בתהליכי קליטה.</p></div>
   <div class="ch-body">
     <div class="nums rise">
       <div class="n y"><small>יותר מ-</small><b class="count">30</b><span class="t">בתי ספר</span></div>
       <div class="n"><small>כ-</small><b class="count">5,000</b><span class="t">בוגרים ובוגרות בתוכנית</span></div>
       <div class="n"><small>יותר מ-</small><b class="count">1,100</b><span class="t">מענים ותוכניות</span></div>
-      <div class="n k"><small></small><b class="count">301</b><span class="t">בוגרים פנו לליווי</span></div>
-    </div>
-    <ul class="rows"><li class="rise"><h3>פריסה בכל הארץ ובכל המגזרים</h3><p>בחברה היהודית, הערבית, הבדואית, הדרוזית והחרדית, ממבואות חרמון בצפון ועד מצפה רמון בדרום.</p></li></ul>
-  </div>
-</div></section>
-
-<section class="ch white" aria-labelledby="c2"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">2</span><h2 id="c2">הרחבת הפעילות ושותפויות מערכתיות</h2></div>
-  <div class="ch-body">
-    <div class="nums rise">
-      <div class="n y"><b class="count">25</b><span class="t">בתי ספר חלוצים של משרד העבודה בתוכנית הבוגרים</span></div>
-      <div class="n p"><b class="count">8</b><span class="t">בתי ספר של רשת אמית מצטרפים למסלול הבוגרים</span></div>
+      <div class="n k"><small>יותר מ-</small><b class="count">70</b><span class="t">רכזים חברתיים של משרד העבודה בקהילת רכזי הבוגרים</span></div>
+      <div class="n k"><small></small><b class="count">25</b><span class="t">בתי ספר חלוצים של משרד העבודה בתוכנית הבוגרים</span></div>
+      <div class="n y"><small></small><b class="count">8</b><span class="t">בתי ספר של רשת אמית מצטרפים למסלול הבוגרים</span></div>
     </div>
     <ul class="rows">
-      <li class="rise"><h3>משרד העבודה</h3><p>לכל רכז ורכזת חברתיים הוקצו שעתיים בשבוע לליווי בוגרים. בנוסף, מסלול השתלמויות של הופה ל-64 בתי הספר של המנהל להכשרה מקצועית.</p></li>
-      <li class="rise"><h3>רשת אמית</h3><p>שותפות חדשה, ושמונה בתי ספר מצטרפים למסלול הבוגרים.</p></li>
-      <li class="rise"><h3>לימודי המשך והשכלה גבוהה</h3><p>קשר עם אסף מנוחין, ממונה על החינוך הטכנולוגי העל-תיכוני במשרד החינוך, ועם מרכז מעשה, כדי לפתוח לבוגרים את הדרך ללימודי המשך.</p></li>
-      <li class="rise"><h3>החברה הערבית, הדרוזית, הבדואית והחרדית</h3><p>בתי ספר חדשים, המאגר והחומרים בערבית, ורכזת לפעילות הבוגרים בחברה הערבית.</p></li>
+      <li class="rise"><h3>פריסה בכל הארץ ובכל המגזרים</h3><p>בחברה היהודית, הערבית, הבדואית, הדרוזית והחרדית, ממבואות חרמון בצפון ועד מצפה רמון בדרום.</p></li>
     </ul>
   </div>
 </div></section>
 
-<section class="ch blush" aria-labelledby="c3"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">3</span><h2 id="c3">מניעת נשירה</h2><p class="sub">מגיעים לתלמיד לפני שהכיסא מתרוקן.</p></div>
-  <div class="ch-body">
-    <h3 style="font-weight:900;font-size:27px;line-height:1.2">מודל הרדאר והרמזור</h3>
-    <ul class="lights">
-      <li class="rise"><i style="background:#2E9E54"></i><div><b>ירוק</b>שגרה ומעקב.</div></li>
-      <li class="rise"><i style="background:#F59A1B"></i><div><b>כתום</b>איתות ראשון, ומענה בתוך 24 עד 48 שעות.</div></li>
-      <li class="rise"><i style="background:#DE3730"></i><div><b>אדום</b>משבר, ומטפלים בו בדחיפות.</div></li>
-    </ul>
-    <ul class="rows">
-      <li class="rise"><h3>איתור מוקדם והתערבות אישית</h3><p>המחנכים מדווחים נוכחות, המערכת מאתרת את התלמידים באדום, ולכל אחד מהם נבנית תוכנית עבודה.</p></li>
-      <li class="rise"><h3>קרן SOS</h3><p>תקציב גמיש שמנהל בית הספר מחליט עליו, להסרת חסמים דחופים כשאין מענה זמין בקהילה.</p></li>
-      <li class="rise"><h3>בתי ספר חדשים</h3><p>מבואות חרמון וחצור הגלילית.</p></li>
-      <li class="rise"><h3>התאמת מענים לתלמידים</h3><p>הרכז מחבר בין התלמיד לבין הזכויות, השירותים והמענים בקהילה.</p></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="ch white" aria-labelledby="c4"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">4</span><h2 id="c4">תוכנית ליווי הבוגרים</h2><p class="sub">הליווי לא נגמר בסוף י״ב.</p></div>
+<section class="ch yellow" aria-labelledby="c2"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
+  <div class="ch-head"><span class="num" aria-hidden="true">2</span><h2 id="c2">אימפקט</h2></div>
   <div class="ch-body">
     <div class="nums three rise">
-      <div class="n y"><b class="count">396</b><span class="t">בוגרים ענו לשאלון המיפוי</span></div>
+      <div class="n"><b class="count">396</b><span class="t">בוגרים ענו לשאלון המיפוי</span></div>
       <div class="n p"><b class="count">301</b><span class="t">פנו לסיוע מאז נובמבר</span></div>
       <div class="n k"><b class="count">342</b><span class="t">פניות נסגרו</span></div>
     </div>
-    <div class="chart rise" style="background:var(--sand)">
+    <div class="chart rise">
       <h3>במה הבוגרים ביקשו עזרה</h3><p class="note">מספר הפניות בכל תחום</p>
       <div class="bars">
         <div><div class="bar-l"><span>תעסוקה</span><b>110</b></div><div class="track"><i style="--w:100%"></i></div></div>
@@ -239,25 +214,53 @@ footer a{color:inherit}
       </div>
     </div>
     <div class="story rise"><b>10,000 ₪</b><p>מלגה שקיבלה בוגרת שפנתה אלינו, בליווי של שירות מלגה פלוס.</p></div>
+    <div class="nums rise">
+      <div class="n k"><b class="count">62</b><span class="t">צעירים מטורעאן הצטרפו למרכז ריאן. 16 מהם בהכשרה מקצועית עם תעודה, ו-6 כבר עובדים</span></div>
+      <div class="n"><b class="count">50</b><span class="t">מחשבים ניידים לסטודנטים שהתחילו את שנת הלימודים בלי מחשב</span></div>
+      <div class="n"><b class="count">586</b><span class="t">תלמידים רשומים לקורס הכנה לצו ראשון, ב-12 בתי ספר</span></div>
+      <div class="n p"><b class="count">25</b><span class="t">מתגייסים מבוגרי הופה בדרך דוד של צה״ל</span></div>
+    </div>
     <figure class="photo rise"><img src="photos/midaon3-choshen-panel.jpg" width="1400" height="1050" loading="lazy" alt="פאנל בוגרים בתיכון חושן: בוגרים יושבים במעגל מול תלמידי י״ב ומספרים על הדרך שלהם אחרי בית הספר"><figcaption>פאנל הבוגרים בתיכון חושן</figcaption></figure>
-    <ul class="rows">
-      <li class="rise"><h3>קהילות בוגרים בבתי הספר</h3><p>מפגשי בוגרים בחושן ובשיח. בחטוואת בירכא הבוגרים מתכננים יחד עם הצוות את יום הבוגרים.</p></li>
-      <li class="rise"><h3>50 מחשבים ניידים</h3><p>לסטודנטים שהתחילו את שנת הלימודים בלי מחשב.</p></li>
-      <li class="rise"><h3>מלגה פלוס</h3><p>מנויים לבוגרים לשירות שמאתר עבורם מלגות לאורך השנה.</p></li>
-      <li class="rise"><h3>מרכז ריאן</h3><p>62 צעירים מטורעאן הצטרפו. 16 מהם בהכשרה מקצועית עם תעודה, ו-6 כבר עובדים.</p></li>
-      <li class="rise"><h3>נתיבים של קרן שעשוע</h3><p>תוכנית ליווי ותכנון אישית לבוגר בתיכון חושן.</p></li>
-      <li class="rise"><h3>סה״ר</h3><p>שיתוף פעולה חדש, וצ׳אט לתמיכה נפשית ורגשית באתר הופה.</p></li>
-    </ul>
+    <div class="say rise"><b>90%</b><p>מהרכזים שענו למשוב דירגו את מפגשי ההכשרה 4 או 5 מתוך 5. הציון במשוב: 4.4 עד 4.6.</p><blockquote>״אני ממש מרגיש קפיצת מדרגה משנה שעברה.״</blockquote></div>
   </div>
 </div></section>
 
-<section class="ch sand" aria-labelledby="c5"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">5</span><h2 id="c5">בונים דרך לשירות משמעותי</h2></div>
+<section class="ch blush" aria-labelledby="c3"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
+  <div class="ch-head"><span class="num" aria-hidden="true">3</span><h2 id="c3">התוכניות שלנו</h2></div>
   <div class="ch-body">
-    <div class="nums rise">
-      <div class="n p"><b class="count">586</b><span class="t">תלמידים רשומים לקורס הכנה לצו ראשון, ב-12 בתי ספר</span></div>
-      <div class="n y"><b class="count">25</b><span class="t">מתגייסים מבוגרי הופה בדרך דוד של צה״ל</span></div>
+    <h3 class="prog">מודל ההפעלה: שלושה מסלולים</h3>
+    <div class="nums three rise">
+      <div class="n p"><small>מסלול מלא</small><b dir="ltr">14–26</b><span class="t">גיל 14 עד 26</span></div>
+      <div class="n y"><small>מסלול בוגרים</small><b dir="ltr">18–26</b><span class="t">גיל 18 עד 26</span></div>
+      <div class="n k"><small>מסלול בית ספרי</small><b dir="ltr">14–18</b><span class="t">גיל 14 עד 18</span></div>
     </div>
+    <ul class="rows">
+      <li class="rise"><h3>ארבעה חלקים</h3><p>רכז ההצלחה, המערכת הדיגיטלית, קרן SOS וההכשרות.</p></li>
+      <li class="rise"><h3>ספר המתודה</h3><p>מסמך המודל המקצועי, גרסת עבודה, דצמבר 2026.</p></li>
+      <li class="rise"><h3>המודל הארגוני והכלכלי</h3><p>מנהל המסגרת, רכז הצלחה, מטה ידע ודיגיטל ורשת מומחים. עלות נמוכה ביחס לתוצאות היא כלל ברזל.</p></li>
+    </ul>
+    <h3 class="prog">מניעת נשירה</h3>
+    <p class="prog-sub">מגיעים לתלמיד לפני שהכיסא מתרוקן. מודל הרדאר והרמזור:</p>
+    <ul class="lights">
+      <li class="rise"><i style="background:#2E9E54"></i><div><b>ירוק</b>שגרה ומעקב.</div></li>
+      <li class="rise"><i style="background:#F59A1B"></i><div><b>כתום</b>איתות ראשון, ומענה בתוך 24 עד 48 שעות.</div></li>
+      <li class="rise"><i style="background:#DE3730"></i><div><b>אדום</b>משבר, ומטפלים בו בדחיפות.</div></li>
+    </ul>
+    <ul class="rows">
+      <li class="rise"><h3>איתור מוקדם והתערבות אישית</h3><p>המחנכים מדווחים נוכחות, המערכת מאתרת את התלמידים באדום, ולכל אחד מהם נבנית תוכנית עבודה.</p></li>
+      <li class="rise"><h3>קרן SOS</h3><p>תקציב גמיש שמנהל בית הספר מחליט עליו, להסרת חסמים דחופים כשאין מענה זמין בקהילה.</p></li>
+      <li class="rise"><h3>בתי ספר חדשים</h3><p>מבואות חרמון וחצור הגלילית.</p></li>
+      <li class="rise"><h3>התאמת מענים לתלמידים</h3><p>הרכז מחבר בין התלמיד לבין הזכויות, השירותים והמענים בקהילה.</p></li>
+    </ul>
+    <h3 class="prog">ליווי בוגרים</h3>
+    <p class="prog-sub">הליווי לא נגמר בסוף י״ב.</p>
+    <ul class="rows">
+      <li class="rise"><h3>קהילות בוגרים בבתי הספר</h3><p>מפגשי בוגרים בחושן ובשיח. בחטוואת בירכא הבוגרים מתכננים יחד עם הצוות את יום הבוגרים.</p></li>
+      <li class="rise"><h3>מלגה פלוס</h3><p>מנויים לבוגרים לשירות שמאתר עבורם מלגות לאורך השנה.</p></li>
+      <li class="rise"><h3>נתיבים של קרן שעשוע</h3><p>תוכנית ליווי ותכנון אישית לבוגר בתיכון חושן.</p></li>
+      <li class="rise"><h3>סה״ר</h3><p>שיתוף פעולה חדש, וצ׳אט לתמיכה נפשית ורגשית באתר הופה.</p></li>
+    </ul>
+    <h3 class="prog">הדרך לשירות משמעותי</h3>
     <ul class="rows">
       <li class="rise"><h3>האגף הביטחוני חברתי במשרד הביטחון</h3><p>שיתוף פעולה מול בתי הספר.</p></li>
       <li class="rise"><h3>״נפגשים, מדברים שייכות״</h3><p>לכיתות י׳, ללא עלות.</p></li>
@@ -273,11 +276,35 @@ footer a{color:inherit}
         <div class="gap"><div class="bar-l"><span>לא יודעים מי אחראי על הנושא בבית הספר</span><b>61%</b></div><div class="track"><i style="--w:61%"></i></div></div>
       </div>
     </div>
+    <h3 class="prog">הכשרת רכזים</h3>
+    <ol class="meets rise">
+      <li><b>24.8</b>מפגש ראשון, זום</li><li><b>14.10</b>מפגש שני, זום</li>
+      <li><b>21.10</b>כנס רכזי הבוגרים, בני ברק</li><li><b>4.11</b>מפגש רביעי, זום</li>
+    </ol>
+    <ul class="rows">
+      <li class="rise"><h3>קהילת רכזי הבוגרים הארצית</h3><p>לקהילה יש בית קבוע באתר הופה.</p></li>
+      <li class="rise"><h3>שמונת רכיבי העבודה</h3><p>כל רכז ורכזת בחרו איפה להשקיע את השעות.</p></li>
+      <li class="rise"><h3>כנס רכזי הבוגרים</h3><p>הכנס הראשון שנערך פנים אל פנים, בבני ברק.</p></li>
+      <li class="rise"><h3>כנס המנהלים של משרד העבודה</h3><p>שני דוכנים, ושם חילקנו את החוברת.</p></li>
+      <li class="rise"><h3>הצוות גדל</h3><p>רכזת מענים ותוכניות, רכזת לחברה הערבית ומלגאים.</p></li>
+    </ul>
+    <div class="book rise"><img src="photos/midaon3-chovret-cover.jpg" width="700" height="993" loading="lazy" alt="עטיפת החוברת: 8 רכיבים בליווי בוגרים, 101 רעיונות"><div style="flex:1 1 220px"><h3 style="font-weight:900;font-size:26px;line-height:1.2">חוברת 101 רעיונות</h3><p style="margin:6px 0 16px">נולדה בשולחנות של כנס הרכזים.</p><a class="btn" href="chovret-8-rechivim.pdf" target="_blank" rel="noopener">לחוברת המלאה</a></div></div>
+    <div class="duo rise">
+      <figure class="photo"><img src="photos/midaon3-kenes-choshen.jpg" width="1050" height="1400" loading="lazy" alt="מנהלים עוברים ליד הדוכן של תיכון חושן בכנס, עם החוברות הצהובות על השולחן"><figcaption>הדוכן של חושן בכנס המנהלים</figcaption></figure>
+      <figure class="photo"><img src="photos/midaon3-kenes-chovrot.jpg" width="1050" height="1400" loading="lazy" alt="החוברות הצהובות והשלט הוורוד על השולחן בכנס המנהלים"><figcaption>החוברות על השולחן בכנס</figcaption></figure>
+    </div>
+    <h3 class="prog">השותפויות שמרחיבות את התוכניות</h3>
+    <ul class="rows">
+      <li class="rise"><h3>משרד העבודה</h3><p>לכל רכז ורכזת חברתיים הוקצו שעתיים בשבוע לליווי בוגרים. בנוסף, מסלול השתלמויות של הופה ל-64 בתי הספר של המנהל להכשרה מקצועית.</p></li>
+      <li class="rise"><h3>רשת אמית</h3><p>שותפות חדשה במסלול הבוגרים.</p></li>
+      <li class="rise"><h3>לימודי המשך והשכלה גבוהה</h3><p>קשר עם אסף מנוחין, ממונה על החינוך הטכנולוגי העל-תיכוני במשרד החינוך, ועם מרכז מעשה, כדי לפתוח לבוגרים את הדרך ללימודי המשך.</p></li>
+      <li class="rise"><h3>החברה הערבית, הדרוזית, הבדואית והחרדית</h3><p>בתי ספר חדשים, המאגר והחומרים בערבית, ורכזת לפעילות הבוגרים בחברה הערבית.</p></li>
+    </ul>
   </div>
 </div></section>
 
-<section class="ch pink" data-party aria-labelledby="c6"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">6</span><h2 id="c6">הופה כארגון חברתי טכנולוגי</h2></div>
+<section class="ch pink" data-party aria-labelledby="c4"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
+  <div class="ch-head"><span class="num" aria-hidden="true">4</span><h2 id="c4">הופה טכנולוגי</h2></div>
   <div class="ch-body">
     <div class="chart rise">
       <h3>המאגר הארצי יותר מהכפיל את עצמו</h3><p class="note">מענים ותוכניות</p>
@@ -313,48 +340,8 @@ footer a{color:inherit}
   </div>
 </div></section>
 
-<section class="ch yellow" aria-labelledby="c7"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">7</span><h2 id="c7">פיתוח מקצועי ובניית יכולות</h2></div>
-  <div class="ch-body">
-    <ol class="meets rise">
-      <li><b>24.8</b>מפגש ראשון, זום</li><li><b>14.10</b>מפגש שני, זום</li>
-      <li><b>21.10</b>כנס רכזי הבוגרים, בני ברק</li><li><b>4.11</b>מפגש רביעי, זום</li>
-    </ol>
-    <div class="say rise"><b>90%</b><p>דירגו את המפגשים 4 או 5 מתוך 5. הציון במשוב: 4.4 עד 4.6.</p><blockquote>״אני ממש מרגיש קפיצת מדרגה משנה שעברה.״</blockquote></div>
-    <ul class="rows">
-      <li class="rise"><h3>קהילת רכזי הבוגרים הארצית</h3><p>יותר מ-70 רכזים חברתיים של משרד העבודה, ולקהילה יש בית קבוע באתר הופה.</p></li>
-      <li class="rise"><h3>שמונת רכיבי העבודה</h3><p>כל רכז ורכזת בחרו איפה להשקיע את השעות.</p></li>
-      <li class="rise"><h3>כנס רכזי הבוגרים</h3><p>הכנס הראשון שנערך פנים אל פנים, בבני ברק.</p></li>
-      <li class="rise"><h3>כנס המנהלים של משרד העבודה</h3><p>שני דוכנים, ושם חילקנו את החוברת.</p></li>
-      <li class="rise"><h3>הצוות גדל</h3><p>רכזת מענים ותוכניות, רכזת לחברה הערבית ומלגאים.</p></li>
-    </ul>
-    <div class="book rise"><img src="photos/midaon3-chovret-cover.jpg" width="700" height="993" loading="lazy" alt="עטיפת החוברת: 8 רכיבים בליווי בוגרים, 101 רעיונות"><div style="flex:1 1 220px"><h3 style="font-weight:900;font-size:26px;line-height:1.2">חוברת 101 רעיונות</h3><p style="margin:6px 0 16px">נולדה בשולחנות של כנס הרכזים.</p><a class="btn" href="chovret-8-rechivim.pdf" target="_blank" rel="noopener">לחוברת המלאה</a></div></div>
-    <div class="duo rise">
-      <figure class="photo"><img src="photos/midaon3-kenes-choshen.jpg" width="1050" height="1400" loading="lazy" alt="מנהלים עוברים ליד הדוכן של תיכון חושן בכנס, עם החוברות הצהובות על השולחן"><figcaption>הדוכן של חושן בכנס המנהלים</figcaption></figure>
-      <figure class="photo"><img src="photos/midaon3-kenes-chovrot.jpg" width="1050" height="1400" loading="lazy" alt="החוברות הצהובות והשלט הוורוד על השולחן בכנס המנהלים"><figcaption>החוברות על השולחן בכנס</figcaption></figure>
-    </div>
-  </div>
-</div></section>
-
-<section class="ch white" aria-labelledby="c8"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">8</span><h2 id="c8">מתודת הופה, מחקר ומדידה</h2></div>
-  <div class="ch-body">
-    <h3 style="font-weight:900;font-size:27px;line-height:1.2">מודל ההפעלה: שלושה מסלולים</h3>
-    <div class="nums three rise">
-      <div class="n p"><small>מסלול מלא</small><b dir="ltr">14–26</b><span class="t">גיל 14 עד 26</span></div>
-      <div class="n y"><small>מסלול בוגרים</small><b dir="ltr">18–26</b><span class="t">גיל 18 עד 26</span></div>
-      <div class="n k"><small>מסלול בית ספרי</small><b dir="ltr">14–18</b><span class="t">גיל 14 עד 18</span></div>
-    </div>
-    <ul class="rows">
-      <li class="rise"><h3>ארבעה חלקים</h3><p>רכז ההצלחה, המערכת הדיגיטלית, קרן SOS וההכשרות.</p></li>
-      <li class="rise"><h3>ספר המתודה</h3><p>מסמך המודל המקצועי, גרסת עבודה, דצמבר 2026.</p></li>
-      <li class="rise"><h3>המודל הארגוני והכלכלי</h3><p>מנהל המסגרת, רכז הצלחה, מטה ידע ודיגיטל ורשת מומחים. עלות נמוכה ביחס לתוצאות היא כלל ברזל.</p></li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="ch sand" aria-labelledby="c9"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><h2 id="c9" style="font-size:clamp(44px,8vw,84px)">ומה ב-2027</h2><p class="sub">היעדים המרכזיים שהגדרנו יחד עם הוועד המנהל.</p></div>
+<section class="ch sand" aria-labelledby="c5"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
+  <div class="ch-head"><span class="num" aria-hidden="true">5</span><h2 id="c5">לקראת 27</h2><p class="sub">היעדים המרכזיים שהגדרנו יחד עם הוועד המנהל.</p></div>
   <ol class="goals ch-body">
     <li><h3>88 מסגרות</h3><p>מתוכן 11 במניעת נשירה, עם איש צוות מלווה לכל בית ספר מהיום הראשון.</p></li>
     <li><h3>עבודה עם רשויות</h3><p>ובראשן רשויות עם ריכוז גבוה של בתי ספר של הופה.</p></li>
@@ -417,7 +404,7 @@ footer a{color:inherit}
   }, {threshold: .15});
   els.forEach(function(e){ io.observe(e); });
 
-  // קונפטי: בפתיחה, בפרקים 1 ו-6 ובסיום, פעם אחת בכל מקום
+  // קונפטי: בפתיחה, בפרקים 1 ו-4 ובסיום, פעם אחת בכל מקום
   var cv = document.getElementById('confetti'), cx = cv.getContext('2d'), bits = [], on = false;
   var colors = ['#E8348A','#FFF200','#231F20','#FFFFFF'];
   function size(){ cv.width = innerWidth; cv.height = innerHeight; }
