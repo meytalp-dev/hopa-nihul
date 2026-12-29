@@ -75,17 +75,18 @@ ul,ol{list-style:none}
 @media(min-width:700px){.rows>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px}.rows p{margin-top:1px}}
 
 /* מספרים */
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.n{border-radius:26px;padding:22px 18px;background:#fff;color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.n{border-radius:20px;padding:14px 16px;background:#fff;color:var(--ink)}
 .n.y{background:var(--yellow)}.n.k{background:var(--ink);color:#fff}.n.p{background:var(--pink);color:#fff}
-.n small{display:block;font-weight:700;font-size:16px;line-height:1.2;min-height:1.2em}
-.n b{display:block;font-weight:900;font-size:clamp(40px,10vw,84px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.n span.t{display:block;margin-top:8px;font-weight:600;font-size:16.5px;line-height:1.35}
+.n small{display:block;font-weight:700;font-size:14px;line-height:1.2;min-height:1.2em}
+.n b{display:block;font-weight:900;font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.n span.t{display:block;margin-top:5px;font-weight:600;font-size:15px;line-height:1.35}
 .nums.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.nums.three b{font-size:clamp(36px,3.9vw,50px)}
-.nums.three .n{padding-inline:16px}
+.nums.three b{font-size:clamp(25px,3.6vw,42px)}
+.nums.three .n{padding-inline:clamp(10px,1.3vw,16px)}
+@media(min-width:700px){.nums.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .n b[dir=ltr]{text-align:right}
-@media(max-width:620px){.nums.three{grid-template-columns:1fr}.nums.three b{font-size:48px}}
+@media(max-width:620px){.nums.three .n span.t{font-size:14px}}
 
 /* תרשים */
 .chart{background:#fff;border-radius:28px;padding:26px 22px;color:var(--ink)}
@@ -116,9 +117,6 @@ ul,ol{list-style:none}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .duo img{aspect-ratio:3/4;object-fit:cover}
 
-.meets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.meets li{background:#fff;border-radius:22px;padding:18px;line-height:1.4}
-.meets b{display:block;font-weight:900;font-size:36px;letter-spacing:-.04em;line-height:1.05;color:var(--pink-deep)}
 .say{background:var(--ink);color:#fff;border-radius:28px;padding:26px 24px}
 .say b{font-weight:900;font-size:62px;line-height:1;color:var(--yellow);letter-spacing:-.04em}
 .say blockquote{font-weight:800;font-size:clamp(23px,3vw,30px);line-height:1.35;margin-top:14px}
@@ -137,10 +135,14 @@ ul,ol{list-style:none}
 .finale{position:relative;background:var(--pink);color:#fff;text-align:center;padding:120px var(--g) 90px}
 .finale h2{font-weight:900;font-size:clamp(44px,10vw,112px);line-height:1;letter-spacing:-.045em}
 .finale>p{font-size:clamp(18px,2.2vw,22px);max-width:38ch;margin:20px auto 36px}
-.logos{max-width:1000px;margin:0 auto 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(min-width:760px){.logos{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
-.logos li{background:#fff;border-radius:20px;aspect-ratio:1;display:grid;place-items:center;padding:12px;overflow:hidden}
-.logos img{width:100%;height:100%;object-fit:contain}
+/* רצועת לוגואים נעה: שתי רשימות זהות, נעצרת במגע ובריחוף */
+.belt{direction:ltr;overflow:hidden;margin:0 calc(var(--g)*-1) 40px}
+.belt-in{display:flex;width:max-content;animation:belt 60s linear infinite}
+.belt:hover .belt-in,.belt:focus .belt-in,.belt:active .belt-in{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.logos{display:flex;gap:10px;padding-inline-end:10px}
+.logos li{flex:none;width:112px;height:72px;background:#fff;border-radius:14px;padding:10px;display:grid;place-items:center}
+.logos img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain}
 .finale .btn{background:var(--yellow);color:var(--ink)}
 footer{padding:34px var(--g) 44px;text-align:center;font-size:15px;color:var(--ink-2)}
 footer img{height:42px;width:auto;margin:0 auto 10px}
@@ -148,8 +150,8 @@ footer a{color:inherit}
 
 .js .rise{opacity:0;transform:translateY(34px);transition:opacity .6s,transform .8s cubic-bezier(.2,1.2,.4,1)}
 .js .rise.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}.js .chart:not(.in) .track i{transform:none}}
-@media print{.js .rise{opacity:1!important;transform:none!important}.js .chart .track i{transform:none!important}.hero{min-height:auto}.ch-head{position:static!important}#confetti{display:none}}
+@media(prefers-reduced-motion:reduce){.belt-in{width:auto;animation:none!important}.logos{flex-wrap:wrap;justify-content:center;padding:0 var(--g)}.logos[aria-hidden]{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}.js .chart:not(.in) .track i{transform:none}}
+@media print{.belt-in{width:auto;animation:none!important}.logos{flex-wrap:wrap;justify-content:center;padding:0 var(--g)}.logos[aria-hidden]{display:none}.js .rise{opacity:1!important;transform:none!important}.js .chart .track i{transform:none!important}.hero{min-height:auto}.ch-head{position:static!important}#confetti{display:none}}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -169,7 +171,7 @@ footer a{color:inherit}
 <header class="hero">
   <a href="https://hopa.org.il" target="_blank" rel="noopener"><img src="hopa-logo.png" alt="הופה, לאתר העמותה"></a>
   <div class="hero-in">
-    <div class="tag">סיכום שנה · לוועד המנהל ולשותפים</div>
+    <div class="tag">סיכום שנה</div>
     <div class="year" role="img" aria-label="2026"><span style="--i:0">2</span><span class="sun" style="--i:1"><svg viewBox="0 0 100 100"><use href="#sun"/></svg></span><span style="--i:2">2</span><span style="--i:3">6</span></div>
     <h1>שנת מפנה בהופה</h1>
     <p>הופה עברה השנה מתוכנית מקומית למודל חברתי טכנולוגי ארצי לקידום מוביליות חברתית.</p>
@@ -180,7 +182,7 @@ footer a{color:inherit}
 <section class="ch pink" data-party aria-labelledby="c1"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
   <div class="ch-head"><span class="num" aria-hidden="true">1</span><h2 id="c1">הופה במספרים</h2><p class="sub">מ-6 בתי ספר ליותר מ-30, ובתי ספר נוספים בתהליכי קליטה.</p></div>
   <div class="ch-body">
-    <div class="nums rise">
+    <div class="nums wide rise">
       <div class="n y"><small>יותר מ-</small><b class="count">30</b><span class="t">בתי ספר</span></div>
       <div class="n"><small>כ-</small><b class="count">5,000</b><span class="t">בוגרים ובוגרות בתוכנית</span></div>
       <div class="n"><small>יותר מ-</small><b class="count">1,100</b><span class="t">מענים ותוכניות</span></div>
@@ -277,11 +279,8 @@ footer a{color:inherit}
       </div>
     </div>
     <h3 class="prog">הכשרת רכזים</h3>
-    <ol class="meets rise">
-      <li><b>24.8</b>מפגש ראשון, זום</li><li><b>14.10</b>מפגש שני, זום</li>
-      <li><b>21.10</b>כנס רכזי הבוגרים, בני ברק</li><li><b>4.11</b>מפגש רביעי, זום</li>
-    </ol>
     <ul class="rows">
+      <li class="rise"><h3>ארבעה מפגשי הכשרה</h3><p>שלושה בזום, וכנס אחד פנים אל פנים.</p></li>
       <li class="rise"><h3>קהילת רכזי הבוגרים הארצית</h3><p>לקהילה יש בית קבוע באתר הופה.</p></li>
       <li class="rise"><h3>שמונת רכיבי העבודה</h3><p>כל רכז ורכזת בחרו איפה להשקיע את השעות.</p></li>
       <li class="rise"><h3>כנס רכזי הבוגרים</h3><p>הכנס הראשון שנערך פנים אל פנים, בבני ברק.</p></li>
@@ -293,13 +292,6 @@ footer a{color:inherit}
       <figure class="photo"><img src="photos/midaon3-kenes-choshen.jpg" width="1050" height="1400" loading="lazy" alt="מנהלים עוברים ליד הדוכן של תיכון חושן בכנס, עם החוברות הצהובות על השולחן"><figcaption>הדוכן של חושן בכנס המנהלים</figcaption></figure>
       <figure class="photo"><img src="photos/midaon3-kenes-chovrot.jpg" width="1050" height="1400" loading="lazy" alt="החוברות הצהובות והשלט הוורוד על השולחן בכנס המנהלים"><figcaption>החוברות על השולחן בכנס</figcaption></figure>
     </div>
-    <h3 class="prog">השותפויות שמרחיבות את התוכניות</h3>
-    <ul class="rows">
-      <li class="rise"><h3>משרד העבודה</h3><p>לכל רכז ורכזת חברתיים הוקצו שעתיים בשבוע לליווי בוגרים. בנוסף, מסלול השתלמויות של הופה ל-64 בתי הספר של המנהל להכשרה מקצועית.</p></li>
-      <li class="rise"><h3>רשת אמית</h3><p>שותפות חדשה במסלול הבוגרים.</p></li>
-      <li class="rise"><h3>לימודי המשך והשכלה גבוהה</h3><p>קשר עם אסף מנוחין, ממונה על החינוך הטכנולוגי העל-תיכוני במשרד החינוך, ועם מרכז מעשה, כדי לפתוח לבוגרים את הדרך ללימודי המשך.</p></li>
-      <li class="rise"><h3>החברה הערבית, הדרוזית, הבדואית והחרדית</h3><p>בתי ספר חדשים, המאגר והחומרים בערבית, ורכזת לפעילות הבוגרים בחברה הערבית.</p></li>
-    </ul>
   </div>
 </div></section>
 
@@ -324,7 +316,7 @@ footer a{color:inherit}
       <li class="rise"><h3>תקווה, הבוט החכם</h3><p>מחפש מענים במילים של הצעיר.</p></li>
       <li class="rise"><h3>שאלוני מיפוי והתאמת מענים</h3><p>הבוגר מספר מה הוא צריך, והצוות מתאים לו מענים.</p></li>
       <li class="rise"><h3>HOPA Secure</h3><p>תיק לכל בוגר, מודל הרדאר, וכרטיס מעקב לכל פנייה עד שהיא נסגרת. עם אוטומציות, תקשורת, דוחות ובקרה.</p></li>
-      <li class="rise"><h3>כלים לי״א וי״ב</h3><p>בפיילוט ברשת אמית.</p></li>
+      <li class="rise"><h3>כלים לי״א וי״ב</h3><p>התלמידים ממלאים את השאלון ״תמונת העתיד שלי״, ובית הספר רואה לאן כל אחד מכוון אחרי י״ב ובמה לעזור לו. בפיילוט ברשת אמית.</p></li>
       <li class="rise"><h3>תוכניות עבודה בית ספריות</h3><p>19 בתי ספר הזינו למערכת את התוכנית שלהם לתשפ״ז.</p></li>
       <li class="rise"><h3>הבוט באתרי שותפים</h3><p>פיתוח התשתית להטמעה.</p></li>
     </ul>
@@ -341,7 +333,7 @@ footer a{color:inherit}
 </div></section>
 
 <section class="ch sand" aria-labelledby="c5"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg><div class="ch-in">
-  <div class="ch-head"><span class="num" aria-hidden="true">5</span><h2 id="c5">לקראת 27</h2><p class="sub">היעדים המרכזיים שהגדרנו יחד עם הוועד המנהל.</p></div>
+  <div class="ch-head"><span class="num" aria-hidden="true">5</span><h2 id="c5">לקראת 27</h2></div>
   <ol class="goals ch-body">
     <li><h3>88 מסגרות</h3><p>מתוכן 11 במניעת נשירה, עם איש צוות מלווה לכל בית ספר מהיום הראשון.</p></li>
     <li><h3>עבודה עם רשויות</h3><p>ובראשן רשויות עם ריכוז גבוה של בתי ספר של הופה.</p></li>
@@ -358,20 +350,50 @@ footer a{color:inherit}
 <section class="finale" data-party aria-labelledby="fin"><svg class="bunting" aria-hidden="true"><rect width="100%" height="44" fill="url(#flags)"/></svg>
   <h2 id="fin">תודה שאתם הולכים איתנו</h2>
   <p>כל בוגר שמצא מלגה, כל תלמיד שלא נשר וכל בית ספר שהצטרף, קרו בזכות השותפים שלנו לדרך.</p>
-  <ul class="logos">
-    <li><img src="photos/partners/berelowitz.png" alt="קרן ברלוביץ" loading="lazy"></li>
-    <li><img src="photos/partners/mega-or.png" alt="מגה אור" loading="lazy"></li>
-    <li><img src="photos/partners/yahalom.png" alt="יהלום ביאר שמאי" loading="lazy"></li>
-    <li><img src="photos/partners/welfare-ministry.png" alt="משרד העבודה, הרווחה והשירותים החברתיים" loading="lazy"></li>
-    <li><img src="photos/partners/jerusalem.png" alt="עיריית ירושלים" loading="lazy"></li>
-    <li><img src="photos/partners/yedidut.png" alt="הקרן לידידות" loading="lazy"></li>
-    <li><img src="photos/partners/giving-group.png" alt="Giving Group Community" loading="lazy"></li>
-    <li><img src="photos/partners/sfi.png" alt="SFI" loading="lazy"></li>
-    <li><img src="photos/partners/ort-israel.jpg" alt="אורט ישראל" loading="lazy"></li>
-    <li><img src="photos/partners/ort-arava.jpg" alt="אורט בית הערבה" loading="lazy"></li>
-    <li><img src="photos/partners/atid.jpg" alt="רשת עתיד" loading="lazy"></li>
-    <li><img src="photos/partners/amit.png" alt="רשת אמית" loading="lazy"></li>
-  </ul>
+  <div class="belt" tabindex="0" role="group" aria-label="השותפים שלנו"><div class="belt-in">
+    <ul class="logos">
+      <li><img src="photos/partners/berelowitz.png" alt="קרן ברלוביץ"></li>
+      <li><img src="photos/partners/mega-or.png" alt="מגה אור"></li>
+      <li><img src="photos/partners/yahalom.png" alt="יהלום ביאר שמאי"></li>
+      <li><img src="photos/partners/gutwirth.png" alt="קרן אהרון גוטווירט"></li>
+      <li><img src="photos/partners/yedidut.png" alt="הקרן לידידות"></li>
+      <li><img src="photos/partners/giving-group.png" alt="Giving Group Community"></li>
+      <li><img src="photos/partners/sfi.png" alt="SFI"></li>
+      <li><img src="photos/partners/levi-lassen.png" alt="Stichting Levi Lassen"></li>
+      <li><img src="photos/partners/welfare-ministry.png" alt="משרד העבודה, הרווחה והשירותים החברתיים"></li>
+      <li><img src="photos/partners/jerusalem.png" alt="עיריית ירושלים"></li>
+      <li><img src="photos/partners/mevoot-hermon.png" alt="מועצה אזורית מבואות החרמון"></li>
+      <li><img src="photos/partners/hatzor.png" alt="חצור הגלילית"></li>
+      <li><img src="photos/partners/ort-israel.jpg" alt="אורט ישראל"></li>
+      <li><img src="photos/partners/ort-arava.jpg" alt="אורט בית הערבה"></li>
+      <li><img src="photos/partners/atid.png" alt="רשת עתיד"></li>
+      <li><img src="photos/partners/amit.png" alt="רשת אמית"></li>
+      <li><img src="photos/partners/amal.png" alt="רשת עמל"></li>
+      <li><img src="photos/partners/dror.png" alt="דרור בתי חינוך"></li>
+      <li><img src="photos/partners/nachalim.png" alt="נחלים"></li>
+    </ul>
+    <ul class="logos" aria-hidden="true">
+      <li><img src="photos/partners/berelowitz.png" alt=""></li>
+      <li><img src="photos/partners/mega-or.png" alt=""></li>
+      <li><img src="photos/partners/yahalom.png" alt=""></li>
+      <li><img src="photos/partners/gutwirth.png" alt=""></li>
+      <li><img src="photos/partners/yedidut.png" alt=""></li>
+      <li><img src="photos/partners/giving-group.png" alt=""></li>
+      <li><img src="photos/partners/sfi.png" alt=""></li>
+      <li><img src="photos/partners/levi-lassen.png" alt=""></li>
+      <li><img src="photos/partners/welfare-ministry.png" alt=""></li>
+      <li><img src="photos/partners/jerusalem.png" alt=""></li>
+      <li><img src="photos/partners/mevoot-hermon.png" alt=""></li>
+      <li><img src="photos/partners/hatzor.png" alt=""></li>
+      <li><img src="photos/partners/ort-israel.jpg" alt=""></li>
+      <li><img src="photos/partners/ort-arava.jpg" alt=""></li>
+      <li><img src="photos/partners/atid.png" alt=""></li>
+      <li><img src="photos/partners/amit.png" alt=""></li>
+      <li><img src="photos/partners/amal.png" alt=""></li>
+      <li><img src="photos/partners/dror.png" alt=""></li>
+      <li><img src="photos/partners/nachalim.png" alt=""></li>
+    </ul>
+  </div></div>
   <a class="btn" href="https://hopa.org.il" target="_blank" rel="noopener">לאתר הופה</a>
 </section>
 
